@@ -1,8 +1,8 @@
 /**
- * Canonical production URL for ServiceHeroLink on Render.
+ * This service's public URL on Render (Render sets RENDER_EXTERNAL_URL per service), falling
+ * back to the original ServiceHeroLink address.
  */
-export const CANONICAL_PRODUCTION_URL =
-  "https://volunteermatch-mbnl.onrender.com";
+export const CANONICAL_PRODUCTION_URL = process.env.RENDER_EXTERNAL_URL || "https://volunteermatch-mbnl.onrender.com";
 
 /**
  * True for a URL we must not send people to: another *.onrender.com service name, such as

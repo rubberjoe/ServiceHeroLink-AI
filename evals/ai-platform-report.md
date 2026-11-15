@@ -2,6 +2,8 @@
 
 ## Matching: Precision@5 on 16 personas, 82 open listings
 
+Every method ranks only the listings each persona is eligible for (age, avoid list). Relevant = the listing's cause is one a reader of the bio would pick (labels in evals/personas.json).
+
 | Method | Precision@5 |
 | --- | --- |
 | Keyword (words in the bio) | 0.38 |
@@ -11,7 +13,7 @@
 
 ## Real applications, leave-one-out (24 trials, 1 students)
 
-Hit rate @5: hybrid 0.13, keyword 0.04, popularity 0.04, random 0.08.
+Hit rate @5: hybrid 0.17, keyword 0.04, popularity 0, random 0.08.
 
 ## Fairness (same bio, 6 names)
 

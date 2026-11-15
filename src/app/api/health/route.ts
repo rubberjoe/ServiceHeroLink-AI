@@ -12,7 +12,7 @@ export async function GET() {
     appHostname: hostname,
     resolvedUrlMatchesCanonical:
       resolved.replace(/\/$/, "") === CANONICAL_PRODUCTION_URL,
-    canonicalHostname: "volunteermatch-mbnl.onrender.com",
+    canonicalHostname: new URL(CANONICAL_PRODUCTION_URL).hostname,
     hasNextPublicAppUrl: Boolean(process.env.NEXT_PUBLIC_APP_URL?.trim()),
     hasNextAuthUrl: Boolean(process.env.NEXTAUTH_URL?.trim()),
     hasAppUrl: Boolean(process.env.APP_URL?.trim()),

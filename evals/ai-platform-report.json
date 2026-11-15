@@ -1,6 +1,6 @@
 {
-  "ranAt": "2026-11-15T17:46:52.505Z",
-  "database": "test copy",
+  "ranAt": "2026-11-15T18:45:39.035Z",
+  "database": "configured database",
   "matching": {
     "personas": 16,
     "listings": 82,
@@ -145,9 +145,9 @@
     "trials": 24,
     "students": 1,
     "hitRateAt5": {
-      "hybrid": 0.13,
+      "hybrid": 0.17,
       "keyword": 0.04,
-      "popularity": 0.04,
+      "popularity": 0,
       "randomExpected": 0.08
     },
     "note": "Popularity counts every application, including the hidden one minus itself, so it's a slightly generous baseline."
@@ -235,7 +235,7 @@
   },
   "demand": {
     "version": 1,
-    "trainedAt": "2026-11-15T17:47:15.472Z",
+    "trainedAt": "2026-11-15T18:47:43.589Z",
     "dataSource": "synthetic",
     "rows": {
       "train": 1680,
