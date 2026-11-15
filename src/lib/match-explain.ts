@@ -126,7 +126,9 @@ export function explainMatch(ctx: StudentContext, l: ExplainListing, scored: Sco
 
   return {
     score: scored.score,
-    formula: { fit: scored.fit, growth: scored.growth, fitWeight: ctx.weights.fit, growthWeight: ctx.weights.growth, learned: !!ctx.weights.learned },
+    formula: ctx.goalSkills.length
+      ? { fit: scored.fit, growth: scored.growth, fitWeight: ctx.weights.fit, growthWeight: ctx.weights.growth, learned: !!ctx.weights.learned }
+      : { fit: scored.fit, growth: scored.growth, fitWeight: 1, growthWeight: 0, learned: false },
     parts: scored.breakdown.map((b) => ({ ...b, earned: Math.round(b.earned * 10) / 10, pct: b.weight ? Math.round((b.earned / b.weight) * 100) : 0 })),
     reasons: scored.reasons,
     eligibility: checks,

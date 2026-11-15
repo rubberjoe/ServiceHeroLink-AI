@@ -1,0 +1,21 @@
+{
+  "_note": "Test personas for the matching evaluation. Each bio describes what the student likes in everyday words, avoiding the cause names themselves, and 'relevant' lists the causes a person reading the bio would say fit. Written by the AI coding assistant, so treat results as a sanity check, not an independent benchmark. Add your own personas to make it fairer.",
+  "personas": [
+    { "id": "p1", "bio": "I'm always taking care of my neighbor's puppy and I want to be a vet someday.", "relevant": ["Animals"] },
+    { "id": "p2", "bio": "I like being outside, hiking and pulling weeds in my grandma's garden. I hate litter on trails.", "relevant": ["Environment"] },
+    { "id": "p3", "bio": "I help my little brother with his homework every night and I'm patient with younger kids.", "relevant": ["Education", "Youth"] },
+    { "id": "p4", "bio": "I want to become a nurse. I like helping people feel better when they're sick.", "relevant": ["Healthcare", "Senior Assistance"] },
+    { "id": "p5", "bio": "I cook dinner for my family a lot and it bothers me that some families don't have enough to eat.", "relevant": ["Food Assistance"] },
+    { "id": "p6", "bio": "I play on the soccer team and I'd love to coach little kids or ref games.", "relevant": ["Sports & Recreation", "Youth"] },
+    { "id": "p7", "bio": "I love museums, old buildings and learning how people lived a hundred years ago.", "relevant": ["History", "Arts & Culture"] },
+    { "id": "p8", "bio": "I draw and paint every day and I'd like to share art with my community.", "relevant": ["Arts & Culture"] },
+    { "id": "p9", "bio": "I visit my grandpa in his retirement home every week and enjoy talking with older people.", "relevant": ["Senior Assistance"] },
+    { "id": "p10", "bio": "I build robots in my school club and I like teaching younger kids to code.", "relevant": ["STEM", "Education", "Youth"] },
+    { "id": "p11", "bio": "Horses are my favorite thing. I've cleaned stalls at a barn before.", "relevant": ["Animals"] },
+    { "id": "p12", "bio": "I want to help families who don't have a place to live and build homes with my hands.", "relevant": ["Housing", "Family Support"] },
+    { "id": "p13", "bio": "My brother has autism and I want to help kids with special needs have fun.", "relevant": ["Disability Services", "Youth"] },
+    { "id": "p14", "bio": "My dad served in the army and I want to give back to people who served our country.", "relevant": ["Veterans"] },
+    { "id": "p15", "bio": "I love reading and spend most weekends at the public library.", "relevant": ["Education", "Arts & Culture"] },
+    { "id": "p16", "bio": "I like birds and wild animals and want to protect nature.", "relevant": ["Animals", "Environment"] }
+  ]
+}

@@ -188,7 +188,9 @@ export function calculateMatch(
   // Blend in meaning-based similarity when both sides have an embedding (feature 4)
   if (extras.semantic != null) {
     const sem = Math.max(0, Math.min(1, extras.semantic));
-    earnedScore += interestWeight * (0.5 * catFit + 0.5 * sem);
+    // No causes picked yet: the category half carries no information, so meaning decides
+    // (found by the persona evaluation: blending a blank category score diluted good matches)
+    earnedScore += interestWeight * (studentCauses.size ? 0.5 * catFit + 0.5 * sem : sem);
     if (sem >= 0.7) reasons.push("Close to what you wrote about yourself");
   } else {
     earnedScore += interestWeight * catFit;
@@ -203,7 +205,10 @@ export function calculateMatch(
   const skillWeight = 20;
   totalWeight += skillWeight;
 
-  if (oppSkills.length > 0) {
+  // A student who hasn't listed skills is unknown, not unskilled: same credit for every listing
+  if (studentSkills.length === 0) {
+    earnedScore += skillWeight * 0.5;
+  } else if (oppSkills.length > 0) {
     const required = oppSkills.filter((s) => s.isRequired);
     const preferred = oppSkills.filter((s) => !s.isRequired);
 
@@ -293,7 +298,12 @@ export function calculateMatch(
   totalWeight += distanceWeight;
   let distanceMiles: number | null = null;
 
-  if (opportunity.isRemote) {
+  const studentHasPlace = !!((student.latitude && student.longitude) || getCoordsFromZip(student.zipCode));
+  if (!studentHasPlace) {
+    // Location unknown: the same credit for every listing, remote or not
+    earnedScore += distanceWeight * 0.5;
+    if (opportunity.isRemote) reasons.push("Remote opportunity — no travel needed");
+  } else if (opportunity.isRemote) {
     earnedScore += distanceWeight;
     reasons.push("Remote opportunity — no travel needed");
   } else {
@@ -352,6 +362,10 @@ export function calculateMatch(
         matchingDays[0].charAt(0).toUpperCase() + matchingDays[0].slice(1);
       reasons.push(`Available on ${dayLabel}${matchingDays.length > 1 ? "s" : ""}`);
     }
+  } else if (studentDays.length === 0) {
+    // They haven't said when they're free: unknown, so every listing gets the same credit
+    // (it used to penalize listings for stating their days)
+    earnedScore += dayWeight * 0.5;
   } else if (oppDays.length === 0) {
     earnedScore += dayWeight * 0.6;
   } else {

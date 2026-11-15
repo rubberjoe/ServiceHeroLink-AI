@@ -24,7 +24,11 @@
     "eval:reflections": "tsx scripts/eval-reflections.ts",
     "eval:embeddings": "tsx scripts/eval-embeddings.ts",
     "eval:career": "tsx scripts/eval-career.ts",
-    "ai:learn-weights": "tsx scripts/learn-weights.ts"
+    "ai:learn-weights": "tsx scripts/learn-weights.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "eval:ai": "tsx scripts/eval-ai-platform.ts",
+    "ml:train-demand": "tsx scripts/ml/train-demand.ts",
+    "ml:export-synthetic": "tsx scripts/ml/export-synthetic.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.132.1",

@@ -116,7 +116,7 @@ export type ApplicantSummary = {
 };
 
 /** What the applicant wrote, minus anything identifying (no name, email, school or age). */
-function applicantText(a: { message: string | null; answers: string | null; student: { skills: string | null; interests: string | null } }) {
+export function applicantText(a: { message: string | null; answers: string | null; student: { skills: string | null; interests: string | null; school?: string | null; user?: { name: string } | null } }) {
   const list = (raw: string | null) => {
     try {
       const v = JSON.parse(raw || "[]");
@@ -126,11 +126,24 @@ function applicantText(a: { message: string | null; answers: string | null; stud
     }
   };
   const answers = list(a.answers).map((x: { question?: string; answer?: string }) => `Q: ${x.question ?? ""}\nA: ${x.answer ?? ""}`);
-  return redactForAI(
-    [a.message && `Message: ${a.message}`, ...answers, list(a.student.skills).length && `Skills listed on profile: ${list(a.student.skills).join(", ")}`, list(a.student.interests).length && `Interests: ${list(a.student.interests).join(", ")}`]
-      .filter(Boolean)
-      .join("\n")
+  return blindText(
+    redactForAI(
+      [a.message && `Message: ${a.message}`, ...answers, list(a.student.skills).length && `Skills listed on profile: ${list(a.student.skills).join(", ")}`, list(a.student.interests).length && `Interests: ${list(a.student.interests).join(", ")}`]
+        .filter(Boolean)
+        .join("\n")
+    ),
+    { name: a.student.user?.name, school: a.student.school }
   );
+}
+
+/** Replaces the applicant's own name and school wherever they typed them, so the AI reads it name-blind. */
+export function blindText(text: string, who: { name?: string | null; school?: string | null }) {
+  const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  let out = text;
+  if (who.school && who.school.trim().length >= 3) out = out.replace(new RegExp(escape(who.school.trim()), "gi"), "[school]");
+  const names = (who.name ?? "").split(/\s+/).filter((p) => p.length >= 2);
+  for (const n of names) out = out.replace(new RegExp(`\\b${escape(n)}\\b`, "gi"), "[name]");
+  return out;
 }
 
 function requirementList(o: { requirements: string | null; requiredSkills: { isRequired: boolean; skill: { name: string } }[] }): string[] {
@@ -146,7 +159,7 @@ function requirementList(o: { requirements: string | null; requiredSkills: { isR
 export async function summarizeApplicant(applicationId: string, organizationId: string): Promise<ApplicantSummary | null> {
   const a = await prisma.application.findFirst({
     where: { id: applicationId, opportunity: { organizationId } },
-    include: { opportunity: { include: { requiredSkills: { include: { skill: true } } } }, student: { select: { skills: true, interests: true, age: true } } },
+    include: { opportunity: { include: { requiredSkills: { include: { skill: true } } } }, student: { select: { skills: true, interests: true, age: true, school: true, user: { select: { name: true } } } } },
   });
   if (!a) return null;
   const o = a.opportunity;

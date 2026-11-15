@@ -49,6 +49,8 @@ export type Scored = {
   hiddenBecause: string | null;
   /** The listing's age limits leave this student out (a hard rule, like avoid). */
   outsideAge: boolean;
+  /** Meaning similarity (0-1) used to break ties between equal scores, or null. */
+  semantic: number | null;
 };
 
 export function isOutsideAge(age: number | null | undefined, l: { minAge?: number | null; maxAge?: number | null }): boolean {
@@ -90,7 +92,9 @@ export function scoreListing(ctx: StudentContext, listing: ScorableListing): Sco
   const semantic = ctx.semantic && listing.embedding?.length ? ctx.semantic(listing.embedding) : null;
   const match = calculateMatch(ctx.profile, listing, { semantic, listingCareerSkills: tags });
   const growth = growthScore(tags, ctx.goalSkills, ctx.skillHours);
-  const score = finalScore(match.score, growth, ctx.weights);
+  // No goal skills yet: growth would only reward listings for having skill tags at all, so the
+  // score is fit alone until they pick goals (unknown is neutral)
+  const score = ctx.goalSkills.length ? finalScore(match.score, growth, ctx.weights) : match.score;
 
   // Lead with the growth reason when the listing builds a goal skill
   const goalTags = tags.filter((t) => ctx.goalSkills.includes(t.skill)).sort((a, b) => b.level - a.level);
@@ -106,6 +110,7 @@ export function scoreListing(ctx: StudentContext, listing: ScorableListing): Sco
     breakdown: [...(match.breakdown ?? []), { label: "Growth", earned: growth, weight: 100 }],
     hiddenBecause: applyAvoid(ctx.avoid, listing),
     outsideAge: isOutsideAge(ctx.profile.age, listing),
+    semantic,
   };
 }
 
@@ -114,5 +119,6 @@ export function rankListings<T extends ScorableListing>(ctx: StudentContext, lis
   return listings
     .map((l) => ({ ...l, scored: scoreListing(ctx, l) }))
     .filter((l) => !l.scored.hiddenBecause && !l.scored.outsideAge)
-    .sort((a, b) => b.scored.score - a.scored.score);
+    // Equal scores: the one closer in meaning to the student goes first
+    .sort((a, b) => b.scored.score - a.scored.score || (b.scored.semantic ?? 0) - (a.scored.semantic ?? 0));
 }

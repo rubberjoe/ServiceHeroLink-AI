@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { Navbar } from "@/components/Navbar";
+import { ImpactIntelView } from "@/components/ImpactIntelView";
+import type { ImpactFacts, ImpactNarrative } from "@/lib/impact-intel";
 
 type Impact = {
   organization: string; totalHours: number; volunteers: number; shiftsCompleted: number; applications: number; accepted: number;
@@ -10,7 +12,9 @@ type Impact = {
 
 export default function ImpactReport() {
   const [d, setD] = useState<Impact | null>(null);
+  const [intel, setIntel] = useState<{ facts: ImpactFacts; narrative: ImpactNarrative } | null>(null);
   useEffect(() => { fetch("/api/org/impact").then((r) => r.json()).then(setD); }, []);
+  useEffect(() => { fetch("/api/org/ai/impact").then((r) => (r.ok ? r.json() : null)).then(setIntel).catch(() => {}); }, []);
   const stats = d ? [
     ["Volunteer hours", d.totalHours], ["Volunteers", d.volunteers], ["Shifts completed", d.shiftsCompleted], ["Applications", d.applications],
   ] : [];
@@ -56,6 +60,13 @@ export default function ImpactReport() {
             </tbody>
           </table>
         </div>
+
+        {intel && (
+          <section className="mt-10 break-before-page">
+            <h2 className="mb-3 text-lg font-semibold text-slate-900">Impact intelligence</h2>
+            <ImpactIntelView facts={intel.facts} narrative={intel.narrative} />
+          </section>
+        )}
       </main>
     </div>
   );

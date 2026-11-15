@@ -54,7 +54,7 @@ export function cosine(a: number[], b: number[]): number | null {
 
 /**
  * Raw cosine numbers bunch together (every listing is about "volunteering"), so we scale them
- * per student: their 10th-percentile listing maps to 0 and their 90th-percentile to 1.
+ * per student: their 10th-percentile listing maps to 0 and their closest listing to 1.
  * Returns null when there isn't enough to compare.
  */
 export function makeSemanticScaler(profile: number[], listings: number[][]): ((v: number[]) => number | null) | null {
@@ -62,7 +62,9 @@ export function makeSemanticScaler(profile: number[], listings: number[][]): ((v
   const sims = listings.map((v) => cosine(profile, v)).filter((x): x is number => x != null).sort((a, b) => a - b);
   if (sims.length < 5) return null;
   const lo = sims[Math.floor(sims.length * 0.1)];
-  const hi = sims[Math.floor(sims.length * 0.9)];
+  // Top end = their best match, not the 90th percentile: clamping the top made the best ~10%
+  // tie at 1.0, so the order among the closest listings (the ones that get shown) was lost
+  const hi = sims[sims.length - 1];
   if (hi - lo < 1e-6) return null;
   return (v) => {
     const s = cosine(profile, v);
@@ -79,7 +81,22 @@ export function listingEmbedText(l: { title: string; description: string }) {
  * skills they picked. No name, email or ZIP. Goal skills are left out on purpose: the growth
  * score handles those, and generic skill words would make every listing look alike.
  */
-export function profileEmbedText(p: { bio?: string | null; interests?: string | null; skills?: string | null }) {
+/**
+ * Takes names out of text before it is embedded, so a name can't change anyone's matches
+ * (the fairness evaluation found that "My name is Emily…" and "My name is Jamal…" moved the
+ * meaning vector). Removes "my name is X", "I'm X," greetings and the student's own name.
+ */
+export function withoutNames(text: string, ownName?: string | null): string {
+  const lead = "(?:[Mm]y name is|[Mm]y name's|[Cc]all me|[Tt]his is|(?:[Hh]i|[Hh]ello|[Hh]ey)[,!]?\\s+(?:[Ii]'?m|[Ii] am))";
+  let out = text.replace(new RegExp(`\\b${lead}\\s+[A-Z][a-z'-]+(?:\\s+[A-Z][a-z'-]+)?[,.!]?`, "g"), "");
+  const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  for (const n of (ownName ?? "").split(/\s+/).filter((x) => x.length >= 2)) {
+    out = out.replace(new RegExp(`\\b${escape(n)}\\b`, "gi"), "");
+  }
+  return out.replace(/\s{2,}/g, " ").replace(/^[\s.,!]+/, "").trim();
+}
+
+export function profileEmbedText(p: { bio?: string | null; interests?: string | null; skills?: string | null }, ownName?: string | null) {
   const list = (raw: string | null | undefined) => {
     try {
       const v = JSON.parse(raw || "[]");
@@ -88,16 +105,16 @@ export function profileEmbedText(p: { bio?: string | null; interests?: string | 
       return "";
     }
   };
-  const bio = (stripDemoMarker(p.bio) ?? "").replace(/fictional demo student\.?\s*not a real person\.?/i, "").trim();
+  const bio = withoutNames((stripDemoMarker(p.bio) ?? "").replace(/fictional demo student\.?\s*not a real person\.?/i, "").trim(), ownName);
   return [bio, list(p.interests) && `I care about ${list(p.interests)}.`, list(p.skills) && `I'm good at ${list(p.skills)}.`]
     .filter(Boolean)
     .join(" ");
 }
 
 export async function embedProfile(profileId: string) {
-  const p = await prisma.studentProfile.findUnique({ where: { id: profileId }, select: { bio: true, interests: true, skills: true } });
+  const p = await prisma.studentProfile.findUnique({ where: { id: profileId }, select: { bio: true, interests: true, skills: true, user: { select: { name: true } } } });
   if (!p) return;
-  const text = profileEmbedText(p);
+  const text = profileEmbedText(p, p.user.name);
   const vec = text.length >= 3 ? (await embed([text]))?.[0] : undefined;
   await prisma.studentProfile.update({ where: { id: profileId }, data: { embedding: vec ?? [] } });
 }

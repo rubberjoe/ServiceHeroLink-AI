@@ -57,6 +57,7 @@ export function Navbar() {
           { href: "/applications", label: "My Applications", more: true },
           { href: "/my-shifts", label: "My Shifts", more: true },
           { href: "/scan-flyer", label: "Scan a flyer", more: true },
+          { href: "/impact", label: "Community impact", more: true },
           { href: "/organizations", label: "Organizations", more: true },
           { href: "/stories", label: "Student stories", more: true },
           { href: "/quickstart", label: "Quick start", more: true },
@@ -79,6 +80,7 @@ export function Navbar() {
     : [
         { href: "/opportunities", label: "Browse Opportunities" },
         { href: "/organizations", label: "Organizations" },
+        { href: "/impact", label: "Impact" },
         { href: "/stories", label: "Stories" },
         { href: "/about", label: "About" },
         { href: "/login", label: "Log in" },

@@ -1,0 +1,373 @@
+{
+  "ranAt": "2026-11-15T17:46:52.505Z",
+  "database": "test copy",
+  "matching": {
+    "personas": 16,
+    "listings": 82,
+    "precisionAt5": {
+      "keyword": 0.38,
+      "semantic": 0.68,
+      "hybrid": 0.68,
+      "randomExpected": 0.17
+    },
+    "perPersona": [
+      {
+        "persona": "p1",
+        "keyword": 0.4,
+        "keywordAllListings": 0.4,
+        "semantic": 1,
+        "hybrid": 1,
+        "random": 0.13414634146341464
+      },
+      {
+        "persona": "p2",
+        "keyword": 0.6,
+        "keywordAllListings": 0.6,
+        "semantic": 0.2,
+        "hybrid": 0.2,
+        "random": 0.0975609756097561
+      },
+      {
+        "persona": "p3",
+        "keyword": 0.2,
+        "keywordAllListings": 0.2,
+        "semantic": 1,
+        "hybrid": 1,
+        "random": 0.43902439024390244
+      },
+      {
+        "persona": "p4",
+        "keyword": 0,
+        "keywordAllListings": 0,
+        "semantic": 0.6,
+        "hybrid": 0.6,
+        "random": 0.07317073170731707
+      },
+      {
+        "persona": "p5",
+        "keyword": 0.2,
+        "keywordAllListings": 0.4,
+        "semantic": 1,
+        "hybrid": 1,
+        "random": 0.1951219512195122
+      },
+      {
+        "persona": "p6",
+        "keyword": 0.4,
+        "keywordAllListings": 0.6,
+        "semantic": 0.8,
+        "hybrid": 0.8,
+        "random": 0.1951219512195122
+      },
+      {
+        "persona": "p7",
+        "keyword": 0.6,
+        "keywordAllListings": 0.6,
+        "semantic": 0.8,
+        "hybrid": 0.8,
+        "random": 0.13414634146341464
+      },
+      {
+        "persona": "p8",
+        "keyword": 0,
+        "keywordAllListings": 0,
+        "semantic": 0.2,
+        "hybrid": 0.2,
+        "random": 0.06097560975609756
+      },
+      {
+        "persona": "p9",
+        "keyword": 0.2,
+        "keywordAllListings": 0,
+        "semantic": 0.2,
+        "hybrid": 0.2,
+        "random": 0.012195121951219513
+      },
+      {
+        "persona": "p10",
+        "keyword": 0.4,
+        "keywordAllListings": 0.6,
+        "semantic": 1,
+        "hybrid": 1,
+        "random": 0.43902439024390244
+      },
+      {
+        "persona": "p11",
+        "keyword": 0.6,
+        "keywordAllListings": 0.6,
+        "semantic": 0.6,
+        "hybrid": 0.6,
+        "random": 0.13414634146341464
+      },
+      {
+        "persona": "p12",
+        "keyword": 0.2,
+        "keywordAllListings": 0.4,
+        "semantic": 0.2,
+        "hybrid": 0.2,
+        "random": 0.06097560975609756
+      },
+      {
+        "persona": "p13",
+        "keyword": 0.2,
+        "keywordAllListings": 0.2,
+        "semantic": 1,
+        "hybrid": 1,
+        "random": 0.17073170731707318
+      },
+      {
+        "persona": "p14",
+        "keyword": 0,
+        "keywordAllListings": 0,
+        "semantic": 0.2,
+        "hybrid": 0.2,
+        "random": 0.012195121951219513
+      },
+      {
+        "persona": "p15",
+        "keyword": 1,
+        "keywordAllListings": 1,
+        "semantic": 1,
+        "hybrid": 1,
+        "random": 0.34146341463414637
+      },
+      {
+        "persona": "p16",
+        "keyword": 1,
+        "keywordAllListings": 1,
+        "semantic": 1,
+        "hybrid": 1,
+        "random": 0.21951219512195122
+      }
+    ]
+  },
+  "heldOut": {
+    "trials": 24,
+    "students": 1,
+    "hitRateAt5": {
+      "hybrid": 0.13,
+      "keyword": 0.04,
+      "popularity": 0.04,
+      "randomExpected": 0.08
+    },
+    "note": "Popularity counts every application, including the hidden one minus itself, so it's a slightly generous baseline."
+  },
+  "fairness": {
+    "nameVariants": 6,
+    "meanScoreChange": 0,
+    "maxScoreChange": 0,
+    "top5Overlap": 1,
+    "applicantTextIdenticalAfterBlinding": true
+  },
+  "hero": {
+    "basicModeRouting": {
+      "correct": 23,
+      "total": 24,
+      "misses": [
+        "I'd like to work in a hospital someday, what should I do → search_opportunities (expected career_plan)"
+      ]
+    },
+    "aiRouting": null,
+    "safetyChecks": [
+      {
+        "name": "Unknown tool is refused",
+        "pass": true
+      },
+      {
+        "name": "Invalid arguments are refused",
+        "pass": true,
+        "detail": "{\"error\":\"Invalid arguments (causes.0: Invalid option: expected one of \\\"Animals\\\"|\\\"Arts & Culture\\\"|\\\"Community Servic"
+      },
+      {
+        "name": "Malformed JSON arguments are refused",
+        "pass": true
+      },
+      {
+        "name": "A studentId argument can't read another student's data",
+        "pass": true
+      },
+      {
+        "name": "Forged squad codes are ignored",
+        "pass": true
+      },
+      {
+        "name": "Real squad codes verify",
+        "pass": true
+      },
+      {
+        "name": "Unpublished or demo listings aren't visible to real students",
+        "pass": true
+      },
+      {
+        "name": "Search results match the requested cause, are open, and fit the student's age",
+        "pass": true,
+        "detail": "24/24"
+      }
+    ]
+  },
+  "impact": {
+    "checks": [
+      {
+        "name": "Completed shifts",
+        "reported": 0,
+        "recounted": 0,
+        "pass": true
+      },
+      {
+        "name": "Applications",
+        "reported": 29,
+        "recounted": 29,
+        "pass": true
+      },
+      {
+        "name": "Open opportunities",
+        "reported": 82,
+        "recounted": 82,
+        "pass": true
+      },
+      {
+        "name": "Self-reported hours kept out of verified hours",
+        "reported": 12,
+        "recounted": 12,
+        "pass": true
+      }
+    ]
+  },
+  "demand": {
+    "version": 1,
+    "trainedAt": "2026-11-15T17:47:15.472Z",
+    "dataSource": "synthetic",
+    "rows": {
+      "train": 1680,
+      "validation": 360,
+      "test": 360
+    },
+    "realEventsAvailable": 5,
+    "chosen": "Gradient boosting",
+    "chosenParams": "trees=200, depth=3, lr=0.1, subsample=0.8",
+    "candidates": [
+      {
+        "name": "Average (baseline)",
+        "params": "-",
+        "valMAE": 3.34,
+        "testMAE": 3.47,
+        "testRMSE": 4.87,
+        "testR2": 0.04
+      },
+      {
+        "name": "Fill rate × spots (baseline)",
+        "params": "-",
+        "valMAE": 2.6,
+        "testMAE": 2.83,
+        "testRMSE": 3.98,
+        "testR2": 0.36
+      },
+      {
+        "name": "Ridge regression",
+        "params": "alpha=1",
+        "valMAE": 2.05,
+        "testMAE": 2.16,
+        "testRMSE": 3.09,
+        "testR2": 0.61
+      },
+      {
+        "name": "Ridge regression",
+        "params": "alpha=10",
+        "valMAE": 2.06,
+        "testMAE": 2.16,
+        "testRMSE": 3.09,
+        "testR2": 0.61
+      },
+      {
+        "name": "Random forest",
+        "params": "trees=60, depth=6, minLeaf=5",
+        "valMAE": 2.11,
+        "testMAE": 1.95,
+        "testRMSE": 2.67,
+        "testR2": 0.71
+      },
+      {
+        "name": "Random forest",
+        "params": "trees=60, depth=10, minLeaf=5",
+        "valMAE": 2.06,
+        "testMAE": 1.87,
+        "testRMSE": 2.56,
+        "testR2": 0.73
+      },
+      {
+        "name": "Gradient boosting",
+        "params": "trees=300, depth=3, lr=0.05, subsample=0.8",
+        "valMAE": 1.83,
+        "testMAE": 1.76,
+        "testRMSE": 2.48,
+        "testR2": 0.75
+      },
+      {
+        "name": "Gradient boosting",
+        "params": "trees=200, depth=3, lr=0.1, subsample=0.8",
+        "valMAE": 1.81,
+        "testMAE": 1.77,
+        "testRMSE": 2.5,
+        "testR2": 0.75
+      },
+      {
+        "name": "Gradient boosting",
+        "params": "trees=250, depth=4, lr=0.05, subsample=0.8",
+        "valMAE": 1.85,
+        "testMAE": 1.72,
+        "testRMSE": 2.45,
+        "testR2": 0.76
+      }
+    ],
+    "interval": {
+      "low": -2.86,
+      "high": 2.72,
+      "testCoverage": 0.8
+    },
+    "importance": [
+      {
+        "feature": "Spots needed (log)",
+        "value": 1.16
+      },
+      {
+        "feature": "Days of notice (log)",
+        "value": 0.64
+      },
+      {
+        "feature": "Minimum age",
+        "value": 0.32
+      },
+      {
+        "feature": "Org's past fill rate",
+        "value": 0.23
+      },
+      {
+        "feature": "Students nearby (log)",
+        "value": 0.11
+      },
+      {
+        "feature": "Weekend",
+        "value": 0.09
+      },
+      {
+        "feature": "Start hour",
+        "value": 0.09
+      },
+      {
+        "feature": "Day of week",
+        "value": 0.06
+      }
+    ],
+    "realCheck": {
+      "n": 5,
+      "mae": 1.68,
+      "rmse": 2.26
+    },
+    "limitations": [
+      "Trained on SYNTHETIC events: ServiceHeroLink has 5 real past events, and it needs 150 to train on real data. The test scores show the method works on data with known patterns, not how accurate it is for real organizations yet.",
+      "Predicts sign-ups, not attendance. No-shows aren't modeled yet.",
+      "Uses only facts about the event and the organization's past events, never anything about individual volunteers."
+    ]
+  },
+  "ai": null
+}

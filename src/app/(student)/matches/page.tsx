@@ -125,12 +125,21 @@ function MatchCard({ c, gem, saved, onSave }: { c: Card; gem?: boolean; saved: b
         <div className="grid gap-5 border-t border-slate-100 bg-slate-50 p-5 sm:grid-cols-2">
           <section>
             <h3 className="text-sm font-semibold text-slate-900">Score</h3>
-            <p className="mt-1 text-sm text-slate-600">
-              {`${e.score} = ${e.formula.fitWeight} × fit ${e.formula.fit} + ${e.formula.growthWeight} × growth ${e.formula.growth}`}
-            </p>
-            <p className="text-xs text-slate-500">
-              {e.formula.learned ? "These weights were learned from what students applied to." : "Fit counts 60%, growth toward your goal skills 40%."}
-            </p>
+            {e.formula.growthWeight > 0 ? (
+              <>
+                <p className="mt-1 text-sm text-slate-600">{`${e.score} = ${e.formula.fitWeight} × fit ${e.formula.fit} + ${e.formula.growthWeight} × growth ${e.formula.growth}`}</p>
+                <p className="text-xs text-slate-500">
+                  {e.formula.learned ? "These weights were learned from what students applied to." : `Fit counts ${Math.round(e.formula.fitWeight * 100)}%, growth toward your goal skills ${Math.round(e.formula.growthWeight * 100)}%.`}
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="mt-1 text-sm text-slate-600">{`${e.score} = your fit score`}</p>
+                <p className="text-xs text-slate-500">
+                  Pick goal skills on <Link href="/growth" className="underline">Skill Growth</Link> and growth toward them will count too.
+                </p>
+              </>
+            )}
             <ul className="mt-3 space-y-2">
               {e.parts.map((p) => (
                 <li key={p.label}>

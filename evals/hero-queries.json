@@ -1,0 +1,29 @@
+{
+  "_note": "Questions students might ask Hero AI, with the tool that should answer each. Used to measure how often basic mode (and the AI, with --ai) picks the right tool. Written by the AI coding assistant; add real questions from students to make it fairer.",
+  "queries": [
+    { "q": "Find me STEM volunteering opportunities this weekend", "tool": "search_opportunities" },
+    { "q": "I want to volunteer with animals but have no previous experience", "tool": "search_opportunities" },
+    { "q": "Find opportunities that help me develop leadership skills", "tool": "search_opportunities" },
+    { "q": "What volunteering opportunities fit my career interests?", "tool": "my_recommendations" },
+    { "q": "Help me reach my volunteer-hour goal", "tool": "my_progress" },
+    { "q": "Find opportunities that my friends and I can participate in", "tool": "squad_opportunities" },
+    { "q": "anything outdoors on saturday mornings?", "tool": "search_opportunities" },
+    { "q": "how many hours do i have", "tool": "my_progress" },
+    { "q": "am I on track for my NHS hours?", "tool": "my_progress" },
+    { "q": "what's on my schedule this week", "tool": "my_schedule" },
+    { "q": "summarize my volunteering history", "tool": "my_history" },
+    { "q": "I want to become a nurse", "tool": "career_plan" },
+    { "q": "I want to be an engineer when I grow up", "tool": "career_plan" },
+    { "q": "tell me about Cosley Zoo", "tool": "organization_info" },
+    { "q": "what should I do next?", "tool": "my_recommendations" },
+    { "q": "recommend something for me", "tool": "my_recommendations" },
+    { "q": "food pantry near me", "tool": "search_opportunities" },
+    { "q": "something with little kids after school", "tool": "search_opportunities" },
+    { "q": "my squad wants to volunteer together", "tool": "squad_opportunities" },
+    { "q": "helping seniors on sundays", "tool": "search_opportunities" },
+    { "q": "what have I done so far?", "tool": "my_history" },
+    { "q": "upcoming shifts", "tool": "my_schedule" },
+    { "q": "virtual volunteering I can do from home", "tool": "search_opportunities" },
+    { "q": "I'd like to work in a hospital someday, what should I do", "tool": "career_plan" }
+  ]
+}
