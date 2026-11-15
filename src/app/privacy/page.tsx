@@ -21,6 +21,16 @@ export default function PrivacyPage() {
         and we do not show ads.
       </p>
 
+      <h2 className="mt-6 text-lg font-semibold text-slate-900">AI features</h2>
+      <p className="mt-1">
+        Some features send text or images to an AI service (Anthropic Claude, Google Gemini or OpenAI) to be read: listing text, what
+        you type to Hero AI, reflections, and flyer photos. We remove names, emails, phone numbers and ZIP codes first where we can. Voice
+        input sends your recording to Google Gemini or OpenAI to be turned into text (or uses your browser&apos;s speech recognition).
+        We don&apos;t store Hero AI conversations or voice recordings. We log only which feature used the AI and whether it worked.
+        Matching by meaning runs on our own server. More in{" "}
+        <Link href="/how-our-ai-works" className="font-medium text-brand-700 underline">how our AI works</Link>.
+      </p>
+
       <h2 className="mt-6 text-lg font-semibold text-slate-900">Who can see it</h2>
       <p className="mt-1">
         Organizations you apply to may see your application and the profile details tied to it. Site administrators can see accounts
