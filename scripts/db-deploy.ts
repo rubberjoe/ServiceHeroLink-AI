@@ -164,6 +164,10 @@ async function main() {
     ["Fix student locations from exact ZIPs", async () => (await import("../src/lib/data-cleanup")).fixStudentLocations()],
     ["Tag listing skills", async () => (await import("../src/lib/skill-tagger")).tagAllListings()],
     ["Embed listings", async () => (await import("../src/lib/embeddings")).embedAllListings()],
+    ["Train demand model (if missing or a week old)", async () => {
+      const { trained, report } = await (await import("../src/lib/demand")).ensureDemandModel();
+      return trained ? `trained on ${report.dataSource} data: ${report.chosen}, test MAE ${report.candidates.find((c) => c.name === report.chosen && c.params === report.chosenParams)?.testMAE}` : "up to date";
+    }],
   ];
   for (const [label, step] of steps) {
     try {

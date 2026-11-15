@@ -66,6 +66,7 @@ export function Navbar() {
       : [
           { href: "/org-dashboard", label: "Dashboard" },
           { href: "/org-dashboard/opportunities", label: "Opportunities" },
+          { href: "/org-dashboard/ai", label: "AI Insights" },
           { href: "/org-dashboard/applications", label: "Applications" },
           { href: "/org-dashboard/schedule", label: "Schedule" },
           { href: "/org-dashboard/impact", label: "Impact" },

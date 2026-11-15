@@ -5,6 +5,7 @@ import { useSession } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { formatTimestamp } from "@/lib/utils";
+import { ApplicantCheck } from "@/components/ApplicantCheck";
 import { Suspense } from "react";
 
 interface App {
@@ -201,6 +202,8 @@ function ApplicationsList() {
                       <span className="font-medium">Message:</span> {app.message}
                     </p>
                   )}
+
+                  <ApplicantCheck applicationId={app.id} />
 
                   {completing === app.id ? (
                     <form

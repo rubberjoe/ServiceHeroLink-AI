@@ -9,6 +9,7 @@ import { Navbar } from "@/components/Navbar";
 import { FlyerLoading } from "@/components/FlyerLoading";
 import { CATEGORIES, DAYS_OF_WEEK, SKILLS } from "@/lib/utils";
 import { shrinkImage } from "@/lib/shrink-image";
+import { ImproveWithAi, WriteWithAi, type ListingDraft } from "@/components/ListingAiTools";
 
 type FormState = {
   title: string;
@@ -119,7 +120,8 @@ export function OpportunityForm({ editId }: { editId?: string }) {
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
-    router.push(editId ? "/org-dashboard/opportunities" : "/org-dashboard");
+    // A new listing goes straight to its forecast and matched-volunteer count
+    router.push(editId ? "/org-dashboard/opportunities" : data.id ? `/org-dashboard/ai?created=${data.id}` : "/org-dashboard");
     router.refresh();
   }
 
@@ -223,6 +225,24 @@ export function OpportunityForm({ editId }: { editId?: string }) {
         </section>
         )}
 
+        {loaded && !editId && (
+          <WriteWithAi
+            onDraft={(d: ListingDraft) =>
+              setForm((prev) => ({
+                ...prev,
+                title: d.title || prev.title,
+                description:
+                  [d.description, d.responsibilities.length ? `\n\nWhat you'll do:\n${d.responsibilities.map((x) => `- ${x}`).join("\n")}` : ""].join("").trim() ||
+                  prev.description,
+                requirements: d.requirements || prev.requirements,
+                categories: d.categories.length ? d.categories.filter((c) => CATEGORIES.includes(c)) : prev.categories,
+                requiredSkills: d.skills.filter((sk) => SKILLS.includes(sk)).length ? d.skills.filter((sk) => SKILLS.includes(sk)) : prev.requiredSkills,
+                minAge: d.suggestedMinAge ?? prev.minAge,
+              }))
+            }
+          />
+        )}
+
         {loaded && (
         <form onSubmit={handleSubmit} className="mt-6 space-y-6">
           {error && (
@@ -253,6 +273,7 @@ export function OpportunityForm({ editId }: { editId?: string }) {
                   setForm({ ...form, description: e.target.value })
                 }
               />
+              <ImproveWithAi text={form.description} onAccept={(t) => setForm((prev) => ({ ...prev, description: t }))} />
             </div>
             <div>
               <label className="label" htmlFor="requirements">Requirements</label>
