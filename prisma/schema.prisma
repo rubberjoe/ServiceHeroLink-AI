@@ -1,0 +1,580 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  passwordHash  String
+  name          String
+  role          String    // STUDENT | ORGANIZATION | ADMIN
+  status        String    @default("ACTIVE") // ACTIVE | SUSPENDED | DEACTIVATED
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  studentProfile StudentProfile?
+  organization   Organization?  // legacy 1:1 owner link (also mirrored in OrganizationMember)
+  memberships    OrganizationMember[]
+  accounts       Account[]
+  sessions       Session[]
+  reportsFiled   Report[]       @relation("Reporter")
+  auditLogs      AuditLog[]
+  adminNotes     AdminNote[]
+  notifications  AdminNotification[]
+  pushSubscriptions PushSubscription[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model StudentProfile {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  age             Int?
+  parentConsentAt DateTime? // when a student under 18 confirmed a parent or guardian knows (sign-up)
+  zipCode         String?
+  city            String?
+  state           String?
+  latitude        Float?
+  longitude       Float?
+  travelDistance  Int      @default(15)
+  bio             String?
+  availableDays   String?
+  availableTimes  String?
+  interests       String?
+  skills          String?
+  preferredCategories String?
+  totalHours      Float    @default(0)
+  school          String?
+  leaderboardOptIn Boolean @default(false)
+  hourGoal        Float?    // e.g. 40 for a graduation requirement
+  hourGoalLabel   String?   // "NHS", "Graduation", …
+  hourGoalDue     DateTime?
+  recordToken     String?   @unique // counselor/parent read-only link; null = no link
+  urgentAlerts    Boolean  @default(true) // "help needed now" alerts
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  applications    Application[]
+  savedOpportunities SavedOpportunity[]
+  volunteerHours  VolunteerHour[]
+  shiftAssignments ShiftAssignment[]
+  waitlistEntries ShiftWaitlist[]
+  skips           OpportunitySkip[]
+  shiftRatings    ShiftRating[]
+  thankYouNotes   ThankYouNote[]
+  reflections     Reflection[]
+  personalPlans   PersonalPlan[]
+
+  // AI growth features (see src/lib/skills.ts and src/lib/recommend.ts)
+  goalSkills      String?  // JSON: 2-3 of the 8 career skills the student wants to build
+  avoidText       String?  // what the student typed, e.g. "no animals, nothing before 9"
+  avoidRules      String?  // JSON AvoidRules our code applies as hard filters
+  careerGoal      String?  // last career typed into the career path planner
+  embedding       Float[]  @default([]) // meaning vector of the profile text (all-MiniLM-L6-v2)
+}
+
+model Organization {
+  id          String   @id @default(cuid())
+  userId      String   @unique // primary owner (legacy + convenience)
+  slug        String   @unique
+  name        String
+  tagline     String?
+  description String?
+  mission     String?
+  whyVolunteer String?
+  ourImpact   String?
+  logoUrl     String?
+  coverUrl    String?
+  website     String?
+  email       String?
+  phone       String?
+  address     String?
+  city        String?
+  state       String?
+  zipCode     String?
+  latitude    Float?
+  longitude   Float?
+  causes      String?  // JSON array
+  socialLinks String?  // JSON {twitter, facebook, instagram, linkedin}
+  themeColor  String?  @default("#16a34a")
+  galleryUrls String?  // JSON array of image URLs
+  orgType     String?  @default("NONPROFIT") // NONPROFIT | COMMUNITY | GOVERNMENT | SCHOOL | OTHER
+  verificationStatus String @default("PENDING") // PENDING | VERIFIED | REJECTED | SUSPENDED
+  profileViews Int     @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user          User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  members       OrganizationMember[]
+  opportunities VolunteerOpportunity[]
+  verifications OrganizationVerification[]
+  reports       Report[]
+  adminNotes    AdminNote[]
+  shiftRatings  ShiftRating[]
+  thankYouNotes ThankYouNote[]
+
+  @@index([verificationStatus])
+  @@index([name])
+  @@index([slug])
+  @@index([city])
+}
+
+model OrganizationMember {
+  id             String   @id @default(cuid())
+  organizationId String
+  userId         String
+  role           String   @default("OWNER") // OWNER | ADMIN | EDITOR | VIEWER
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, userId])
+  @@index([userId])
+}
+
+model OrganizationVerification {
+  id             String   @id @default(cuid())
+  organizationId String
+  status         String   @default("PENDING") // PENDING | VERIFIED | REJECTED | MORE_INFO | SUSPENDED
+  website        String?
+  taxId          String?
+  officialEmail  String?
+  address        String?
+  missionExplain String?
+  evidenceNotes  String?
+  rejectionReason String?
+  verificationNotes String? // internal admin notes
+  reviewedBy     String?
+  reviewedAt     DateTime?
+  submittedAt    DateTime @default(now())
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+  @@index([organizationId])
+}
+
+model Category {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String?
+  icon        String?
+  opportunities OpportunityCategory[]
+}
+
+model Skill {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String?
+  opportunitySkills OpportunitySkill[]
+}
+
+model VolunteerOpportunity {
+  id              String   @id @default(cuid())
+  organizationId  String
+  title           String
+  description     String
+  requirements    String?
+  coverImageUrl   String?
+  galleryUrls     String?  // JSON array
+  location        String?
+  address         String?
+  city            String?
+  state           String?
+  zipCode         String?
+  latitude        Float?
+  longitude       Float?
+  startDate       DateTime?
+  endDate         DateTime?
+  startTime       String?
+  endTime         String?
+  daysOfWeek      String?
+  spotsAvailable  Int      @default(10)
+  spotsFilled     Int      @default(0)
+  minAge          Int?
+  maxAge          Int?
+  status          String   @default("OPEN") // OPEN | CLOSED | FILLED | DRAFT | ARCHIVED | REMOVED
+  isRemote        Boolean  @default(false)
+  applicationQuestions String?
+  viewCount       Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  categories      OpportunityCategory[]
+  requiredSkills  OpportunitySkill[]
+  applications    Application[]
+  savedBy         SavedOpportunity[]
+  volunteerHours  VolunteerHour[]
+  reports         Report[]
+  shifts          Shift[]
+  skippedBy       OpportunitySkip[]
+  reflections     Reflection[]
+
+  // AI growth features
+  skillTags       String?   // JSON SkillTag[]: which career skills it builds, level 1-3, quoted evidence
+  skillTagSource  String?   // ai | keywords
+  skillTaggedAt   DateTime?
+  setting         String?   // indoor | outdoor | both | unknown (for "indoor only" avoid rules)
+  embedding       Float[]   @default([])
+  safetyFlags     String?   // JSON flags from the new-listing safety check
+
+  @@index([organizationId])
+  @@index([status])
+  @@index([city])
+  @@index([startDate])
+}
+
+model OpportunityCategory {
+  opportunityId String
+  categoryId    String
+  opportunity VolunteerOpportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  category    Category             @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  @@id([opportunityId, categoryId])
+}
+
+model OpportunitySkill {
+  opportunityId String
+  skillId       String
+  isRequired    Boolean @default(false)
+  opportunity VolunteerOpportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  skill       Skill                @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  @@id([opportunityId, skillId])
+}
+
+model Application {
+  id              String   @id @default(cuid())
+  studentId       String
+  opportunityId   String
+  status          String   @default("SUBMITTED")
+  answers         String?
+  matchScore      Float?
+  matchReasons    String?
+  message         String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  student         StudentProfile       @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  opportunity     VolunteerOpportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  @@unique([studentId, opportunityId])
+}
+
+model SavedOpportunity {
+  id            String   @id @default(cuid())
+  studentId     String
+  opportunityId String
+  createdAt     DateTime @default(now())
+  student       StudentProfile       @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  opportunity   VolunteerOpportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  @@unique([studentId, opportunityId])
+}
+
+model VolunteerHour {
+  id            String   @id @default(cuid())
+  studentId     String
+  opportunityId String
+  hours         Float
+  date          DateTime @default(now())
+  notes         String?
+  verified      Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  student       StudentProfile       @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  opportunity   VolunteerOpportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+}
+
+model Report {
+  id             String   @id @default(cuid())
+  reporterId     String
+  organizationId String?
+  opportunityId  String?
+  type           String   // FAKE_ORG | MISLEADING | INAPPROPRIATE | SPAM | INCORRECT | SUSPICIOUS | OTHER
+  description    String
+  status         String   @default("OPEN") // OPEN | UNDER_REVIEW | RESOLVED | DISMISSED
+  assignedTo     String?
+  resolution     String?
+  internalNotes  String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  reporter     User                  @relation("Reporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  organization Organization?         @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  opportunity  VolunteerOpportunity? @relation(fields: [opportunityId], references: [id], onDelete: SetNull)
+
+  @@index([status])
+  @@index([organizationId])
+  @@index([opportunityId])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  action    String
+  targetType String  // ORGANIZATION | OPPORTUNITY | USER | REPORT | VERIFICATION
+  targetId  String?
+  metadata  String?  // JSON
+  createdAt DateTime @default(now())
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([action])
+  @@index([targetType, targetId])
+  @@index([createdAt])
+}
+
+model AdminNote {
+  id             String   @id @default(cuid())
+  organizationId String
+  authorId       String
+  note           String
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  author       User         @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+}
+
+model AdminNotification {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String
+  body      String?
+  link      String?
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, read])
+}
+
+
+// ─── Scheduling / shifts (additive) ─────────────────────────────────────────
+// Shift belongs to an opportunity. ShiftRole is a named role within a shift.
+// ShiftAssignment links a StudentProfile to a role on a shift.
+
+model Shift {
+  id             String   @id @default(cuid())
+  opportunityId  String
+  title          String
+  date           DateTime // calendar date of the shift (time portion ignored)
+  startTime      String   // "HH:mm" 24h
+  endTime        String   // "HH:mm" 24h
+  description    String?
+  capacity       Int?     // optional overall shift capacity
+  status         String   @default("OPEN") // OPEN | CANCELLED | COMPLETED
+  urgentAlertAt  DateTime? // "help needed now" alert already sent
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  opportunity    VolunteerOpportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  roles          ShiftRole[]
+  assignments    ShiftAssignment[]
+  waitlist       ShiftWaitlist[]
+
+  @@index([opportunityId])
+  @@index([date])
+  @@index([status])
+}
+
+model ShiftRole {
+  id          String   @id @default(cuid())
+  shiftId     String
+  name        String
+  description String?
+  capacity    Int      @default(1)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  shift       Shift             @relation(fields: [shiftId], references: [id], onDelete: Cascade)
+  assignments ShiftAssignment[]
+  waitlist    ShiftWaitlist[]
+
+  @@index([shiftId])
+}
+
+model ShiftAssignment {
+  id          String   @id @default(cuid())
+  shiftId     String
+  roleId      String
+  studentId   String   // StudentProfile.id
+  status      String   @default("ASSIGNED") // ASSIGNED | CONFIRMED | COMPLETED | CANCELLED
+  notes       String?
+  remindedDayAt  DateTime? // 24-hour reminder sent
+  remindedHourAt DateTime? // 2-hour reminder sent
+  assignedAt  DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  shift       Shift          @relation(fields: [shiftId], references: [id], onDelete: Cascade)
+  role        ShiftRole      @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  student     StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  rating      ShiftRating?
+  thankYou    ThankYouNote?
+
+  @@unique([shiftId, roleId, studentId])
+  @@index([shiftId])
+  @@index([roleId])
+  @@index([studentId])
+  @@index([status])
+}
+
+
+// ─── Engagement (additive) ──────────────────────────────────────────────────
+
+// Browser push endpoint for one device (Web Push / VAPID).
+model PushSubscription {
+  id        String   @id @default(cuid())
+  userId    String
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// First in line gets promoted automatically when someone on the role cancels.
+model ShiftWaitlist {
+  id        String   @id @default(cuid())
+  shiftId   String
+  roleId    String
+  studentId String
+  createdAt DateTime @default(now())
+
+  shift   Shift          @relation(fields: [shiftId], references: [id], onDelete: Cascade)
+  role    ShiftRole      @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  student StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([shiftId, roleId, studentId])
+  @@index([shiftId, roleId, createdAt])
+}
+
+// "Not for me" swipes, so Discover doesn't show them again on any device.
+model OpportunitySkip {
+  studentId     String
+  opportunityId String
+  createdAt     DateTime @default(now())
+
+  student     StudentProfile       @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  opportunity VolunteerOpportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+
+  @@id([studentId, opportunityId])
+}
+
+// A student's quick review of a completed shift.
+model ShiftRating {
+  id             String   @id @default(cuid())
+  assignmentId   String   @unique
+  studentId      String
+  organizationId String
+  positive       Boolean
+  tags           String?  // JSON array of tag keys
+  createdAt      DateTime @default(now())
+
+  assignment   ShiftAssignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  student      StudentProfile  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  organization Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+}
+
+// An organization's thank-you to a volunteer after a completed shift.
+model ThankYouNote {
+  id             String   @id @default(cuid())
+  assignmentId   String   @unique
+  studentId      String
+  organizationId String
+  message        String
+  createdAt      DateTime @default(now())
+
+  assignment   ShiftAssignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  student      StudentProfile  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  organization Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([studentId])
+}
+// ─── AI growth features (additive) ──────────────────────────────────────────
+
+// A few sentences a student writes after volunteering. The AI picks out which career
+// skills they used and quotes the sentence that proves it; our code keeps only quotes
+// that really appear in the text.
+model Reflection {
+  id            String   @id @default(cuid())
+  studentId     String   // StudentProfile.id
+  opportunityId String?
+  text          String
+  evidence      String?  // JSON [{skill, quote}]
+  source        String   @default("keywords") // ai | keywords
+  createdAt     DateTime @default(now())
+
+  student       StudentProfile        @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  opportunity   VolunteerOpportunity? @relation(fields: [opportunityId], references: [id], onDelete: SetNull)
+
+  @@index([studentId])
+}
+
+// Small key/value store, e.g. the ranking weights learned from applications.
+model AppSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+/// A volunteer opportunity a student found on their own (for example on a paper flyer) and
+/// saved just for themselves. Only that student sees it; it is not a public listing.
+model PersonalPlan {
+  id               String    @id @default(cuid())
+  studentId        String    // StudentProfile.id
+  title            String
+  organizationName String?
+  description      String?
+  address          String?
+  city             String?
+  state            String?
+  zipCode          String?
+  date             DateTime?
+  startTime        String?   // "HH:MM"
+  endTime          String?   // "HH:MM"
+  status           String    @default("PLANNED") // PLANNED | DONE | CANCELLED
+  hours            Float?    // what the student says they did; never counted as verified
+  source           String    @default("manual") // flyer | manual
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  student          StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([studentId])
+}

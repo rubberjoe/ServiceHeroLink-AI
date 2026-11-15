@@ -1,0 +1,4 @@
+{
+  "_instructions": "Ask 10 friends to describe themselves in a sentence or two and pick their 5 favorite listings from the full list on the site. Add one entry per friend below (copy the listing titles exactly). Then run: npx tsx scripts/eval-embeddings.ts",
+  "friends": []
+}

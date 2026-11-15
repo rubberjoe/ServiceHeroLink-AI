@@ -1,0 +1,22 @@
+[
+  { "text": "no animals, nothing before 9, not on Sundays", "expect": { "avoidCategories": ["Animals"], "earliestStart": "09:00", "avoidDays": ["Sunday"] } },
+  { "text": "I'm allergic to cats", "expect": { "avoidCategories": ["Animals"] } },
+  { "text": "I can't do mornings", "expect": { "earliestStart": "12:00" } },
+  { "text": "nothing on weekends please", "expect": { "avoidDays": ["Saturday", "Sunday"] } },
+  { "text": "I faint at the sight of blood", "expect": { "avoidCategories": ["Healthcare"] } },
+  { "text": "no outdoor stuff, I get bad hay fever", "expect": { "indoorOnly": true } },
+  { "text": "I have practice, so nothing before 5:30 pm", "expect": { "earliestStart": "17:30" } },
+  { "text": "not good with little kids", "expect": { "avoidCategories": ["Youth"] } },
+  { "text": "nothing late at night, my parents won't let me", "expect": { "latestEnd": "20:00" } },
+  { "text": "dogs scare me", "expect": { "avoidCategories": ["Animals"] } },
+  { "text": "I don't want to work in a hospital or nursing home", "expect": { "avoidCategories": ["Healthcare", "Senior Assistance"] } },
+  { "text": "no Fridays or Saturdays", "expect": { "avoidDays": ["Friday", "Saturday"] } },
+  { "text": "I hate being stuck inside all day", "expect": { "outdoorOnly": true } },
+  { "text": "nothing that starts before 10am", "expect": { "earliestStart": "10:00" } },
+  { "text": "no food pantries, I have a peanut allergy", "expect": { "avoidCategories": ["Food Assistance"] } },
+  { "text": "not into sports at all", "expect": { "avoidCategories": ["Sports & Recreation"] } },
+  { "text": "I can't be out after 6pm", "expect": { "latestEnd": "18:00" } },
+  { "text": "school nights are hard, only weekends work", "expect": { "avoidDays": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] } },
+  { "text": "I'd rather skip anything with old people, it makes me sad", "expect": { "avoidCategories": ["Senior Assistance"] } },
+  { "text": "no mornings and no animals because of my asthma", "expect": { "avoidCategories": ["Animals"], "earliestStart": "12:00" } }
+]

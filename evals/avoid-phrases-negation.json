@@ -1,0 +1,17 @@
+[
+  { "text": "I love animals but kids scare me", "expect": { "avoidCategories": ["Youth"] } },
+  { "text": "I don't mind kids, just no hospitals", "expect": { "avoidCategories": ["Healthcare"] } },
+  { "text": "I'm not afraid of dogs, I just can't do weekends", "expect": { "avoidDays": ["Saturday", "Sunday"] } },
+  { "text": "I like being outside, but nothing with old people", "expect": { "avoidCategories": ["Senior Assistance"] } },
+  { "text": "dont put me near needles", "expect": { "avoidCategories": ["Healthcare"] } },
+  { "text": "I’m not a morning person", "expect": { "earliestStart": "12:00" } },
+  { "text": "I'm only free 3-6pm", "expect": { "earliestStart": "15:00", "latestEnd": "18:00" } },
+  { "text": "I can only do Saturdays", "expect": { "avoidDays": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Sunday"] } },
+  { "text": "only indoor stuff please, bugs freak me out", "expect": { "indoorOnly": true } },
+  { "text": "cooking is fine, but I hate getting dirty", "expect": { "indoorOnly": true } },
+  { "text": "nothing past dinner on school nights", "expect": { "latestEnd": "18:00", "avoidDays": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] } },
+  { "text": "I have no problem with animals but I'm allergic to pollen", "expect": { "indoorOnly": true } },
+  { "text": "anything except sports and construction", "expect": { "avoidCategories": ["Sports & Recreation", "Housing"] } },
+  { "text": "nothing before noon", "expect": { "earliestStart": "12:00" } },
+  { "text": "not into museums or history stuff", "expect": { "avoidCategories": ["Arts & Culture", "History"] } }
+]

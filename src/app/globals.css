@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground: #0f172a;
+  --background: #f8fafc;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900;
+  }
+  .card {
+    @apply rounded-xl border border-slate-200 bg-white shadow-sm;
+  }
+  .input {
+    @apply block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500;
+  }
+  .label {
+    @apply block text-sm font-medium text-slate-700 mb-1;
+  }
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+  .match-high {
+    @apply bg-brand-100 text-brand-800;
+  }
+  .match-medium {
+    @apply bg-amber-100 text-amber-800;
+  }
+  .match-low {
+    @apply bg-slate-100 text-slate-700;
+  }
+}
+
+
+/* Polish */
+html { scroll-behavior: smooth; }
+:focus-visible { outline: 2px solid #16a34a; outline-offset: 2px; border-radius: 4px; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fadeUp 0.5s ease-out both; }
+@keyframes shimmer { 0% { background-position: -200px 0; } 100% { background-position: calc(200px + 100%) 0; } }
+.skeleton { border-radius: 6px; background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%); background-size: 200px 100%; animation: shimmer 1.4s infinite; }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+@keyframes confetti-fall { 0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(105vh) rotate(720deg); opacity: 0.9; } }
+
+/* Accessibility options (toggled from the "Aa" button) */
+html.a11y-large { font-size: 118%; }
+html.a11y-contrast [data-site-bg] { display: none; }
+html.a11y-contrast body { background: #fff; }
+html.a11y-contrast .text-slate-400, html.a11y-contrast .text-slate-500, html.a11y-contrast .text-slate-600 { color: #1e293b !important; }
+html.a11y-contrast .border-slate-200, html.a11y-contrast .border-slate-300 { border-color: #475569 !important; }
+html.a11y-contrast a { text-decoration: underline; }
+html.a11y-motion *, html.a11y-motion ::before, html.a11y-motion ::after { animation: none !important; transition: none !important; }
+
+/* Motion */
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.float-slow { animation: float 6s ease-in-out infinite; }
+.btn-primary, .btn-secondary { transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease; }
+.btn-primary:active, .btn-secondary:active { transform: scale(0.96); }
+.stagger > * { animation: fadeUp 0.5s ease-out both; }
+.stagger > *:nth-child(1) { animation-delay: 0.04s; } .stagger > *:nth-child(2) { animation-delay: 0.08s; }
+.stagger > *:nth-child(3) { animation-delay: 0.12s; } .stagger > *:nth-child(4) { animation-delay: 0.16s; }
+.stagger > *:nth-child(5) { animation-delay: 0.20s; } .stagger > *:nth-child(6) { animation-delay: 0.24s; }
+.stagger > *:nth-child(7) { animation-delay: 0.28s; } .stagger > *:nth-child(8) { animation-delay: 0.32s; }
+
+/* Match radar: the shape grows out from the centre */
+@keyframes radarGrow { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.radar-grow { animation: radarGrow 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Impact map pins: a solid dot with a soft pulse ring */
+.vm-pin { position: relative; }
+.vm-pin .dot { position: absolute; inset: 0; border-radius: 9999px; background: #22c55e; border: 2px solid #fff; box-shadow: 0 0 12px 3px rgba(34, 197, 94, 0.7); }
+.vm-pin .ring { position: absolute; inset: -6px; border-radius: 9999px; border: 2px solid rgba(34, 197, 94, 0.8); animation: pinPulse 2.4s ease-out infinite; }
+.vm-pin.busy .dot { background: #f59e0b; box-shadow: 0 0 14px 4px rgba(245, 158, 11, 0.75); }
+.vm-pin.busy .ring { border-color: rgba(245, 158, 11, 0.85); }
+@keyframes pinPulse { 0% { transform: scale(0.6); opacity: 1; } 100% { transform: scale(2.2); opacity: 0; } }
+
+/* ─── More motion ─────────────────────────────────────────────────────────── */
+
+/* Scroll reveal: <Reveal> adds .is-visible when the element scrolls into view.
+   Only hides content when scripting is on, so no-JS visitors still see everything. */
+@media (scripting: enabled) {
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: var(--reveal-delay, 0s); }
+  .reveal.from-left { transform: translateX(-32px); }
+  .reveal.from-right { transform: translateX(32px); }
+  .reveal.zoom { transform: scale(0.94); }
+  .reveal.is-visible { opacity: 1; transform: none; }
+}
+
+/* Hero headline: each word rises into place */
+@keyframes wordRise { from { opacity: 0; transform: translateY(0.6em) rotate(2deg); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+.word-rise > span { display: inline-block; animation: wordRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 70ms + 0.1s); }
+
+/* Shifting gradient text */
+@keyframes gradientShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.text-shimmer { background: linear-gradient(90deg, #bbf7d0, #fde68a, #86efac, #a5f3fc, #bbf7d0); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: gradientShift 8s ease-in-out infinite; }
+
+/* Soft glowing blobs drifting behind the hero */
+@keyframes blobDrift { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(30px, -40px) scale(1.1); } 66% { transform: translate(-20px, 20px) scale(0.95); } }
+.blob { position: absolute; border-radius: 9999px; filter: blur(60px); opacity: 0.45; animation: blobDrift 16s ease-in-out infinite; pointer-events: none; }
+
+/* Light sweep across a button on hover */
+.shine { position: relative; overflow: hidden; isolation: isolate; }
+.shine::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%); transform: translateX(-120%); transition: transform 0.7s ease; }
+.shine:hover::after { transform: translateX(120%); }
+
+/* Gentle attention pulse for primary calls to action */
+@keyframes softPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.5); } 50% { box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); } }
+.pulse-soft { animation: softPulse 2.6s ease-out infinite; }
+
+/* Infinite scrolling strip (duplicate the content once inside .marquee-track) */
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* Menus */
+@keyframes popIn { from { opacity: 0; transform: translateY(-6px) scale(0.97); } to { opacity: 1; transform: none; } }
+.pop-in { animation: popIn 0.18s ease-out both; transform-origin: top right; }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+.slide-down { animation: slideDown 0.25s ease-out both; }
+
+/* Logo wiggles when hovered */
+@keyframes wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-12deg) scale(1.08); } 75% { transform: rotate(10deg) scale(1.08); } }
+a:hover > .logo-mark { animation: wiggle 0.5s ease-in-out; }
+
+/* Progress bars fill when revealed */
+.bar-fill { transform-origin: left; transform: scaleX(0); transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.2s; }
+.is-visible .bar-fill, .bar-fill.is-visible { transform: scaleX(1); }
+
+/* Timeline dots pop in one after another */
+@keyframes dotPop { 0% { transform: scale(0); } 70% { transform: scale(1.25); } 100% { transform: scale(1); } }
+.is-visible .dot-pop { animation: dotPop 0.45s ease-out both; animation-delay: calc(var(--i, 0) * 120ms + 0.2s); }
+
+/* Mobile tab bar: active tab icon bounces */
+@keyframes tabBounce { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-4px); } }
+.tab-active svg { animation: tabBounce 0.4s ease-out; }
+
+/* Accessibility "Reduce motion" + OS setting: show revealed content immediately */
+@media (prefers-reduced-motion: reduce) { .reveal, .bar-fill { opacity: 1 !important; transform: none !important; } .marquee-track { animation: none; } }
+html.a11y-motion .reveal, html.a11y-motion .bar-fill { opacity: 1 !important; transform: none !important; }
+
+/* ─── Phones ──────────────────────────────────────────────────────────────── */
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-x: clip; }
+/* Room for the fixed bottom tab bar and the iPhone home indicator */
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+@media (max-width: 767px) {
+  /* 16px inputs stop iOS Safari from zooming in when a field is tapped */
+  .input, input, select, textarea { font-size: 16px; }
+  .btn-primary, .btn-secondary { min-height: 44px; }
+}
+
+/* Hidden until i18n.tsx has swapped the page to Spanish (see layout.tsx) */
+html.i18n-pending body { visibility: hidden; }
