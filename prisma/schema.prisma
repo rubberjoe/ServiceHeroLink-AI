@@ -100,6 +100,8 @@ model StudentProfile {
   avoidRules      String?  // JSON AvoidRules our code applies as hard filters
   careerGoal      String?  // last career typed into the career path planner
   embedding       Float[]  @default([]) // meaning vector of the profile text (all-MiniLM-L6-v2)
+  /// pgvector copy of `embedding`, kept in sync by a database trigger; searched with raw SQL
+  embeddingVec    Unsupported("vector(384)")?
 }
 
 model Organization {
@@ -141,6 +143,7 @@ model Organization {
   adminNotes    AdminNote[]
   shiftRatings  ShiftRating[]
   thankYouNotes ThankYouNote[]
+  recruitmentMessages RecruitmentMessage[]
 
   @@index([verificationStatus])
   @@index([name])
@@ -242,6 +245,7 @@ model VolunteerOpportunity {
   shifts          Shift[]
   skippedBy       OpportunitySkip[]
   reflections     Reflection[]
+  recruitmentMessages RecruitmentMessage[]
 
   // AI growth features
   skillTags       String?   // JSON SkillTag[]: which career skills it builds, level 1-3, quoted evidence
@@ -249,6 +253,8 @@ model VolunteerOpportunity {
   skillTaggedAt   DateTime?
   setting         String?   // indoor | outdoor | both | unknown (for "indoor only" avoid rules)
   embedding       Float[]   @default([])
+  /// pgvector copy of `embedding`, kept in sync by a database trigger; searched with raw SQL
+  embeddingVec    Unsupported("vector(384)")?
   safetyFlags     String?   // JSON flags from the new-listing safety check
 
   @@index([organizationId])
@@ -577,4 +583,39 @@ model PersonalPlan {
   student          StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
 
   @@index([studentId])
+}
+
+/// One AI request: which feature, which provider and model answered, how long it took, and
+/// whether a backup provider was needed. Never the prompt, the answer or any personal data.
+model AiEvent {
+  id        String   @id @default(cuid())
+  feature   String
+  provider  String
+  model     String
+  ok        Boolean
+  fallback  Boolean  @default(false)
+  ms        Int
+  error     String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([feature])
+}
+
+/// A recruitment message an organization wrote (often drafted by the AI), approved and sent
+/// to students the matching engine picked. The organization sees only how many got it.
+model RecruitmentMessage {
+  id             String   @id @default(cuid())
+  organizationId String
+  opportunityId  String
+  sentById       String
+  body           String
+  recipients     Int
+  createdAt      DateTime @default(now())
+
+  organization Organization         @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  opportunity  VolunteerOpportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([opportunityId])
 }

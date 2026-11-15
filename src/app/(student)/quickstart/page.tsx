@@ -7,6 +7,7 @@ import { Navbar } from "@/components/Navbar";
 import { useT } from "@/lib/i18n";
 import { CAUSES, DAYS } from "@/lib/causes";
 import { CAREER_SKILLS, SKILL_BLURBS } from "@/lib/skills";
+import { VoiceButton } from "@/components/VoiceButton";
 
 type Extras = { age: number | null; zipCode: string | null; skills: string[]; times: string[] };
 
@@ -70,7 +71,10 @@ export default function QuickStart() {
             <Sparkles className="h-4 w-4 text-brand-600" aria-hidden="true" /> {t("ai_title")}
           </label>
           <textarea id="about" rows={3} maxLength={800} className="input mt-2 w-full resize-none" placeholder={t("ai_ph")} value={about} onChange={(e) => setAbout(e.target.value)} />
-          <button className="btn-primary mt-2" disabled={reading || about.trim().length < 8} onClick={readAbout}>{reading ? t("ai_busy") : t("ai_go")}</button>
+          <div className="mt-2 flex items-center gap-2">
+            <button className="btn-primary" disabled={reading || about.trim().length < 8} onClick={readAbout}>{reading ? t("ai_busy") : t("ai_go")}</button>
+            <VoiceButton onText={(v) => setAbout((cur) => (cur ? `${cur} ${v}` : v).slice(0, 800))} disabled={reading} />
+          </div>
           {aiNote && (
             <div role="status" className="fade-up mt-3 text-sm text-slate-700">
               <p>{aiNote}</p>

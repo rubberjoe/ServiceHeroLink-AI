@@ -6,6 +6,7 @@ import { Navbar } from "@/components/Navbar";
 import { SkillRadar, balanceLabel } from "@/components/SkillRadar";
 import { Sparkles, Quote, Compass, FileText, Trash2, Copy, Check } from "lucide-react";
 import { CAREER_SKILLS, GOAL_HOURS, SKILL_BLURBS } from "@/lib/skills";
+import { VoiceButton } from "@/components/VoiceButton";
 
 type Evidence = { skill: string; quote: string };
 type Reflection = { id: string; text: string; opportunity: string | null; evidence: Evidence[]; source: string; createdAt: string };
@@ -220,6 +221,10 @@ export default function GrowthPage() {
                   <textarea className="input mt-1 block w-full" rows={3} maxLength={1500} value={text} onChange={(e) => setText(e.target.value)}
                     placeholder="e.g. I showed two new volunteers how to sort cans. A lady only spoke Spanish, so I helped her find what she needed." />
                 </label>
+                <div className="flex items-center gap-2">
+                  <VoiceButton onText={(t) => setText((cur) => (cur ? `${cur} ${t}` : t).slice(0, 1500))} disabled={posting} />
+                  <span className="text-xs text-slate-500">Or tap the mic and say it.</span>
+                </div>
                 <button className="btn-primary" disabled={posting || text.trim().length < 15} onClick={addReflection}>{posting ? "Reading…" : "Save reflection"}</button>
                 {fresh && (
                   <div role="status" className="fade-up rounded-lg bg-brand-50 p-3 text-sm text-brand-900">

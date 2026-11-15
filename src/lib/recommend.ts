@@ -5,6 +5,7 @@ import { applyAvoid, parseStoredRules, type AvoidRules } from "@/lib/avoid";
 import { makeSemanticScaler } from "@/lib/embeddings";
 import { finalScore, getRankWeights, growthScore, loadVerifiedHours, skillHoursFrom, type RankWeights, type SkillHours } from "@/lib/growth";
 import { cleanGoalSkills, parseSkillTags, type CareerSkill } from "@/lib/skills";
+import { tasteFor, type Taste } from "@/lib/taste";
 
 /**
  * The one place a listing gets scored for a student:
@@ -22,6 +23,8 @@ export type StudentContext = {
   weights: RankWeights;
   /** Listing embedding → 0-1 meaning similarity for this student, or null without embeddings. */
   semantic: ((listingEmbedding: number[]) => number | null) | null;
+  /** Their profile vector after learning from what they applied to, saved, completed or skipped. */
+  taste: Taste;
 };
 
 /** What every scoring query must include from the database. */
@@ -57,13 +60,12 @@ export async function loadStudentContext(profileOrId: StudentProfile | string): 
   const profile =
     typeof profileOrId === "string" ? await prisma.studentProfile.findUnique({ where: { id: profileOrId } }) : profileOrId;
   if (!profile) return null;
-  const [entries, weights, vectors] = await Promise.all([
+  const [entries, weights, vectors, taste] = await Promise.all([
     loadVerifiedHours(profile.id),
     getRankWeights(),
     // Only needed to scale meaning similarity for this student
-    profile.embedding?.length
-      ? prisma.volunteerOpportunity.findMany({ where: { status: "OPEN" }, select: { embedding: true } })
-      : Promise.resolve([]),
+    prisma.volunteerOpportunity.findMany({ where: { status: "OPEN" }, select: { embedding: true } }),
+    tasteFor(profile),
   ]);
   let goals: CareerSkill[] = [];
   try {
@@ -75,7 +77,9 @@ export async function loadStudentContext(profileOrId: StudentProfile | string): 
     skillHours: skillHoursFrom(entries),
     avoid: parseStoredRules(profile.avoidRules),
     weights,
-    semantic: makeSemanticScaler(profile.embedding, vectors.map((v) => v.embedding)),
+    // Meaning similarity uses their taste, which learns from what they do on the site
+    semantic: taste.vector ? makeSemanticScaler(taste.vector, vectors.map((v) => v.embedding)) : null,
+    taste,
   };
 }
 

@@ -101,7 +101,7 @@ const SKILL_WORDS: Record<string, string[]> = {
   sports: ["sports?\\b", "soccer", "basketball", "football", "baseball"],
 };
 
-function withKeywords(text: string, categories: string[], skills: string[]): ParsedProfile {
+export function withKeywords(text: string, categories: string[], skills: string[]): ParsedProfile {
   const t = normalize(text);
   const has = (w: string) => startsWord(t, w);
   // Read one clause at a time: "I love animals but hate sports" → animals only;
@@ -162,7 +162,7 @@ const GOAL_WORDS: [CareerSkill, string[]][] = [
 const WANTING = /\b(?:want to|would like to|hope to|trying to|try to|wish i|get better|improve|learn|work on|practice|grow|build|develop|gain|become|be better|more confident|goal)\b/;
 const REFUSING = /\b(?:not want|not interested|no interest|never want|hate|do not like|would rather not)\b/;
 
-function keywordGoals(text: string): CareerSkill[] {
+export function keywordGoals(text: string): CareerSkill[] {
   const found = new Set<CareerSkill>();
   for (const sentence of normalize(text).split(/[.!?\n]+/)) {
     if (!WANTING.test(sentence)) continue;

@@ -4,12 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { useT } from "@/lib/i18n";
-import { Sparkles, Search, Map, CalendarDays, Clock, User, LayoutDashboard, Users, QrCode, BarChart3 } from "lucide-react";
+import { Sparkles, Search, CalendarDays, Clock, User, LayoutDashboard, Users, QrCode, BarChart3, Bot } from "lucide-react";
 
 const STUDENT = [
-  { href: "/discover", label: "Discover", Icon: Sparkles },
+  { href: "/matches", label: "Matches", Icon: Sparkles },
   { href: "/opportunities", label: "Find", Icon: Search },
-  { href: "/map", label: "Map", Icon: Map },
+  { href: "/hero", label: "Hero AI", Icon: Bot },
   { href: "/my-shifts", label: "Shifts", Icon: CalendarDays },
   { href: "/hours", label: "Hours", Icon: Clock },
   { href: "/profile", label: "Profile", Icon: User },

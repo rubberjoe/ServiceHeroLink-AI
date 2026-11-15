@@ -34,6 +34,7 @@ async function main() {
     avoid: NO_RULES,
     weights: DEFAULT_WEIGHTS,
     semantic: null,
+    taste: { vector: null, positives: 0, negatives: 0 },
   };
   let checked = 0, real = 0, discarded = 0, aiPlans = 0;
   for (const goal of CAREERS) {

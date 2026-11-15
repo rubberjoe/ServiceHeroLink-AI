@@ -43,10 +43,12 @@ export function Navbar() {
     : session
     ? isStudent
       ? [
-          { href: "/discover", label: "Discover" },
+          { href: "/hero", label: "Hero AI" },
+          { href: "/matches", label: "Matches" },
+          { href: "/discover", label: "Discover", more: true },
           { href: "/opportunities", label: "Find Opportunities" },
           { href: "/squad", label: "Squad" },
-          { href: "/map", label: "Map" },
+          { href: "/map", label: "Map", more: true },
           { href: "/hours", label: "My Hours" },
           { href: "/growth", label: "Skill Growth" },
           { href: "/recap", label: "My Year", more: true },
