@@ -108,25 +108,49 @@ export const search_opportunities = tool({
     const removed = rows.length - ranked.length;
     const me = ctx.profile.latitude && ctx.profile.longitude ? { lat: ctx.profile.latitude, lng: ctx.profile.longitude } : getCoordsFromZip(ctx.profile.zipCode);
     const causes = (a.causes ?? []).map(canonicalCause);
-    let list = ranked.filter((l) => {
-      if (causes.length && !l.categories.some((c) => causes.includes(c.category.name))) return false;
-      if (a.days?.length) {
-        const days = parseList(l.daysOfWeek);
-        const onDate = l.startDate ? l.startDate.toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" }) : null;
-        if (!a.days.some((d) => days.includes(d) || onDate === d)) return false;
-      }
-      if (a.timeOfDay && l.startTime) {
-        const [from, to] = TIME_WINDOWS[a.timeOfDay];
-        if (l.startTime < from || l.startTime >= to) return false;
-      }
-      if (a.withinMiles && !l.isRemote) {
-        const it = l.latitude && l.longitude ? { lat: l.latitude, lng: l.longitude } : getCoordsFromZip(l.zipCode);
-        if (!me || !it || haversineDistance(me.lat, me.lng, it.lat, it.lng) > a.withinMiles) return false;
-      }
-      if (a.buildsSkill && !parseSkillTags(l.skillTags).some((t) => t.skill === a.buildsSkill)) return false;
-      if (a.beginnerFriendly && (l.requiredSkills.some((s) => s.isRequired) || (l.requirements && /experience required|must have experience/i.test(l.requirements)))) return false;
-      return true;
-    });
+    // Filters, from the one that matters most to the one we'd drop first if nothing matches
+    type Filter = { name: string; keep: (l: (typeof ranked)[number]) => boolean };
+    const filters: Filter[] = [];
+    if (causes.length) filters.push({ name: "cause", keep: (l) => l.categories.some((c) => causes.includes(c.category.name)) });
+    if (a.buildsSkill) filters.push({ name: "skill", keep: (l) => parseSkillTags(l.skillTags).some((t) => t.skill === a.buildsSkill) });
+    if (a.withinMiles)
+      filters.push({
+        name: "distance",
+        keep: (l) => {
+          if (l.isRemote) return true;
+          const it = l.latitude && l.longitude ? { lat: l.latitude, lng: l.longitude } : getCoordsFromZip(l.zipCode);
+          return !!me && !!it && haversineDistance(me.lat, me.lng, it.lat, it.lng) <= a.withinMiles!;
+        },
+      });
+    if (a.timeOfDay)
+      filters.push({
+        name: "time of day",
+        keep: (l) => {
+          if (!l.startTime) return true;
+          const [from, to] = TIME_WINDOWS[a.timeOfDay!];
+          return l.startTime >= from && l.startTime < to;
+        },
+      });
+    if (a.days?.length)
+      filters.push({
+        name: "days",
+        keep: (l) => {
+          const days = parseList(l.daysOfWeek);
+          const onDate = l.startDate ? l.startDate.toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" }) : null;
+          return a.days!.some((d) => days.includes(d) || onDate === d);
+        },
+      });
+    // Nothing fits every filter: drop the least important ones, one at a time, and say so
+    const relaxed: string[] = [];
+    let active = [...filters];
+    let list = ranked.filter((l) => active.every((f) => f.keep(l)));
+    while (!list.length && active.length > 0) {
+      relaxed.push(active.pop()!.name);
+      list = ranked.filter((l) => active.every((f) => f.keep(l)));
+    }
+    // "No experience": a boost for listings that welcome beginners, not a filter
+    const beginnerOk = (l: (typeof ranked)[number]) =>
+      !l.requiredSkills.some((s) => s.isRequired) && !(l.requirements && /experience required|must have experience/i.test(l.requirements));
     // Meaning: how close each listing is to what they asked for
     let usedMeaning = false;
     if (a.query?.trim()) {
@@ -139,7 +163,7 @@ export const search_opportunities = tool({
         const hi = Math.max(...vals);
         const rel = (id: string) => (hi - lo > 1e-6 ? ((sims.get(id) ?? lo) - lo) / (hi - lo) : 0.5);
         list = list
-          .map((l) => ({ l, r: 0.55 * rel(l.id) + 0.45 * (l.scored.score / 100) + (a.beginnerFriendly && BEGINNER.test(`${l.description} ${l.requirements ?? ""}`) ? 0.05 : 0) }))
+          .map((l) => ({ l, r: 0.55 * rel(l.id) + 0.45 * (l.scored.score / 100) + (a.beginnerFriendly ? (beginnerOk(l) ? 0.1 : 0) + (BEGINNER.test(`${l.description} ${l.requirements ?? ""}`) ? 0.05 : 0) : 0) }))
           .sort((x, y) => y.r - x.r)
           .map((x) => x.l);
       } else {
@@ -158,6 +182,7 @@ export const search_opportunities = tool({
         showing: cards.length,
         rankedBy: usedMeaning ? "meaning of your request + your match score" : "your match score",
         hiddenBecauseNotEligible: removed,
+        relaxedFilters: relaxed,
         results: cards.map((c) => ({ id: c.id, title: c.title, organization: c.organization, when: c.when, city: c.city, matchScore: c.score, why: c.reasons, buildsSkills: c.skills })),
       },
       cards,

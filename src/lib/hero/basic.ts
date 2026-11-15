@@ -78,7 +78,7 @@ export async function heroBasic(h: HeroCtx, message: string, about?: string | nu
   if (!r.ok || s.error) answer = s.error ?? "I couldn't look that up. Try asking another way.";
   else if (intent.tool === "search_opportunities") {
     answer = cards.length
-      ? `I found ${say(s.found, "opportunity", "opportunities")} that fit${s.found > cards.length ? `; here are the top ${cards.length}` : ""}, ranked by ${s.rankedBy}.${s.hiddenBecauseNotEligible ? ` ${say(s.hiddenBecauseNotEligible, "listing was", "listings were")} left out because of your age, your avoid list, or no open spots.` : ""}`
+      ? `${s.relaxedFilters?.length ? `Nothing matched every filter, so I didn't limit by ${s.relaxedFilters.join(" or ")}. ` : ""}I found ${say(s.found, "opportunity", "opportunities")} that fit${s.found > cards.length ? `; here are the top ${cards.length}` : ""}, ranked by ${s.rankedBy}.${s.hiddenBecauseNotEligible ? ` ${say(s.hiddenBecauseNotEligible, "listing was", "listings were")} left out because of your age, your avoid list, or no open spots.` : ""}`
       : "I couldn't find an open opportunity that matches all of that. Try fewer filters, like a different day or a wider distance.";
     followUps.push("What fits me best overall?", "Help me reach my hour goal");
   } else if (intent.tool === "my_recommendations") {

@@ -128,6 +128,29 @@ themselves; make every redirect use volunteermatch-mbnl.onrender.com.
   Flyer reader fills in Spots.
 - Tested on a copy of the production data: 36/36 new checks and 30/30 earlier checks.
 
+## November 15, 2026: AI platform (agent, matching v2, forecasting, recruiting, impact, voice)
+
+**Asked for:** a full AI platform (shared AI layer with correct Gemini fallbacks, hybrid
+matching with embeddings and pgvector, the Hero AI agent, demand forecasting ML, a recruitment
+assistant for organizations, impact intelligence, responsible-AI safeguards, tests and an
+evaluation report), plus voice input.
+
+What the assistant wrote is listed in AI_ARCHITECTURE.md (features, files, endpoints,
+migration). Highlights of the process:
+- Checked Google's model list first: `gemini-3.7-flash` was deprecated, so the default chain is
+  now gemini-3.8-flash → gemini-3.6-flash → gemini-3.5-flash-lite, and Gemini is the backup
+  when Claude fails (before, only OpenAI was).
+- Wrote gradient boosting, random forest and ridge regression from scratch in TypeScript so
+  they run inside the app, then cross-checked them against scikit-learn on the same data
+  (MAE 1.77 vs 1.74 for boosting, identical ridge).
+- The evaluation found real problems, which were fixed and re-measured: names in a bio changed
+  matches (now removed before embedding: 0 change), and empty profile fields acted as
+  penalties (now neutral). Hybrid Precision@5 went 0.59 → 0.68.
+- No real shift history exists yet, so the demand model is trained on labeled synthetic data
+  and says so on every screen.
+- Tested on a copy of the production data: 19 unit tests and 53 end-to-end checks
+  (student, organization, admin, permissions, privacy).
+
 ### What you changed yourself
 
 _Add your own entries here._

@@ -212,7 +212,7 @@ function OrgAi() {
             <h2 id="fc" className="text-lg font-semibold text-slate-900">Upcoming events</h2>
             {d.events.length === 0 ? (
               <p className="card mt-3 p-6 text-sm text-slate-600">
-                No upcoming events to forecast. Add a date or a weekly schedule to a listing, or add shifts on the <Link href="/org-dashboard/schedule" className="font-medium text-brand-700 underline">Schedule</Link> page.
+                No upcoming events to forecast. Add a date or a weekly schedule to a listing, or add shifts on your <Link href="/org-dashboard/schedule" className="font-medium text-brand-700 underline">Schedule</Link>.
               </p>
             ) : (
               <ul className="mt-3 space-y-3">
