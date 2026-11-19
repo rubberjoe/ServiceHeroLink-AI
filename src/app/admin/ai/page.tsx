@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { FeatureEvalPanel } from "@/components/FeatureEvalPanel";
 
 type Status = {
   aiEnabled: boolean;
@@ -101,6 +102,7 @@ export default function AdminAiPage() {
             )}
             <p className="mt-2 text-[11px] text-slate-500">Only the feature, provider, time and success are logged, never prompts, answers or personal data.</p>
           </div>
+          <FeatureEvalPanel />
           {s.evals && (
             <div className="rounded-xl border border-slate-800 bg-slate-900 p-4 text-sm text-slate-300">
               <p className="font-semibold text-white">{`Latest evaluation (${String(s.evals.ranAt).slice(0, 10)}, ${s.evals.database})`}</p>
