@@ -4,7 +4,7 @@ Connect volunteers with opportunities that match their interests, skills, schedu
 
 **Not affiliated with VolunteerMatch.org.**
 
-**AI platform:** Hero AI (agent), matching by meaning with pgvector, demand forecasting, a
+**AI platform:** ServiceHero AI (agent), matching by meaning with pgvector, demand forecasting, a
 recruitment assistant, impact intelligence and voice input. Architecture, endpoints, test
 results and limitations: [AI_ARCHITECTURE.md](AI_ARCHITECTURE.md). Tests: `npm test`,
 `npm run eval:ai`.

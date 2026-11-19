@@ -52,10 +52,10 @@ export default async function HowOurAiWorks() {
     },
     {
       icon: MessagesSquare,
-      title: "Natural interaction: Hero AI",
-      body: "Ask Hero AI things like \"find me STEM volunteering this weekend\" or \"help me reach my hour goal.\" It's an agent: it decides which of 10 tools to use (search, your hours, your schedule, career paths…), our code runs each tool with your permissions only, and it answers from the results.",
-      how: ev ? `Hero AI never applies or changes anything without your OK. In testing it passed ${ev.hero.safetyChecks.filter((c: any) => c.pass).length} of ${ev.hero.safetyChecks.length} permission and safety checks.` : "It never applies or changes anything without your OK.",
-      link: { href: "/hero", label: "Talk to Hero AI" },
+      title: "Natural interaction: ServiceHero AI",
+      body: "Ask ServiceHero AI things like \"find me STEM volunteering this weekend\" or \"help me reach my hour goal.\" It's an agent: it decides which of 10 tools to use (search, your hours, your schedule, career paths…), our code runs each tool with your permissions only, and it answers from the results.",
+      how: ev ? `ServiceHero AI never applies or changes anything without your OK. In testing it passed ${ev.hero.safetyChecks.filter((c: any) => c.pass).length} of ${ev.hero.safetyChecks.length} permission and safety checks.` : "It never applies or changes anything without your OK.",
+      link: { href: "/hero", label: "Talk to ServiceHero AI" },
     },
     {
       icon: Globe2,
@@ -67,11 +67,11 @@ export default async function HowOurAiWorks() {
   ];
 
   const safeguards = [
-    { icon: Lock, title: "Privacy", text: "We never send names, emails, phone numbers or ZIP codes to an AI. Hero AI conversations and voice recordings aren't stored. Organizations only see how many students they invite, never who. Town-level counts under 5 students are hidden." },
+    { icon: Lock, title: "Privacy", text: "We never send names, emails, phone numbers or ZIP codes to an AI. ServiceHero AI conversations and voice recordings aren't stored. Organizations only see how many students they invite, never who. Town-level counts under 5 students are hidden." },
     { icon: UserCheck, title: "People decide", text: "The AI suggests; people decide. Students confirm every application. Organizations approve every message, and the AI never ranks, scores or rejects applicants: it only checks an application against the listing's own stated requirements, with quotes." },
     { icon: Scale, title: "Fairness", text: ev?.fairness ? `We test whether changing only a person's name changes their matches. After we found the meaning model reacted to names, we started removing names before matching; the latest test shows an average change of ${ev.fairness.meanScoreChange} points and ${Math.round(ev.fairness.top5Overlap * 100)}% identical top 5 lists. Applicant checks are name- and school-blind.` : "Matching and applicant checks remove names and schools first, and the forecast never uses anything about individual volunteers." },
-    { icon: ShieldCheck, title: "Checks on the AI", text: "Answers are structured data our code validates. Quotes must really appear in the source, numbers must match our counts, and Hero AI can only show listings our database returned. Text from users or listings is treated as data, never as instructions (protection against prompt injection)." },
-    { icon: AlertTriangle, title: "Safe for teens", text: "New listings are screened for requests for money, personal contact or private meeting places before going live. Age limits are hard rules. Hero AI points anyone in crisis to a trusted adult or 988." },
+    { icon: ShieldCheck, title: "Checks on the AI", text: "Answers are structured data our code validates. Quotes must really appear in the source, numbers must match our counts, and ServiceHero AI can only show listings our database returned. Text from users or listings is treated as data, never as instructions (protection against prompt injection)." },
+    { icon: AlertTriangle, title: "Safe for teens", text: "New listings are screened for requests for money, personal contact or private meeting places before going live. Age limits are hard rules. ServiceHero AI points anyone in crisis to a trusted adult or 988." },
     { icon: FlaskConical, title: "Honest about data", text: "Where we don't have enough real data yet (volunteer demand), the model is trained on synthetic data and every forecast says so. If every AI provider is down, features keep working with simpler rules and tell you." },
   ];
 

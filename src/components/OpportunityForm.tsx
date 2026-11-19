@@ -9,7 +9,7 @@ import { Navbar } from "@/components/Navbar";
 import { FlyerLoading } from "@/components/FlyerLoading";
 import { CATEGORIES, DAYS_OF_WEEK, SKILLS } from "@/lib/utils";
 import { shrinkImage } from "@/lib/shrink-image";
-import { ImproveWithAi, WriteWithAi, type ListingDraft } from "@/components/ListingAiTools";
+import { ImproveWithAi, ListingAssistant, WriteWithAi, type ListingDraft, type SuggestedTag } from "@/components/ListingAiTools";
 
 type FormState = {
   title: string;
@@ -44,6 +44,7 @@ export function OpportunityForm({ editId }: { editId?: string }) {
   const [flyerNote, setFlyerNote] = useState<{ ok: boolean; warnings: string[]; text?: string } | null>(null);
   const [held, setHeld] = useState<{ label: string; evidence: string }[] | null>(null);
   const [loaded, setLoaded] = useState(!editId);
+  const [approvedTags, setApprovedTags] = useState<SuggestedTag[] | null>(null);
   const [form, setForm] = useState<FormState>({
     title: "",
     description: "",
@@ -97,6 +98,7 @@ export function OpportunityForm({ editId }: { editId?: string }) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         ...form,
+        approvedSkillTags: approvedTags ?? undefined,
         maxAge: form.maxAge ? parseInt(form.maxAge) : null,
         applicationQuestions: form.questions
           ? form.questions.split("\n").filter(Boolean)
@@ -510,6 +512,8 @@ export function OpportunityForm({ editId }: { editId?: string }) {
               />
             </div>
           </div>
+
+          <ListingAssistant fields={form} approved={approvedTags} onApprove={setApprovedTags} />
 
           <div className="flex flex-wrap gap-2">
             <button type="submit" className="btn-primary" disabled={loading}>

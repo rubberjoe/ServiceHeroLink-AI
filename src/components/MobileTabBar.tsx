@@ -9,7 +9,7 @@ import { Sparkles, Search, CalendarDays, Clock, User, LayoutDashboard, Users, Qr
 const STUDENT = [
   { href: "/matches", label: "Matches", Icon: Sparkles },
   { href: "/opportunities", label: "Find", Icon: Search },
-  { href: "/hero", label: "Hero AI", Icon: Bot },
+  { href: "/hero", label: "ServiceHero AI", Icon: Bot },
   { href: "/my-shifts", label: "Shifts", Icon: CalendarDays },
   { href: "/hours", label: "Hours", Icon: Clock },
   { href: "/profile", label: "Profile", Icon: User },

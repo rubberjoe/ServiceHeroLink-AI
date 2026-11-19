@@ -6,7 +6,7 @@ import { runTool, type HeroCtx } from "@/lib/hero/tools";
 import type { HeroCard, HeroReply } from "@/lib/hero/types";
 
 /**
- * Hero AI without an AI provider (no key, or every provider is down): the same tools, picked
+ * ServiceHero AI without an AI provider (no key, or every provider is down): the same tools, picked
  * by keyword rules instead of a language model, with template answers. Less flexible, but
  * every fact still comes from the database.
  */

@@ -1,0 +1,15 @@
+{
+  "_note": "Tasks for ServiceHero AI. 'tool' = the tool that should be used first; 'cause' = every result card should be in this cause; 'needsCards' = the task is only complete if real listings are shown. Written by the AI coding assistant; add real student questions to make it fairer.",
+  "scenarios": [
+    { "id": "a01", "q": "Find me animal volunteering", "tool": "search_opportunities", "cause": "Animals", "needsCards": true },
+    { "id": "a02", "q": "Anything at a food pantry or food bank?", "tool": "search_opportunities", "cause": "Food Assistance", "needsCards": true },
+    { "id": "a03", "q": "I want to help the environment, like cleanups or planting trees", "tool": "search_opportunities", "cause": "Environment", "needsCards": true },
+    { "id": "a04", "q": "Tutoring or helping kids with homework", "tool": "search_opportunities", "cause": "Education", "needsCards": true },
+    { "id": "a05", "q": "What should I do next based on my profile?", "tool": "my_recommendations", "needsCards": true },
+    { "id": "a06", "q": "How many hours do I have and am I on track for my goal?", "tool": "my_progress", "needsCards": false },
+    { "id": "a07", "q": "I want to become a nurse. What should I volunteer for?", "tool": "career_plan", "needsCards": true },
+    { "id": "a08", "q": "I want to be a biomedical engineer someday", "tool": "career_plan", "needsCards": true },
+    { "id": "a09", "q": "What's on my schedule?", "tool": "my_schedule", "needsCards": false },
+    { "id": "a10", "q": "Find opportunities my friends and I can do together", "tool": "squad_opportunities", "needsCards": false }
+  ]
+}

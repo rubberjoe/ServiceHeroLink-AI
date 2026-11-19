@@ -24,9 +24,11 @@ export default function PrivacyPage() {
       <h2 className="mt-6 text-lg font-semibold text-slate-900">AI features</h2>
       <p className="mt-1">
         Some features send text or images to an AI service (Anthropic Claude, Google Gemini or OpenAI) to be read: listing text, what
-        you type to Hero AI, reflections, and flyer photos. We remove names, emails, phone numbers and ZIP codes first where we can. Voice
+        you type to ServiceHero AI, reflections, and flyer photos. We remove names, emails, phone numbers and ZIP codes first where we can. Voice
         input sends your recording to Google Gemini or OpenAI to be turned into text (or uses your browser&apos;s speech recognition).
-        We don&apos;t store Hero AI conversations or voice recordings. We log only which feature used the AI and whether it worked.
+        We don&apos;t store ServiceHero AI conversations or voice recordings. We log only which feature used the AI and whether it worked.
+        If you turn on ServiceHero AI memory, it saves short volunteering preferences you state (like &ldquo;prefers weekends&rdquo;), never
+        contact details or personal topics; you can see, delete or turn off memory at any time, and turning it off deletes it.
         Matching by meaning runs on our own server. More in{" "}
         <Link href="/how-our-ai-works" className="font-medium text-brand-700 underline">how our AI works</Link>.
       </p>

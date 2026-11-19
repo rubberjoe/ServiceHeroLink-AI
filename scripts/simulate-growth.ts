@@ -67,6 +67,7 @@ function makeStudents(): { profile: StudentProfile; goals: CareerSkill[] }[] {
       hourGoalDue: null,
       recordToken: null,
       urgentAlerts: true,
+      aiMemoryOn: false,
     } as StudentProfile;
     return { profile, goals: pick(CAREER_SKILLS, 2 + Math.floor(r() * 2), r) };
   });

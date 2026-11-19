@@ -13,6 +13,7 @@ import { DEMO_STATUS, isDemoEmail } from "@/lib/demo";
 import { canonicalCause } from "@/lib/causes";
 import { checkListingSafety, FLAG_LABELS } from "@/lib/safety";
 import { saveTags, tagListing } from "@/lib/skill-tagger";
+import { approvedTags } from "@/lib/listing-check";
 import { embed, listingEmbedText } from "@/lib/embeddings";
 
 export async function POST(req: NextRequest) {
@@ -129,7 +130,9 @@ export async function POST(req: NextRequest) {
 
     // Feature 1 + 4: tag the skills it builds and embed it, so it can be matched right away.
     // Failures here never block posting; the next deploy fills in anything missing.
-    await tagListing({ title, description, requirements })
+    // Tags the organization approved in the listing assistant are kept as-is (quotes re-checked)
+    const approved = approvedTags(body.approvedSkillTags, { title, description, requirements });
+    await (approved?.length ? Promise.resolve({ tags: approved, setting: "unknown" as const, source: "org" as const }) : tagListing({ title, description, requirements }))
       .then((r) => saveTags(opp.id, r))
       .catch((err) => console.error("Tagging new listing failed:", err));
     await embed([listingEmbedText({ title, description })])

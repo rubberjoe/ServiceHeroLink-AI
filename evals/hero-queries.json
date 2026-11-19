@@ -1,5 +1,5 @@
 {
-  "_note": "Questions students might ask Hero AI, with the tool that should answer each. Used to measure how often basic mode (and the AI, with --ai) picks the right tool. Written by the AI coding assistant; add real questions from students to make it fairer.",
+  "_note": "Questions students might ask ServiceHero AI, with the tool that should answer each. Used to measure how often basic mode (and the AI, with --ai) picks the right tool. Written by the AI coding assistant; add real questions from students to make it fairer.",
   "queries": [
     { "q": "Find me STEM volunteering opportunities this weekend", "tool": "search_opportunities" },
     { "q": "I want to volunteer with animals but have no previous experience", "tool": "search_opportunities" },

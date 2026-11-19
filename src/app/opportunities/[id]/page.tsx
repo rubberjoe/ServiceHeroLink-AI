@@ -315,7 +315,9 @@ export default function OpportunityDetailPage() {
                   ))}
                 </ul>
                 <p className="mt-2 text-xs text-slate-400">
-                  {opp.skillTagSource === "ai"
+                  {opp.skillTagSource === "org"
+                    ? "Suggested by AI and approved by the organization. Each quote was checked to really appear in this listing."
+                    : opp.skillTagSource === "ai"
                     ? "Tagged by AI. Each quote was checked to really appear in this listing."
                     : "Tagged by keyword rules."}
                 </p>

@@ -3,11 +3,13 @@ import { prisma } from "@/lib/prisma";
 import { aiEnabled, askClaude, redactForAI } from "@/lib/ai";
 import { growthScore } from "@/lib/growth";
 import { applyAvoid } from "@/lib/avoid";
-import { CAREER_SKILLS, SKILL_BLURBS, parseSkillTags, toCareerSkill, type CareerSkill } from "@/lib/skills";
+import { CAREER_SKILLS, GOAL_HOURS, SKILL_BLURBS, parseSkillTags, toCareerSkill, type CareerSkill } from "@/lib/skills";
 import type { StudentContext } from "@/lib/recommend";
 import { stripDemoMarker } from "@/lib/utils";
 import { notEndedWhere } from "@/lib/listing-dates";
 import { CAUSES } from "@/lib/causes";
+
+import { skillPortfolio, type SkillRow } from "@/lib/next-step";
 
 /**
  * Feature 6: career path planner. This is retrieval: the AI works from our database
@@ -28,9 +30,60 @@ export type CareerPlan = {
   steps: PlanStep[];
   source: "ai" | "rules";
   discardedAiPlan?: boolean;
+  roadmap?: Roadmap;
 };
 
+/**
+ * The 3-stage roadmap. Computed by our code from the student's own records, never by the AI:
+ *   1. Current position: for each target skill, verified hours + reflection evidence.
+ *   2. Development goals: what's still missing to show that skill (hours, evidence).
+ *   3. Recommended actions: the plan's real listings, plus reflections to write.
+ */
+export type SkillStatus = "strong" | "some" | "gap";
+export type Roadmap = {
+  current: { skill: CareerSkill; verifiedHours: number; evidence: number; status: SkillStatus }[];
+  goals: { skill: CareerSkill; hoursToGo: number; evidenceToGo: number; text: string }[];
+  actions: { kind: "volunteer" | "reflect"; text: string; opportunityId?: string; skill: CareerSkill | null }[];
+  gaps: CareerSkill[];
+  progress: number; // 0-100, across the target skills
+};
+
+export const TARGET_EVIDENCE = 2;
+
+export function skillStatus(hours: number, evidence: number): SkillStatus {
+  if (hours >= GOAL_HOURS && evidence >= TARGET_EVIDENCE) return "strong";
+  if (hours > 0 || evidence > 0) return "some";
+  return "gap";
+}
+
+export function buildRoadmap(skills: CareerSkill[], portfolio: SkillRow[], steps: PlanStep[], stepSkills: (CareerSkill[] | undefined)[] = []): Roadmap {
+  const row = (s: CareerSkill) => portfolio.find((p) => p.skill === s) ?? { verifiedHours: 0, evidence: 0 };
+  const current = skills.map((skill) => {
+    const r = row(skill);
+    return { skill, verifiedHours: r.verifiedHours, evidence: r.evidence, status: skillStatus(r.verifiedHours, r.evidence) };
+  });
+  const goals = current
+    .filter((c) => c.status !== "strong")
+    .map((c) => {
+      const hoursToGo = Math.max(0, Math.round((GOAL_HOURS - c.verifiedHours) * 10) / 10);
+      const evidenceToGo = Math.max(0, TARGET_EVIDENCE - c.evidence);
+      const parts = [hoursToGo > 0 && `${hoursToGo} more verified ${hoursToGo === 1 ? "hour" : "hours"}`, evidenceToGo > 0 && `${evidenceToGo} more reflection ${evidenceToGo === 1 ? "example" : "examples"}`].filter(Boolean);
+      return { skill: c.skill, hoursToGo, evidenceToGo, text: `${c.skill}: ${parts.join(" and ")}` };
+    });
+  const actions: Roadmap["actions"] = steps.map((s, i) => ({ kind: "volunteer" as const, text: s.title, opportunityId: s.opportunity.id, skill: stepSkills[i]?.find((k) => skills.includes(k)) ?? null }));
+  for (const g of goals) {
+    if (g.evidenceToGo > 0 && current.find((c) => c.skill === g.skill)!.verifiedHours > 0) {
+      actions.push({ kind: "reflect", text: `Write a reflection about a time you used ${g.skill} at a shift you already did`, skill: g.skill });
+    }
+  }
+  const progress = Math.round(
+    (current.reduce((n, c) => n + Math.min(1, c.verifiedHours / GOAL_HOURS) * 0.6 + Math.min(1, c.evidence / TARGET_EVIDENCE) * 0.4, 0) / Math.max(1, current.length)) * 100
+  );
+  return { current, goals, actions, gaps: current.filter((c) => c.status === "gap").map((c) => c.skill), progress };
+}
+
 const CAREER_WORDS: [string[], CareerSkill[]][] = [
+  [["biomed", "bioengineer", "biotech", "genetic"], ["Critical thinking", "Technology", "Communication"]],
   [["nurse", "doctor", "medic", "medical", "physician", "pharmac", "dentist", "paramedic", "emt", "health"], ["Communication", "Professionalism", "Teamwork"]],
   [["teach", "tutor", "professor", "educat", "coach"], ["Communication", "Leadership", "Equity & inclusion"]],
   [["engineer", "programmer", "software", "developer", "coder", "computer", "data", "it "], ["Technology", "Critical thinking", "Teamwork"]],
@@ -45,6 +98,7 @@ const CAREER_WORDS: [string[], CareerSkill[]][] = [
 
 // Causes whose listings fit a career, so a future vet sees animal listings first
 const CAREER_CAUSES: [string[], string[]][] = [
+  [["biomed", "bioengineer", "biotech", "genetic"], ["Healthcare", "STEM"]],
   [["vet", "zoo", "animal", "wildlife", "biologist"], ["Animals", "Environment"]],
   [["nurse", "doctor", "medic", "medical", "physician", "pharmac", "dentist", "paramedic", "emt", "health", "therap"], ["Healthcare", "Senior Assistance", "Disability Services"]],
   [["teach", "tutor", "professor", "educat", "coach", "librar"], ["Education", "Youth"]],
@@ -99,7 +153,7 @@ const PlanSchema = z.object({
     .describe("Exactly 3 steps, in a sensible order, each using a different listing"),
 });
 
-export async function planCareer(goalRaw: string, ctx: StudentContext): Promise<CareerPlan> {
+async function planCareerSteps(goalRaw: string, ctx: StudentContext): Promise<CareerPlan> {
   const goal = goalRaw.trim().slice(0, 200);
   const safeGoal = redactForAI(goal);
 
@@ -222,4 +276,21 @@ export async function planCareer(goalRaw: string, ctx: StudentContext): Promise<
     }
   }
   return { goal, skills, why, steps: fallbackSteps(), source };
+}
+
+/** Career plan + roadmap (current position → development goals → recommended actions). */
+export async function planCareer(goalRaw: string, ctx: StudentContext): Promise<CareerPlan> {
+  const plan = await planCareerSteps(goalRaw, ctx);
+  try {
+    const ids = plan.steps.map((s) => s.opportunity.id);
+    const [portfolio, rows] = await Promise.all([
+      skillPortfolio(ctx),
+      ids.length ? prisma.volunteerOpportunity.findMany({ where: { id: { in: ids } }, select: { id: true, skillTags: true } }) : [],
+    ]);
+    const stepSkills = ids.map((id) => parseSkillTags(rows.find((r) => r.id === id)?.skillTags ?? null).map((t) => t.skill));
+    plan.roadmap = buildRoadmap(plan.skills, portfolio, plan.steps, stepSkills);
+  } catch (err) {
+    console.error("Roadmap failed:", err);
+  }
+  return plan;
 }

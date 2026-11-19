@@ -10,6 +10,8 @@ import Link from "next/link";
 import { Clock, Bookmark, FileText, ArrowRight, Flame, Target } from "lucide-react";
 import { completedShifts, sumHours, weekStreak } from "@/lib/impact";
 import { notEndedWhere } from "@/lib/listing-dates";
+import { AiInsights } from "@/components/AiInsights";
+import { isDemoEmail } from "@/lib/demo-shared";
 
 export default async function StudentDashboard() {
   const session = await getServerSession(authOptions);
@@ -164,6 +166,8 @@ export default async function StudentDashboard() {
             </div>
           </Link>
         </div>
+
+        {ctx && <AiInsights ctx={ctx} demo={isDemoEmail(session.user.email)} />}
 
         {/* Recommended */}
         <section className="mb-12">

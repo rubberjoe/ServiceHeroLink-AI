@@ -10,13 +10,13 @@ import type { HeroMessage } from "@/lib/hero/types";
 export const dynamic = "force-dynamic";
 
 /**
- * One Hero AI turn for the signed-in student. Nothing is stored: the page sends the recent
+ * One ServiceHero AI turn for the signed-in student. Nothing is stored: the page sends the recent
  * conversation each time, and only an AI-usage line (no text) is logged.
  */
 export async function POST(req: Request) {
   const session = await getServerSession(authOptions);
   const studentId = session?.user?.studentProfileId;
-  if (!studentId) return NextResponse.json({ error: "Hero AI is for students. Sign in with a student account." }, { status: 401 });
+  if (!studentId) return NextResponse.json({ error: "ServiceHero AI is for students. Sign in with a student account." }, { status: 401 });
 
   const b = await req.json().catch(() => ({}));
   const message = typeof b.message === "string" ? b.message.trim().slice(0, 600) : "";
@@ -38,14 +38,14 @@ export async function POST(req: Request) {
       try {
         return NextResponse.json(await heroAgent(h, history, message, about));
       } catch (err) {
-        console.error("Hero AI agent failed, using basic mode:", err instanceof Error ? err.message.slice(0, 300) : err);
+        console.error("ServiceHero AI agent failed, using basic mode:", err instanceof Error ? err.message.slice(0, 300) : err);
         return NextResponse.json(await heroBasic(h, message, about, "(The AI is busy right now, so here's a quick answer.)"));
       }
     }
     const note = aiEnabled() ? "(You've asked a lot of questions; for a few minutes I'll give quick answers.)" : undefined;
     return NextResponse.json(await heroBasic(h, message, about, note));
   } catch (err) {
-    console.error("Hero AI failed:", err);
-    return NextResponse.json({ error: "Hero AI couldn't answer that. Try again." }, { status: 500 });
+    console.error("ServiceHero AI failed:", err);
+    return NextResponse.json({ error: "ServiceHero AI couldn't answer that. Try again." }, { status: 500 });
   }
 }

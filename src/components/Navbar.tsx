@@ -43,7 +43,7 @@ export function Navbar() {
     : session
     ? isStudent
       ? [
-          { href: "/hero", label: "Hero AI" },
+          { href: "/hero", label: "ServiceHero AI" },
           { href: "/matches", label: "Matches" },
           { href: "/discover", label: "Discover", more: true },
           { href: "/opportunities", label: "Find Opportunities" },

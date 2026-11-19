@@ -5,16 +5,16 @@
  */
 export const ES_GROWTH: Record<string, string> = {
   // ══════════════════════════════════════════════════════════════════════════
-  // ── AI features: Hero AI, Matches, AI Insights, Impact, How our AI works ──
-  // (Generated templates for Hero AI's basic-mode answers are spread in from heroBasicAnswers().)
+  // ── AI features: ServiceHero AI, Matches, AI Insights, Impact, How our AI works ──
+  // (Generated templates for ServiceHero AI's basic-mode answers are spread in from heroBasicAnswers().)
   // ══════════════════════════════════════════════════════════════════════════
 
   // Navigation
-  "Hero AI": "Hero AI", "Matches": "Opciones", "AI Insights": "Análisis de IA", "Our AI": "Nuestra IA",
+  "ServiceHero AI": "ServiceHero AI", "Matches": "Opciones", "AI Insights": "Análisis de IA", "Our AI": "Nuestra IA",
   "Community impact": "Impacto comunitario", "How our AI works": "Cómo funciona nuestra IA",
   "How our AI works · ServiceHeroLink": "Cómo funciona nuestra IA · ServiceHeroLink",
 
-  // Hero AI chat
+  // ServiceHero AI chat
   "Find me STEM volunteering this weekend": "Búscame voluntariado de STEM este fin de semana",
   "I want to volunteer with animals but have no experience": "Quiero ser voluntario con animales pero no tengo experiencia",
   "Find opportunities that help me build leadership skills": "Busca oportunidades que me ayuden a desarrollar liderazgo",
@@ -29,17 +29,17 @@ export const ES_GROWTH: Record<string, string> = {
   "Hi {0}! What can I help you find?": "¡Hola, {0}! ¿Qué te puedo ayudar a encontrar?",
   "Hi! What can I help you find?": "¡Hola! ¿Qué te puedo ayudar a encontrar?",
   "I only use real listings and your own records. I'll never apply or change anything without asking you first.": "Solo uso oportunidades reales y tus propios registros. Nunca postularé ni cambiaré nada sin preguntarte primero.",
-  "Hero AI is looking that up...": "Hero AI está buscando eso...", "Ask Hero AI": "Pregúntale a Hero AI",
+  "ServiceHero AI is looking that up...": "ServiceHero AI está buscando eso...", "Ask ServiceHero AI": "Pregúntale a ServiceHero AI",
   "Ask about opportunities, your hours, or a career...": "Pregunta sobre oportunidades, tus horas o una carrera...", "Send": "Enviar",
-  "Something went wrong.": "Algo salió mal.", "Couldn't reach Hero AI. Check your connection.": "No pudimos conectar con Hero AI. Revisa tu conexión.",
-  "Hero AI suggestion": "Sugerencia de Hero AI", "Quick answer from your data": "Respuesta rápida con tus datos",
+  "Something went wrong.": "Algo salió mal.", "Couldn't reach ServiceHero AI. Check your connection.": "No pudimos conectar con ServiceHero AI. Revisa tu conexión.",
+  "ServiceHero AI suggestion": "Sugerencia de ServiceHero AI", "Quick answer from your data": "Respuesta rápida con tus datos",
   "From ServiceHeroLink (real, open listings you're eligible for)": "De ServiceHeroLink (oportunidades reales y abiertas para las que calificas)",
   "Match score {0} out of 100": "Puntaje de compatibilidad {0} de 100", "Match score {0}": "Puntaje de compatibilidad {0}",
   "Answered by {0} (backup AI). AI can make mistakes; listing details come from the cards above.": "Respondido por {0} (IA de respaldo). La IA puede cometer errores; los detalles de las oportunidades vienen de las tarjetas de arriba.",
   "Answered by {0}. AI can make mistakes; listing details come from the cards above.": "Respondido por {0}. La IA puede cometer errores; los detalles de las oportunidades vienen de las tarjetas de arriba.",
   "Basic mode: answered by rules, without an AI model.": "Modo básico: respondido con reglas, sin un modelo de IA.",
   "Application sent": "Solicitud enviada", "Goal set": "Meta establecida", "That didn't work. Try again.": "No funcionó. Inténtalo de nuevo.",
-  "Message to the organization (Hero AI drafted it, so check and edit it):": "Mensaje para la organización (Hero AI lo redactó, así que revísalo y edítalo):",
+  "Message to the organization (ServiceHero AI drafted it, so check and edit it):": "Mensaje para la organización (ServiceHero AI lo redactó, así que revísalo y edítalo):",
   "Working...": "Trabajando...", "Yes, do it": "Sí, hazlo",
   "Apply to {0}?": "¿Postular a {0}?",
   "Set a {0}-hour goal ({1}) by {2}?": "¿Establecer una meta de {0} horas ({1}) para el {2}?",
@@ -49,7 +49,7 @@ export const ES_GROWTH: Record<string, string> = {
   "Set a {0}-hour goal ({1}) by {2}": "Establecer una meta de {0} horas ({1}) para el {2}",
   "Set a {0}-hour goal by {1}": "Establecer una meta de {0} horas para el {1}",
   "Set a {0}-hour goal ({1})": "Establecer una meta de {0} horas ({1})", "Set a {0}-hour goal": "Establecer una meta de {0} horas",
-  // Hero AI step labels and tool errors
+  // ServiceHero AI step labels and tool errors
   "Searched opportunities": "Buscó oportunidades", "Checked your top matches": "Revisó tus mejores opciones", "Read the listing": "Leyó la oportunidad",
   "Looked up the organization": "Buscó la organización", "Checked your hours": "Revisó tus horas", "Read your history": "Leyó tu historial",
   "Checked your schedule": "Revisó tu horario", "Planned a career path": "Planeó un camino profesional", "Checked Squad Match": "Revisó Squad Match",
@@ -58,7 +58,7 @@ export const ES_GROWTH: Record<string, string> = {
   "Arguments weren't valid JSON.": "Los argumentos no eran JSON válido.", "Invalid arguments ({0}).": "Argumentos no válidos ({0}).",
   "That lookup failed. Try again.": "Esa búsqueda falló. Inténtalo de nuevo.", "Unknown tool \"{0}\".": "Herramienta desconocida \"{0}\".",
   "meaning of your request + your match score": "el significado de tu solicitud + tu puntaje de compatibilidad", "your match score": "tu puntaje de compatibilidad",
-  // Hero AI basic-mode answers (fixed sentences; the ones with numbers come from heroBasicAnswers below)
+  // ServiceHero AI basic-mode answers (fixed sentences; the ones with numbers come from heroBasicAnswers below)
   "I couldn't look that up. Try asking another way.": "No pude buscar eso. Intenta preguntarlo de otra forma.",
   "I couldn't find an open opportunity that matches all of that. Try fewer filters, like a different day or a wider distance.": "No encontré una oportunidad abierta que cumpla con todo eso. Prueba con menos filtros, como otro día o una distancia mayor.",
   "I don't have matches for you yet. Add your interests and free days on your profile.": "Todavía no tengo opciones para ti. Agrega tus intereses y días libres en tu perfil.",
@@ -123,7 +123,7 @@ export const ES_GROWTH: Record<string, string> = {
   "Read the requirements": "Lee los requisitos", "Apply. The organization reviews every application.": "Postula. La organización revisa cada solicitud.",
   "Save it and check back when a spot opens": "Guárdala y vuelve a revisar cuando se abra un lugar",
   "Log a reflection afterward to show your {0} growth": "Escribe una reflexión después para mostrar tu crecimiento en {0}",
-  "Ask Hero AI to help you write your application": "Pídele a Hero AI que te ayude a escribir tu solicitud",
+  "Ask ServiceHero AI to help you write your application": "Pídele a ServiceHero AI que te ayude a escribir tu solicitud",
 
   // Org AI Insights
   "Forecasts of how many volunteers will sign up, early warnings for understaffed events, and help recruiting.": "Pronósticos de cuántos voluntarios se inscribirán, alertas tempranas para eventos con poco personal y ayuda para reclutar.",
@@ -264,21 +264,21 @@ export const ES_GROWTH: Record<string, string> = {
   "The forecast's average error on events it never saw: {0} sign-ups, versus {1} for the \"average fill rate × spots\" rule of thumb. It is trained on {2}.": "El error promedio del pronóstico en eventos que nunca vio: {0} inscripciones, frente a {1} con la regla práctica \"tasa de ocupación promedio × lugares\". Está entrenado con {2}.",
   "clearly labeled synthetic data until there's enough real history": "datos sintéticos claramente identificados hasta que haya suficiente historial real", "real ServiceHeroLink events": "eventos reales de ServiceHeroLink",
   "The forecast model reports its test error and its confidence range.": "El modelo de pronóstico informa su error de prueba y su rango de confianza.",
-  "Natural interaction: Hero AI": "Interacción natural: Hero AI",
-  "Ask Hero AI things like \"find me STEM volunteering this weekend\" or \"help me reach my hour goal.\" It's an agent: it decides which of 10 tools to use (search, your hours, your schedule, career paths…), our code runs each tool with your permissions only, and it answers from the results.": "Pregúntale a Hero AI cosas como \"búscame voluntariado de STEM este fin de semana\" o \"ayúdame a llegar a mi meta de horas\". Es un agente: decide cuál de 10 herramientas usar (búsqueda, tus horas, tu horario, caminos profesionales…), nuestro código ejecuta cada herramienta solo con tus permisos y responde con los resultados.",
-  "Hero AI never applies or changes anything without your OK. In testing it passed {0} of {1} permission and safety checks.": "Hero AI nunca postula ni cambia nada sin tu visto bueno. En las pruebas pasó {0} de {1} verificaciones de permisos y seguridad.",
-  "Hero AI never applies or changes anything without your OK.": "Hero AI nunca postula ni cambia nada sin tu visto bueno.", "It never applies or changes anything without your OK.": "Nunca postula ni cambia nada sin tu visto bueno.",
-  "Talk to Hero AI": "Hablar con Hero AI", "Societal impact: it measures what matters": "Impacto social: mide lo que importa",
+  "Natural interaction: ServiceHero AI": "Interacción natural: ServiceHero AI",
+  "Ask ServiceHero AI things like \"find me STEM volunteering this weekend\" or \"help me reach my hour goal.\" It's an agent: it decides which of 10 tools to use (search, your hours, your schedule, career paths…), our code runs each tool with your permissions only, and it answers from the results.": "Pregúntale a ServiceHero AI cosas como \"búscame voluntariado de STEM este fin de semana\" o \"ayúdame a llegar a mi meta de horas\". Es un agente: decide cuál de 10 herramientas usar (búsqueda, tus horas, tu horario, caminos profesionales…), nuestro código ejecuta cada herramienta solo con tus permisos y responde con los resultados.",
+  "ServiceHero AI never applies or changes anything without your OK. In testing it passed {0} of {1} permission and safety checks.": "ServiceHero AI nunca postula ni cambia nada sin tu visto bueno. En las pruebas pasó {0} de {1} verificaciones de permisos y seguridad.",
+  "ServiceHero AI never applies or changes anything without your OK.": "ServiceHero AI nunca postula ni cambia nada sin tu visto bueno.", "It never applies or changes anything without your OK.": "Nunca postula ni cambia nada sin tu visto bueno.",
+  "Talk to ServiceHero AI": "Hablar con ServiceHero AI", "Societal impact: it measures what matters": "Impacto social: mide lo que importa",
   "Impact reports count verified volunteer hours and show where more opportunities are needed, like causes where many students are interested but few organizations post. Organizations get help writing listings and inviting matched students.": "Los reportes de impacto cuentan las horas de voluntariado verificadas y muestran dónde se necesitan más oportunidades, como las causas en las que muchos estudiantes están interesados pero pocas organizaciones publican. Las organizaciones reciben ayuda para escribir oportunidades e invitar a estudiantes compatibles.",
   "Every number is counted from records and labeled verified or self-reported. AI-written summaries can't include a number our code didn't count.": "Cada número se cuenta a partir de registros y se etiqueta como verificado o autorreportado. Los resúmenes escritos por IA no pueden incluir un número que nuestro código no contó.",
   "See community impact": "Ver el impacto comunitario", "Safeguards": "Protecciones",
   "People decide": "Las personas deciden", "Fairness": "Equidad", "Checks on the AI": "Controles sobre la IA", "Safe for teens": "Seguro para adolescentes", "Honest about data": "Honestos con los datos",
-  "We never send names, emails, phone numbers or ZIP codes to an AI. Hero AI conversations and voice recordings aren't stored. Organizations only see how many students they invite, never who. Town-level counts under 5 students are hidden.": "Nunca enviamos nombres, correos, teléfonos ni códigos postales a una IA. Las conversaciones con Hero AI y las grabaciones de voz no se guardan. Las organizaciones solo ven cuántos estudiantes invitan, nunca quiénes. Los conteos por pueblo de menos de 5 estudiantes se ocultan.",
+  "We never send names, emails, phone numbers or ZIP codes to an AI. ServiceHero AI conversations and voice recordings aren't stored. Organizations only see how many students they invite, never who. Town-level counts under 5 students are hidden.": "Nunca enviamos nombres, correos, teléfonos ni códigos postales a una IA. Las conversaciones con ServiceHero AI y las grabaciones de voz no se guardan. Las organizaciones solo ven cuántos estudiantes invitan, nunca quiénes. Los conteos por pueblo de menos de 5 estudiantes se ocultan.",
   "The AI suggests; people decide. Students confirm every application. Organizations approve every message, and the AI never ranks, scores or rejects applicants: it only checks an application against the listing's own stated requirements, with quotes.": "La IA sugiere; las personas deciden. Los estudiantes confirman cada solicitud. Las organizaciones aprueban cada mensaje, y la IA nunca clasifica, puntúa ni rechaza solicitantes: solo compara una solicitud con los requisitos que indica la propia oportunidad, con citas.",
   "We test whether changing only a person's name changes their matches. After we found the meaning model reacted to names, we started removing names before matching; the latest test shows an average change of {0} points and {1}% identical top 5 lists. Applicant checks are name- and school-blind.": "Probamos si cambiar solo el nombre de una persona cambia sus opciones. Después de descubrir que el modelo de significado reaccionaba a los nombres, empezamos a quitar los nombres antes de emparejar; la última prueba muestra un cambio promedio de {0} puntos y {1}% de listas de las 5 primeras idénticas. Las revisiones de solicitantes no consideran nombres ni escuelas.",
   "Matching and applicant checks remove names and schools first, and the forecast never uses anything about individual volunteers.": "El emparejamiento y las revisiones de solicitantes quitan primero los nombres y las escuelas, y el pronóstico nunca usa nada sobre voluntarios individuales.",
-  "Answers are structured data our code validates. Quotes must really appear in the source, numbers must match our counts, and Hero AI can only show listings our database returned. Text from users or listings is treated as data, never as instructions (protection against prompt injection).": "Las respuestas son datos estructurados que nuestro código valida. Las citas deben aparecer realmente en la fuente, los números deben coincidir con nuestros conteos y Hero AI solo puede mostrar oportunidades que devolvió nuestra base de datos. El texto de usuarios o de oportunidades se trata como datos, nunca como instrucciones (protección contra la inyección de prompts).",
-  "New listings are screened for requests for money, personal contact or private meeting places before going live. Age limits are hard rules. Hero AI points anyone in crisis to a trusted adult or 988.": "Las oportunidades nuevas se revisan para detectar pedidos de dinero, contacto personal o lugares de reunión privados antes de publicarse. Los límites de edad son reglas estrictas. Hero AI dirige a cualquier persona en crisis hacia un adulto de confianza o al 988.",
+  "Answers are structured data our code validates. Quotes must really appear in the source, numbers must match our counts, and ServiceHero AI can only show listings our database returned. Text from users or listings is treated as data, never as instructions (protection against prompt injection).": "Las respuestas son datos estructurados que nuestro código valida. Las citas deben aparecer realmente en la fuente, los números deben coincidir con nuestros conteos y ServiceHero AI solo puede mostrar oportunidades que devolvió nuestra base de datos. El texto de usuarios o de oportunidades se trata como datos, nunca como instrucciones (protección contra la inyección de prompts).",
+  "New listings are screened for requests for money, personal contact or private meeting places before going live. Age limits are hard rules. ServiceHero AI points anyone in crisis to a trusted adult or 988.": "Las oportunidades nuevas se revisan para detectar pedidos de dinero, contacto personal o lugares de reunión privados antes de publicarse. Los límites de edad son reglas estrictas. ServiceHero AI dirige a cualquier persona en crisis hacia un adulto de confianza o al 988.",
   "Where we don't have enough real data yet (volunteer demand), the model is trained on synthetic data and every forecast says so. If every AI provider is down, features keep working with simpler rules and tell you.": "Donde todavía no tenemos suficientes datos reales (demanda de voluntarios), el modelo se entrena con datos sintéticos y cada pronóstico lo indica. Si todos los proveedores de IA fallan, las funciones siguen trabajando con reglas más simples y te lo avisan.",
   "Which AI models we use": "Qué modelos de IA usamos",
   "Language and vision: {0}. If one is busy or down, the next one answers; if all are down, the site uses rules. Meaning vectors: all-MiniLM-L6-v2, which runs on our own server, so profile text never leaves it for matching. Demand forecasting: our own gradient-boosted trees, checked against scikit-learn's.": "Lenguaje y visión: {0}. Si uno está ocupado o caído, responde el siguiente; si todos están caídos, el sitio usa reglas. Vectores de significado: all-MiniLM-L6-v2, que corre en nuestro propio servidor, así que el texto del perfil nunca sale de él para emparejar. Pronóstico de demanda: nuestros propios árboles de potenciación del gradiente, comparados con los de scikit-learn.",
@@ -292,7 +292,7 @@ export const ES_GROWTH: Record<string, string> = {
 
   // Privacy: AI features
   "AI features": "Funciones de IA",
-  "Some features send text or images to an AI service (Anthropic Claude, Google Gemini or OpenAI) to be read: listing text, what you type to Hero AI, reflections, and flyer photos. We remove names, emails, phone numbers and ZIP codes first where we can. Voice input sends your recording to Google Gemini or OpenAI to be turned into text (or uses your browser's speech recognition). We don't store Hero AI conversations or voice recordings. We log only which feature used the AI and whether it worked. Matching by meaning runs on our own server. More in": "Algunas funciones envían texto o imágenes a un servicio de IA (Anthropic Claude, Google Gemini u OpenAI) para que los lea: el texto de las oportunidades, lo que le escribes a Hero AI, reflexiones y fotos de volantes. Primero quitamos nombres, correos, teléfonos y códigos postales donde podemos. La entrada de voz envía tu grabación a Google Gemini u OpenAI para convertirla en texto (o usa el reconocimiento de voz de tu navegador). No guardamos las conversaciones con Hero AI ni las grabaciones de voz. Solo registramos qué función usó la IA y si funcionó. El emparejamiento por significado corre en nuestro propio servidor. Más en",
+  "Some features send text or images to an AI service (Anthropic Claude, Google Gemini or OpenAI) to be read: listing text, what you type to ServiceHero AI, reflections, and flyer photos. We remove names, emails, phone numbers and ZIP codes first where we can. Voice input sends your recording to Google Gemini or OpenAI to be turned into text (or uses your browser's speech recognition). We don't store ServiceHero AI conversations or voice recordings. We log only which feature used the AI and whether it worked. Matching by meaning runs on our own server. More in": "Algunas funciones envían texto o imágenes a un servicio de IA (Anthropic Claude, Google Gemini u OpenAI) para que los lea: el texto de las oportunidades, lo que le escribes a ServiceHero AI, reflexiones y fotos de volantes. Primero quitamos nombres, correos, teléfonos y códigos postales donde podemos. La entrada de voz envía tu grabación a Google Gemini u OpenAI para convertirla en texto (o usa el reconocimiento de voz de tu navegador). No guardamos las conversaciones con ServiceHero AI ni las grabaciones de voz. Solo registramos qué función usó la IA y si funcionó. El emparejamiento por significado corre en nuestro propio servidor. Más en",
 
   // ── The 8 career skills ──
   "Career & self-development": "Carrera y desarrollo personal", "Communication": "Comunicación", "Critical thinking": "Pensamiento crítico",
@@ -520,7 +520,7 @@ export const ES_GROWTH: Record<string, string> = {
   "Save {0}?": "¿Guardar {0}?", "Save {0}": "Guardar {0}",
 };
 
-// ── Generators for Hero AI's basic-mode answers (hero/basic.ts) ──
+// ── Generators for ServiceHero AI's basic-mode answers (hero/basic.ts) ──
 // Each answer is built from optional / singular-or-plural pieces, so every combination becomes one template.
 type Alt = [string, string];
 function combos(parts: (Alt | Alt[])[]): Record<string, string> {

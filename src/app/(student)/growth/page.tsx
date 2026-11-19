@@ -6,10 +6,11 @@ import { Navbar } from "@/components/Navbar";
 import { SkillRadar, balanceLabel } from "@/components/SkillRadar";
 import { Sparkles, Quote, Compass, FileText, Trash2, Copy, Check } from "lucide-react";
 import { CAREER_SKILLS, GOAL_HOURS, SKILL_BLURBS } from "@/lib/skills";
+import { EvidenceList, ExperienceBadge, NextStepCard, ReflectionCoach, SkillPortfolio, type EvidenceItem, type NextStepT, type PortfolioRow, CareerRoadmap, type RoadmapT } from "@/components/SkillEvidence";
 import { VoiceButton } from "@/components/VoiceButton";
 
-type Evidence = { skill: string; quote: string };
-type Reflection = { id: string; text: string; opportunity: string | null; evidence: Evidence[]; source: string; createdAt: string };
+type Evidence = EvidenceItem;
+type Reflection = { id: string; text: string; opportunity: string | null; evidence: Evidence[]; source: string; createdAt: string; experienceConfirmed: boolean };
 type Data = {
   aiEnabled: boolean;
   goalSkills: string[];
@@ -20,6 +21,7 @@ type Data = {
   goals: { skill: string; hours: number; reached: boolean; evidence: number }[];
   reflections: Reflection[];
   practiced: { id: string; title: string }[];
+  portfolio: PortfolioRow[];
 };
 type Plan = {
   goal: string;
@@ -27,13 +29,14 @@ type Plan = {
   why: string;
   source: "ai" | "rules";
   discardedAiPlan?: boolean;
+  roadmap?: RoadmapT;
   steps: { title: string; detail: string; opportunity: { id: string; title: string; organization: string; city: string | null } }[];
 };
 type Bullet = { text: string; skill: string };
 
-function Card({ title, icon, children, sub }: { title: string; icon?: React.ReactNode; sub?: string; children: React.ReactNode }) {
+function Card({ title, icon, children, sub, id }: { title: string; icon?: React.ReactNode; sub?: string; id?: string; children: React.ReactNode }) {
   return (
-    <section className="card mt-6 p-5">
+    <section id={id} className="card mt-6 scroll-mt-20 p-5">
       <h2 className="flex items-center gap-2 text-lg font-semibold text-slate-900">{icon}{title}</h2>
       {sub && <p className="mt-0.5 text-sm text-slate-500">{sub}</p>}
       <div className="mt-4">{children}</div>
@@ -52,6 +55,7 @@ export default function GrowthPage() {
   const [opp, setOpp] = useState("");
   const [posting, setPosting] = useState(false);
   const [fresh, setFresh] = useState<Evidence[] | null>(null);
+  const [next, setNext] = useState<NextStepT | null>(null);
 
   const [career, setCareer] = useState("");
   const [plan, setPlan] = useState<Plan | null>(null);
@@ -94,6 +98,7 @@ export default function GrowthPage() {
     setPosting(false);
     if (!r.ok) return setError(d.error || "Couldn't save that reflection.");
     setFresh(d.evidence);
+    setNext(d.nextStep ?? null);
     setText("");
     load();
   }
@@ -149,7 +154,7 @@ export default function GrowthPage() {
                 ["Skill balance", `${data.balance}/100`],
                 ["Verified hours", data.totalHours],
                 ["Goal skills reached", `${reached}/${data.goals.length || 0}`],
-                ["Skill evidence", data.reflections.reduce((n, r) => n + r.evidence.length, 0)],
+                ["Skill evidence", data.reflections.reduce((n, r) => n + r.evidence.filter((e) => e.status !== "rejected").length, 0)],
               ].map(([label, v]) => (
                 <div key={label} className="card p-4">
                   <p className="text-2xl font-bold text-brand-700">{v}</p>
@@ -225,29 +230,32 @@ export default function GrowthPage() {
                   <VoiceButton onText={(t) => setText((cur) => (cur ? `${cur} ${t}` : t).slice(0, 1500))} disabled={posting} />
                   <span className="text-xs text-slate-500">Or tap the mic and say it.</span>
                 </div>
+                <ReflectionCoach text={text} />
                 <button className="btn-primary" disabled={posting || text.trim().length < 15} onClick={addReflection}>{posting ? "Reading…" : "Save reflection"}</button>
                 {fresh && (
                   <div role="status" className="fade-up rounded-lg bg-brand-50 p-3 text-sm text-brand-900">
-                    {fresh.length ? `Found ${fresh.length} skill${fresh.length === 1 ? "" : "s"} you practiced. They're saved below.` : "We couldn't spot a specific skill in that one. Try describing one thing you did and how."}
+                    {fresh.length ? `Found ${fresh.length} skill${fresh.length === 1 ? "" : "s"} in your own words. Check them below: tap "Not right" on any that don't fit.` : "We couldn't spot a specific skill in that one. Try describing one thing you did and how."}
                   </div>
                 )}
+                {next && <NextStepCard step={next} />}
               </div>
               {data.reflections.length > 0 && (
                 <ul className="mt-5 space-y-3">
                   {data.reflections.map((r) => (
                     <li key={r.id} className="rounded-lg border border-slate-200 p-3">
                       <div className="flex items-start justify-between gap-2">
-                        <p className="text-xs text-slate-500">{new Date(r.createdAt).toLocaleDateString()}{r.opportunity ? ` · ${r.opportunity}` : ""}</p>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <p className="text-xs text-slate-500">{new Date(r.createdAt).toLocaleDateString()}{r.opportunity ? ` · ${r.opportunity}` : ""}</p>
+                          <ExperienceBadge confirmed={r.experienceConfirmed} />
+                        </div>
                         <button onClick={() => removeReflection(r.id)} className="text-slate-400 hover:text-red-600" aria-label="Delete reflection"><Trash2 className="h-4 w-4" /></button>
                       </div>
                       {r.evidence.length ? (
-                        <ul className="mt-1 space-y-1">
-                          {r.evidence.map((e) => (
-                            <li key={e.skill} className="text-sm text-slate-700">
-                              <span className="font-semibold text-brand-700">Practiced {e.skill}:</span> <q className="italic">{e.quote}</q>
-                            </li>
-                          ))}
-                        </ul>
+                        <EvidenceList
+                          reflectionId={r.id}
+                          items={r.evidence}
+                          onChange={(items) => setData((d) => (d ? { ...d, reflections: d.reflections.map((x) => (x.id === r.id ? { ...x, evidence: items } : x)) } : d))}
+                        />
                       ) : (
                         <p className="mt-1 text-sm text-slate-600">{r.text}</p>
                       )}
@@ -257,7 +265,13 @@ export default function GrowthPage() {
               )}
             </Card>
 
-            <Card title="Career path planner" icon={<Compass className="h-5 w-5 text-brand-600" aria-hidden="true" />} sub="Type a career you're curious about. We pick the 3 skills it needs and build a plan from real listings near you.">
+            {data.portfolio?.length > 0 && (
+              <Card title="My skill portfolio" sub="Everything you've shown for each skill: verified hours and the evidence in your reflections.">
+                <SkillPortfolio rows={data.portfolio} />
+              </Card>
+            )}
+
+            <Card id="career" title="Career path planner" icon={<Compass className="h-5 w-5 text-brand-600" aria-hidden="true" />} sub="Type a career you're curious about. We pick the 3 skills it needs and build a plan from real listings near you.">
               <div className="flex flex-col gap-2 sm:flex-row">
                 <input className="input flex-1" maxLength={200} value={career} onChange={(e) => setCareer(e.target.value)} placeholder="e.g. I want to be a nurse" onKeyDown={(e) => e.key === "Enter" && career.trim().length >= 3 && buildPlan()} />
                 <button className="btn-primary" disabled={planning || career.trim().length < 3} onClick={buildPlan}>{planning ? "Planning…" : "Build my plan"}</button>
@@ -270,6 +284,7 @@ export default function GrowthPage() {
                     {plan.skills.map((s) => <span key={s} className="rounded-full bg-brand-100 px-2.5 py-0.5 text-sm font-medium text-brand-800">{s}</span>)}
                   </div>
                   <p className="text-sm text-slate-700">{plan.why}</p>
+                  {plan.roadmap && <CareerRoadmap r={plan.roadmap} />}
                   {plan.steps.length === 0 ? (
                     <p className="text-sm text-slate-500">No open listings build these skills right now. Check back soon.</p>
                   ) : (

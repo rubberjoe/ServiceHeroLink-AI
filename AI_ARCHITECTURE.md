@@ -10,7 +10,7 @@ latest run.
 | --- | --- | --- |
 | Shared AI layer | One `askAI()` for every feature: Claude → Gemini → OpenAI → rules, validated structured output, cache, per-user rate limits, privacy-safe usage log (`AiEvent`) | `src/lib/ai.ts` |
 | Matching engine v2 | Hybrid score (6-part fit + growth) with meaning similarity from a **learned taste vector** (Rocchio relevance feedback from applies, saves, completions and skips), **pgvector** nearest-neighbour search, "hidden gems" a keyword search would miss, and a full explanation per match | `src/lib/recommend.ts`, `matching.ts`, `taste.ts`, `vector-search.ts`, `match-explain.ts`, `match-service.ts`; page `/matches` |
-| Hero AI | Agent with 10 permission-checked tools (search, matches, listing details, organizations, hours/goal, history, schedule, career plan, Squad, application help). Proposes apply/save/goal actions that the student confirms. Basic (rule) mode when no AI is available | `src/lib/hero/*`; page `/hero`; `POST /api/hero` |
+| ServiceHero AI | Agent with 10 permission-checked tools (search, matches, listing details, organizations, hours/goal, history, schedule, career plan, Squad, application help). Proposes apply/save/goal actions that the student confirms. Basic (rule) mode when no AI is available | `src/lib/hero/*`; page `/hero`; `POST /api/hero` |
 | Voice input | Records ≤30 s, converts to WAV in the browser, transcribed by Gemini (OpenAI backup), or the browser's own recognition | `src/components/VoiceButton.tsx`, `transcribeAudio()` in `ai.ts`; `/api/ai/transcribe` |
 | Demand forecasting | Predicts sign-ups per upcoming event, a likely range, understaffing risk, best time to start recruiting. From-scratch gradient boosting / random forest / ridge, chosen on validation, cross-checked with scikit-learn | `src/lib/ml/models.ts`, `src/lib/demand/*`; page `/org-dashboard/ai` |
 | Recruitment assistant (verified orgs) | Writes a listing from 1-2 sentences, improves descriptions without changing facts, checks applications against the listing's stated requirements (name-blind, quotes, never a score), invites matched students (org sees counts only), strategy tips, recruitment performance | `src/lib/recruit.ts`, `src/lib/org-ai-auth.ts`; `/api/org/ai/*` |
@@ -21,7 +21,7 @@ latest run.
 The five big ideas of AI, and where each shows up: **perception** (flyer vision, voice),
 **representation & reasoning** (meaning vectors, pgvector, the hybrid formula, retrieval-checked
 career plans), **learning** (taste vectors, demand model, learned ranking weights),
-**natural interaction** (Hero AI, voice, Spanish), **societal impact** (impact intelligence,
+**natural interaction** (ServiceHero AI, voice, Spanish), **societal impact** (impact intelligence,
 safety checks, fairness tests).
 
 ## 2. Architecture
@@ -51,7 +51,7 @@ safety checks, fairness tests).
 - **Scenario wiring** (integration):
   - *Org posts a listing* → safety check → skill tags → embedding (pgvector copy by trigger) →
     redirect to AI Insights with its forecast and the matched-student invitation panel open.
-  - *Student signs up* → profile embedding (names removed) → matches + hidden gems → Hero AI
+  - *Student signs up* → profile embedding (names removed) → matches + hidden gems → ServiceHero AI
     uses the same engine → verified hours feed Impact.
   - *Community event* → forecast + risk → strategies → invite matched students → applications
     checked against requirements → impact report afterwards.
@@ -97,7 +97,7 @@ With no keys at all, every feature runs on its rule-based fallback and says so.
 | Method & path | Who | What |
 | --- | --- | --- |
 | `GET /api/student/matches` | student | Matches with explanations, hidden gems, what it learned from |
-| `POST /api/hero` | student | One Hero AI turn `{message, history, about?, squadCodes?}` |
+| `POST /api/hero` | student | One ServiceHero AI turn `{message, history, about?, squadCodes?}` |
 | `GET/POST /api/ai/transcribe` | signed in | Speech-to-text capability / transcribe `{audio (base64 WAV), language}` |
 | `GET /api/org/ai/insights` | org member | Forecasts, risks, strategies, trends, performance, model card |
 | `POST /api/org/ai/listing-draft` | verified org editor | Draft a listing from a short description |
@@ -143,7 +143,7 @@ one student with enough history, so only a weak signal).
 (max 5) and top-5 lists overlapped 65%; after removing names before embedding, 0 change and 100%
 overlap. Applicant checks are name- and school-blind (identical AI input after blinding).
 
-**Hero AI.** Basic-mode routing 23/24 test questions. Permission and safety checks 8/8: unknown
+**ServiceHero AI.** Basic-mode routing 23/24 test questions. Permission and safety checks 8/8: unknown
 tools, invalid arguments and malformed JSON refused; a `studentId` argument can't read another
 student; forged squad codes ignored; unpublished/demo listings hidden; every search result
 (24/24) matched the requested cause, was open and fit the student's age.
@@ -172,7 +172,7 @@ npm run eval:ai              # needs DATABASE_URL (use a copy); add -- --ai to i
 npm run dev
 ```
 
-Without AI keys, Hero AI runs in basic mode, voice falls back to the browser, and recruiting
+Without AI keys, ServiceHero AI runs in basic mode, voice falls back to the browser, and recruiting
 uses templates, so everything can be tested for free.
 
 ## 9. Deploying on Render
@@ -189,5 +189,25 @@ tables), runs the data steps and trains the demand model. Then set keys in Rende
   hand labels would make them fairer.
 - Leave-one-out uses one student's 24 applications: too little real data for strong claims.
 - Voice recordings go to Gemini or OpenAI for transcription (not stored).
-- Hero AI keeps conversation context only in the page (nothing stored), so it forgets after a reload.
+- ServiceHero AI keeps conversation text only in the page. Optional memory (off by default) keeps up to 20 short
+  preferences the student stated; code redacts contact details and drops sensitive topics; the student sees and deletes them.
 - Applicant checks only read what the applicant wrote; "not mentioned" is not "doesn't meet".
+
+
+## Skill evidence, roadmap, memory, search and org assistant (Nov 18, 2026)
+
+| Feature | Where | What the AI does | What code enforces |
+| --- | --- | --- | --- |
+| Reflection analyzer | `lib/reflections.ts`, `/api/student/growth/reflections` | Finds stated and overlooked skills with exact quotes, explanation, confidence | Quote must be in the text; fixed confidence rules (`adjustConfidence`); overlooked capped at 0.75; student accepts/rejects (PATCH); rejected items never count |
+| Experience confirmation | `lib/next-step.ts` | none | "Experience confirmed by the organization" only when a shift was completed or hours verified; skills stay self-reported |
+| Skill portfolio + next step | `lib/next-step.ts` | none | Per-skill verified hours + evidence; next step = eligible open listing building the weakest goal skill |
+| Reflection coach | `/api/student/growth/reflections/coach` | Follow-up questions and tips | Never writes the reflection; rules fallback |
+| Career roadmap | `lib/career.ts` (`buildRoadmap`) | Picks target skills and writes plan steps (existing) | Current position, development goals, skill gaps and progress computed from records only |
+| Skill gap per listing | `lib/match-explain.ts` | none | Required skills not on profile, goal gaps it closes, goal skills it doesn't build |
+| Dashboard insights | `components/AiInsights.tsx` | none on page load | All from records |
+| Natural-language search | `lib/nl-search.ts`, `/api/opportunities/nl-search` | Turns a sentence into the search tool's criteria | Criteria validated by the tool's zod schema; age/avoid/full listings filtered in code |
+| Agent memory | `lib/hero/memory.ts`, `/api/hero/memory` | Proposes up to 2 preferences per turn | Off by default; redaction + sensitive-topic filter; max 20; view/forget/clear; off = delete |
+| Org listing assistant | `lib/listing-check.ts`, `/api/org/ai/check-listing` | Questions a volunteer would still have; skill-tag suggestions | Rule checks for missing fields; org approves tags; approved tags re-checked against the text and saved as `skillTagSource = "org"` (never overwritten by re-tagging) |
+
+DB changes (additive, `20261118120000_agent_memory`): `StudentProfile.aiMemoryOn`, table `AgentMemory`.
+Evaluation: `npm run eval:features [-- --ai --pace=8000]` → `evals/new-features-report.md`.

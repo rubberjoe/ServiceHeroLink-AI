@@ -15,7 +15,7 @@ import { isNegatedAt } from "@/lib/negation";
  */
 
 export type Setting = "indoor" | "outdoor" | "both" | "unknown";
-export type TagResult = { tags: SkillTag[]; setting: Setting; source: "ai" | "keywords" };
+export type TagResult = { tags: SkillTag[]; setting: Setting; source: "ai" | "keywords" | "org" };
 
 type ListingText = { title: string; description: string; requirements?: string | null };
 
@@ -161,7 +161,7 @@ export async function tagAllListings(opts: { force?: boolean } = {}) {
           OR: [
             { skillTags: null },
             useAi
-              ? { skillTagSource: { not: "ai" } }
+              ? { skillTagSource: { notIn: ["ai", "org"] } }
               : { skillTagSource: "keywords", skillTaggedAt: { lt: KEYWORD_RULES_UPDATED } },
           ],
         },

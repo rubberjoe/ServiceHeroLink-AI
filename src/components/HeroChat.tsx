@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { Bot, Send, Sparkles, Database, CheckCircle2, Bookmark, Target, Loader2, ShieldCheck } from "lucide-react";
 import type { HeroAction, HeroCard, HeroMessage, HeroReply } from "@/lib/hero/types";
 import { VoiceButton } from "@/components/VoiceButton";
+import { HeroMemory } from "@/components/HeroMemory";
 
 type Entry = { role: "user"; text: string } | { role: "assistant"; reply: HeroReply } | { role: "error"; text: string };
 
@@ -80,7 +81,7 @@ function ActionButton({ a }: { a: HeroAction }) {
       {a.type === "apply" && (
         <>
           <label className="mt-2 block text-xs text-amber-900" htmlFor={`m-${a.opportunityId}`}>
-            Message to the organization (Hero AI drafted it, so check and edit it):
+            Message to the organization (ServiceHero AI drafted it, so check and edit it):
           </label>
           <textarea id={`m-${a.opportunityId}`} className="input mt-1 min-h-[80px] text-sm" value={msg} onChange={(e) => setMsg(e.target.value)} maxLength={600} />
         </>
@@ -110,7 +111,7 @@ function Reply({ r, onAsk }: { r: HeroReply; onAsk: (q: string) => void }) {
       <div className="rounded-2xl rounded-tl-sm bg-white p-4 shadow-sm ring-1 ring-slate-200">
         <p className="mb-1 flex items-center gap-1 text-xs font-medium text-violet-700">
           <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-          {r.mode === "ai" ? "Hero AI suggestion" : "Quick answer from your data"}
+          {r.mode === "ai" ? "ServiceHero AI suggestion" : "Quick answer from your data"}
         </p>
         <p className="whitespace-pre-wrap text-slate-800">{r.answer}</p>
       </div>
@@ -142,6 +143,9 @@ function Reply({ r, onAsk }: { r: HeroReply; onAsk: (q: string) => void }) {
           ))}
         </div>
       )}
+      {r.remembered && r.remembered.length > 0 && (
+        <p className="text-xs text-violet-700">{`Remembered: ${r.remembered.join("; ")}. You can see or delete this under Memory.`}</p>
+      )}
       <p className="text-[11px] text-slate-400">
         {r.mode === "ai"
           ? `Answered by ${PROVIDER_NAME[r.provider ?? ""] ?? "AI"}${r.usedBackup ? " (backup AI)" : ""}. AI can make mistakes; listing details come from the cards above.`
@@ -157,6 +161,7 @@ export function HeroChat({ aiOn, firstName }: { aiOn: boolean; firstName: string
   const [entries, setEntries] = useState<Entry[]>([]);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
+  const [memKey, setMemKey] = useState(0);
   const end = useRef<HTMLDivElement>(null);
   const asked = useRef(false);
 
@@ -164,7 +169,7 @@ export function HeroChat({ aiOn, firstName }: { aiOn: boolean; firstName: string
     end.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [entries, busy]);
 
-  // Opened from a listing ("Ask Hero AI"): start with a question about it
+  // Opened from a listing ("Ask ServiceHero AI"): start with a question about it
   useEffect(() => {
     if (about && !asked.current) {
       asked.current = true;
@@ -194,8 +199,9 @@ export function HeroChat({ aiOn, firstName }: { aiOn: boolean; firstName: string
       });
       const d = await res.json();
       setEntries((x) => [...x, res.ok ? { role: "assistant", reply: d as HeroReply } : { role: "error", text: d.error || "Something went wrong." }]);
+      if (res.ok && d.remembered?.length) setMemKey((k) => k + 1);
     } catch {
-      setEntries((x) => [...x, { role: "error", text: "Couldn't reach Hero AI. Check your connection." }]);
+      setEntries((x) => [...x, { role: "error", text: "Couldn't reach ServiceHero AI. Check your connection." }]);
     } finally {
       setBusy(false);
     }
@@ -207,12 +213,13 @@ export function HeroChat({ aiOn, firstName }: { aiOn: boolean; firstName: string
         <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-violet-500 text-white shadow">
           <Bot className="h-6 w-6" aria-hidden="true" />
         </span>
-        <div>
-          <h1 className="text-xl font-bold text-slate-900">Hero AI</h1>
+        <div className="flex-1">
+          <h1 className="text-xl font-bold text-slate-900">ServiceHero AI</h1>
           <p className="text-sm text-slate-600">
             {aiOn ? "Your volunteering assistant. It searches real opportunities and your own records." : "Your volunteering assistant (basic mode: answers by rules until the AI is turned on)."}
           </p>
         </div>
+        <HeroMemory refreshKey={memKey} />
       </header>
 
       <div className="flex-1 space-y-5" aria-live="polite">
@@ -244,7 +251,7 @@ export function HeroChat({ aiOn, firstName }: { aiOn: boolean; firstName: string
         )}
         {busy && (
           <p className="flex items-center gap-2 text-sm text-slate-500">
-            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Hero AI is looking that up...
+            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> ServiceHero AI is looking that up...
           </p>
         )}
         <div ref={end} />
@@ -258,7 +265,7 @@ export function HeroChat({ aiOn, firstName }: { aiOn: boolean; firstName: string
         className="sticky bottom-0 mt-4 flex items-end gap-2 border-t border-slate-100 bg-white/90 py-3 backdrop-blur"
       >
         <label htmlFor="hero-input" className="sr-only">
-          Ask Hero AI
+          Ask ServiceHero AI
         </label>
         <textarea
           id="hero-input"

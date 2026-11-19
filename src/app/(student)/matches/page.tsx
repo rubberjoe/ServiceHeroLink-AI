@@ -16,6 +16,7 @@ type Explanation = {
   skillsYouBring: string[];
   skillsYouBuild: { skill: string; evidence: string; hoursSoFar: number; goal: boolean }[];
   nextSteps: string[];
+  skillGap?: { requiredYouHaventListed: string[]; closes: { skill: string; hoursToGo: number }[]; notCovered: string[] };
 };
 type Card = {
   id: string;
@@ -109,7 +110,7 @@ function MatchCard({ c, gem, saved, onSave }: { c: Card; gem?: boolean; saved: b
         </button>
         <Link href={`/hero?about=${c.id}`} className="btn-secondary text-sm">
           <Bot className="mr-1.5 h-4 w-4" />
-          Ask Hero AI
+          Ask ServiceHero AI
         </Link>
         <button
           type="button"
@@ -187,6 +188,18 @@ function MatchCard({ c, gem, saved, onSave }: { c: Card; gem?: boolean; saved: b
                 </ul>
               </div>
             )}
+            {e.skillGap && (e.skillGap.requiredYouHaventListed.length > 0 || e.skillGap.closes.length > 0 || e.skillGap.notCovered.length > 0) && (
+              <div>
+                <h3 className="text-sm font-semibold text-slate-900">Skill gap</h3>
+                <ul className="list-disc pl-5 text-sm text-slate-700">
+                  {e.skillGap.requiredYouHaventListed.length > 0 && <li>{`Asks for skills not on your profile yet: ${e.skillGap.requiredYouHaventListed.join(", ")}`}</li>}
+                  {e.skillGap.closes.map((c) => (
+                    <li key={c.skill}>{`Helps close your ${c.skill} gap (${c.hoursToGo} verified hours to your goal)`}</li>
+                  ))}
+                  {e.skillGap.notCovered.length > 0 && <li className="text-slate-500">{`Doesn't build your goal skills: ${e.skillGap.notCovered.join(", ")}`}</li>}
+                </ul>
+              </div>
+            )}
             <div>
               <h3 className="text-sm font-semibold text-slate-900">Next steps</h3>
               <ol className="list-decimal pl-5 text-sm text-slate-700">
@@ -235,7 +248,7 @@ export default function MatchesPage() {
             <p className="mt-1 text-slate-600">Ranked for you by meaning, your schedule and the skills you want to build. Every score shows its math.</p>
           </div>
           <Link href="/hero" className="btn-secondary text-sm">
-            <Bot className="mr-1.5 h-4 w-4" /> Ask Hero AI
+            <Bot className="mr-1.5 h-4 w-4" /> Ask ServiceHero AI
           </Link>
         </div>
 

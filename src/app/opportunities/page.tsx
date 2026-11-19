@@ -6,6 +6,8 @@ import { Navbar } from "@/components/Navbar";
 import { OpportunityCard } from "@/components/OpportunityCard";
 import { CATEGORIES, DAYS_OF_WEEK } from "@/lib/utils";
 import { Search, SlidersHorizontal } from "lucide-react";
+import { useSession } from "next-auth/react";
+import { NaturalSearch } from "@/components/NaturalSearch";
 
 interface Opp {
   id: string;
@@ -27,6 +29,8 @@ interface Opp {
 }
 
 export default function OpportunitiesPage() {
+  const { data: session } = useSession();
+  const isStudent = session?.user?.role === "STUDENT";
   const [opps, setOpps] = useState<Opp[]>([]);
   const [loading, setLoading] = useState(true);
   const [q, setQ] = useState("");
@@ -74,6 +78,8 @@ export default function OpportunitiesPage() {
             <Link href="/scan-flyer" className="font-medium text-brand-700 underline">Scan it</Link> to see if it&apos;s here.
           </p>
         </div>
+
+        {isStudent && <NaturalSearch />}
 
         {/* Search & filters */}
         <div className="mb-6 space-y-3">

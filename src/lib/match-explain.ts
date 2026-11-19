@@ -24,6 +24,8 @@ export type Explanation = {
   skillsYouBring: string[];
   skillsYouBuild: { skill: string; evidence: string; hoursSoFar: number; goal: boolean }[];
   nextSteps: string[];
+  /** Computed from the listing's tags and the student's records. Hard rules are in eligibility, not here. */
+  skillGap: { requiredYouHaventListed: string[]; closes: { skill: string; hoursToGo: number }[]; notCovered: string[] };
 };
 
 type ExplainListing = {
@@ -121,10 +123,19 @@ export function explainMatch(ctx: StudentContext, l: ExplainListing, scored: Sco
     if (l.requirements?.trim()) steps.push("Read the requirements");
     steps.push(left > 0 ? "Apply. The organization reviews every application." : "Save it and check back when a spot opens");
     if (build.some((b) => b.goal && b.hoursSoFar < GOAL_HOURS)) steps.push(`Log a reflection afterward to show your ${build.find((b) => b.goal)!.skill} growth`);
-    steps.push("Ask Hero AI to help you write your application");
+    steps.push("Ask ServiceHero AI to help you write your application");
   }
 
+  const required_ = (l.requiredSkills ?? []).filter((s) => s.isRequired).map((s) => s.skill.name);
+  const skillGap = {
+    requiredYouHaventListed: required_.filter((r) => !bring.includes(r)).slice(0, 5),
+    closes: build.filter((b) => b.goal && b.hoursSoFar < GOAL_HOURS).map((b) => ({ skill: b.skill, hoursToGo: Math.round((GOAL_HOURS - b.hoursSoFar) * 10) / 10 })),
+    notCovered: ctx.goalSkills.filter((g) => !tags.some((t) => t.skill === g)),
+  };
+  if (skillGap.requiredYouHaventListed.length && eligible) steps.unshift(`Check you're comfortable with: ${skillGap.requiredYouHaventListed.join(", ")}`);
+
   return {
+    skillGap,
     score: scored.score,
     formula: ctx.goalSkills.length
       ? { fit: scored.fit, growth: scored.growth, fitWeight: ctx.weights.fit, growthWeight: ctx.weights.growth, learned: !!ctx.weights.learned }

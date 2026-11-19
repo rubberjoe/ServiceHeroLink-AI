@@ -72,11 +72,11 @@ test("hidden gems: a listing is 'missed by keywords' only when none of the stude
   assert.ok(!missedByKeywords(terms, { title: "Dog walking", description: "Walk shelter dogs", categories: [{ category: { name: "Animals" } }] }));
 });
 
-test("Hero AI answers can't carry outside links or HTML", () => {
+test("ServiceHero AI answers can't carry outside links or HTML", () => {
   assert.equal(cleanAnswer("Apply here https://evil.example/x <b>now</b>"), "Apply here [link removed] now");
 });
 
-test("Hero AI basic mode routes common questions to the right tool", () => {
+test("ServiceHero AI basic mode routes common questions to the right tool", () => {
   assert.equal(routeIntent("Help me reach my volunteer-hour goal").tool, "my_progress");
   assert.equal(routeIntent("Find opportunities my friends and I can do together").tool, "squad_opportunities");
   const career = routeIntent("I want to be a veterinarian");

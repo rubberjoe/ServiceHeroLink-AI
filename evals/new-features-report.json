@@ -1,0 +1,453 @@
+{
+  "ranAt": "2026-11-19T04:48:19.465Z",
+  "aiProviders": "not used (run with --ai)",
+  "reflections": {
+    "items": 30,
+    "labelStatus": "draft - needs human review",
+    "keywordRules": {
+      "precision": 0.821,
+      "recall": 0.575,
+      "f1": 0.676,
+      "unsupportedSkillRate": 0.179,
+      "exactAgreement": 0.5,
+      "vagueReflectionsWithAnySkill": "0/5"
+    },
+    "ai": null
+  },
+  "matching": {
+    "personas": 16,
+    "listings": 85,
+    "hybrid": {
+      "precisionAt5": 0.688,
+      "recallAt5": 0.806,
+      "ndcgAt5": 0.812
+    },
+    "keyword": {
+      "precisionAt5": 0.375,
+      "recallAt5": 0.444,
+      "ndcgAt5": 0.429
+    },
+    "semantic": {
+      "precisionAt5": 0.688,
+      "recallAt5": 0.806,
+      "ndcgAt5": 0.812
+    },
+    "perPersona": [
+      {
+        "persona": "p1",
+        "relevant": 10,
+        "hybrid": {
+          "p": 1,
+          "r": 1,
+          "ndcg": 1
+        },
+        "keyword": {
+          "p": 0.4,
+          "r": 0.4,
+          "ndcg": 0.3156484524795145
+        },
+        "semantic": {
+          "p": 1,
+          "r": 1,
+          "ndcg": 1
+        }
+      },
+      {
+        "persona": "p2",
+        "relevant": 8,
+        "hybrid": {
+          "p": 0.2,
+          "r": 0.2,
+          "ndcg": 0.3391602052736161
+        },
+        "keyword": {
+          "p": 0.6,
+          "r": 0.6,
+          "ndcg": 0.7227265726449519
+        },
+        "semantic": {
+          "p": 0.2,
+          "r": 0.2,
+          "ndcg": 0.3391602052736161
+        }
+      },
+      {
+        "persona": "p3",
+        "relevant": 34,
+        "hybrid": {
+          "p": 1,
+          "r": 1,
+          "ndcg": 1
+        },
+        "keyword": {
+          "p": 0.2,
+          "r": 0.2,
+          "ndcg": 0.3391602052736161
+        },
+        "semantic": {
+          "p": 1,
+          "r": 1,
+          "ndcg": 1
+        }
+      },
+      {
+        "persona": "p4",
+        "relevant": 6,
+        "hybrid": {
+          "p": 0.6,
+          "r": 0.6,
+          "ndcg": 0.7227265726449519
+        },
+        "keyword": {
+          "p": 0,
+          "r": 0,
+          "ndcg": 0
+        },
+        "semantic": {
+          "p": 0.6,
+          "r": 0.6,
+          "ndcg": 0.7227265726449519
+        }
+      },
+      {
+        "persona": "p5",
+        "relevant": 16,
+        "hybrid": {
+          "p": 1,
+          "r": 1,
+          "ndcg": 1
+        },
+        "keyword": {
+          "p": 0.2,
+          "r": 0.2,
+          "ndcg": 0.21398626473452756
+        },
+        "semantic": {
+          "p": 1,
+          "r": 1,
+          "ndcg": 1
+        }
+      },
+      {
+        "persona": "p6",
+        "relevant": 15,
+        "hybrid": {
+          "p": 0.8,
+          "r": 0.8,
+          "ndcg": 0.8687949224876582
+        },
+        "keyword": {
+          "p": 0.4,
+          "r": 0.4,
+          "ndcg": 0.5531464700081437
+        },
+        "semantic": {
+          "p": 0.8,
+          "r": 0.8,
+          "ndcg": 0.8687949224876582
+        }
+      },
+      {
+        "persona": "p7",
+        "relevant": 11,
+        "hybrid": {
+          "p": 0.8,
+          "r": 0.8,
+          "ndcg": 0.8539316501572937
+        },
+        "keyword": {
+          "p": 0.6,
+          "r": 0.6,
+          "ndcg": 0.6548086577531307
+        },
+        "semantic": {
+          "p": 0.8,
+          "r": 0.8,
+          "ndcg": 0.8539316501572937
+        }
+      },
+      {
+        "persona": "p8",
+        "relevant": 5,
+        "hybrid": {
+          "p": 0.2,
+          "r": 0.2,
+          "ndcg": 0.3391602052736161
+        },
+        "keyword": {
+          "p": 0,
+          "r": 0,
+          "ndcg": 0
+        },
+        "semantic": {
+          "p": 0.2,
+          "r": 0.2,
+          "ndcg": 0.3391602052736161
+        }
+      },
+      {
+        "persona": "p9",
+        "relevant": 1,
+        "hybrid": {
+          "p": 0.2,
+          "r": 1,
+          "ndcg": 1
+        },
+        "keyword": {
+          "p": 0.2,
+          "r": 1,
+          "ndcg": 0.38685280723454163
+        },
+        "semantic": {
+          "p": 0.2,
+          "r": 1,
+          "ndcg": 1
+        }
+      },
+      {
+        "persona": "p10",
+        "relevant": 34,
+        "hybrid": {
+          "p": 1,
+          "r": 1,
+          "ndcg": 1
+        },
+        "keyword": {
+          "p": 0.4,
+          "r": 0.4,
+          "ndcg": 0.5531464700081437
+        },
+        "semantic": {
+          "p": 1,
+          "r": 1,
+          "ndcg": 1
+        }
+      },
+      {
+        "persona": "p11",
+        "relevant": 10,
+        "hybrid": {
+          "p": 0.8,
+          "r": 0.8,
+          "ndcg": 0.8539316501572937
+        },
+        "keyword": {
+          "p": 0.6,
+          "r": 0.6,
+          "ndcg": 0.7227265726449519
+        },
+        "semantic": {
+          "p": 0.8,
+          "r": 0.8,
+          "ndcg": 0.8539316501572937
+        }
+      },
+      {
+        "persona": "p12",
+        "relevant": 2,
+        "hybrid": {
+          "p": 0.2,
+          "r": 0.5,
+          "ndcg": 0.38685280723454163
+        },
+        "keyword": {
+          "p": 0.2,
+          "r": 0.5,
+          "ndcg": 0.2640681225725909
+        },
+        "semantic": {
+          "p": 0.2,
+          "r": 0.5,
+          "ndcg": 0.38685280723454163
+        }
+      },
+      {
+        "persona": "p13",
+        "relevant": 13,
+        "hybrid": {
+          "p": 1,
+          "r": 1,
+          "ndcg": 1
+        },
+        "keyword": {
+          "p": 0.2,
+          "r": 0.2,
+          "ndcg": 0.13120507751234178
+        },
+        "semantic": {
+          "p": 1,
+          "r": 1,
+          "ndcg": 1
+        }
+      },
+      {
+        "persona": "p14",
+        "relevant": 1,
+        "hybrid": {
+          "p": 0.2,
+          "r": 1,
+          "ndcg": 0.6309297535714575
+        },
+        "keyword": {
+          "p": 0,
+          "r": 0,
+          "ndcg": 0
+        },
+        "semantic": {
+          "p": 0.2,
+          "r": 1,
+          "ndcg": 0.6309297535714575
+        }
+      },
+      {
+        "persona": "p15",
+        "relevant": 27,
+        "hybrid": {
+          "p": 1,
+          "r": 1,
+          "ndcg": 1
+        },
+        "keyword": {
+          "p": 1,
+          "r": 1,
+          "ndcg": 1
+        },
+        "semantic": {
+          "p": 1,
+          "r": 1,
+          "ndcg": 1
+        }
+      },
+      {
+        "persona": "p16",
+        "relevant": 17,
+        "hybrid": {
+          "p": 1,
+          "r": 1,
+          "ndcg": 1
+        },
+        "keyword": {
+          "p": 1,
+          "r": 1,
+          "ndcg": 1
+        },
+        "semantic": {
+          "p": 1,
+          "r": 1,
+          "ndcg": 1
+        }
+      }
+    ]
+  },
+  "roadmap": {
+    "checks": [
+      {
+        "name": "Statuses follow the numbers (strong / started / gap)",
+        "pass": true
+      },
+      {
+        "name": "Development goals only for skills not yet strong",
+        "pass": true
+      },
+      {
+        "name": "Hours-to-go computed exactly",
+        "pass": true
+      },
+      {
+        "name": "Skill gaps = skills with no hours and no evidence",
+        "pass": true
+      },
+      {
+        "name": "Reflect actions only where there are hours to reflect on",
+        "pass": true
+      },
+      {
+        "name": "skillStatus edge cases",
+        "pass": true
+      },
+      {
+        "name": "Biomedical engineering maps to Healthcare + STEM first",
+        "pass": true,
+        "detail": "Healthcare, STEM, Senior Assistance, Disability Services"
+      },
+      {
+        "name": "'Veteran' is not read as 'vet'",
+        "pass": true
+      },
+      {
+        "name": "Real plans: roadmap skills match the plan, every action is a real open listing the student's age allows",
+        "pass": true,
+        "detail": "5/5"
+      }
+    ],
+    "plans": [
+      {
+        "goal": "nurse",
+        "skills": [
+          "Communication",
+          "Professionalism",
+          "Teamwork"
+        ],
+        "progress": 0,
+        "actions": 3,
+        "ok": true
+      },
+      {
+        "goal": "veterinarian",
+        "skills": [
+          "Professionalism",
+          "Critical thinking",
+          "Communication"
+        ],
+        "progress": 0,
+        "actions": 3,
+        "ok": true
+      },
+      {
+        "goal": "software engineer",
+        "skills": [
+          "Technology",
+          "Critical thinking",
+          "Teamwork"
+        ],
+        "progress": 0,
+        "actions": 3,
+        "ok": true
+      },
+      {
+        "goal": "teacher",
+        "skills": [
+          "Communication",
+          "Leadership",
+          "Equity & inclusion"
+        ],
+        "progress": 0,
+        "actions": 3,
+        "ok": true
+      },
+      {
+        "goal": "biomedical engineer",
+        "skills": [
+          "Critical thinking",
+          "Technology",
+          "Communication"
+        ],
+        "progress": 0,
+        "actions": 3,
+        "ok": true
+      }
+    ],
+    "aiUsed": false
+  },
+  "nlSearch": {
+    "queries": 8,
+    "rules": {
+      "fieldAccuracy": 1,
+      "right": 17,
+      "total": 17,
+      "misses": []
+    },
+    "ai": null
+  },
+  "agent": null
+}

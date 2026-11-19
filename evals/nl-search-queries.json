@@ -1,0 +1,13 @@
+{
+  "_note": "Natural-language searches and the criteria a careful reader would extract. Only the fields listed are checked (other fields may be anything). Written by the AI coding assistant.",
+  "queries": [
+    { "q": "animal volunteering on Saturday mornings, I have no experience", "expect": { "causes": ["Animals"], "days": ["Saturday"], "timeOfDay": "morning", "beginnerFriendly": true } },
+    { "q": "STEM stuff this weekend", "expect": { "causes": ["STEM"], "days": ["Saturday", "Sunday"] } },
+    { "q": "food bank shifts in the evening", "expect": { "causes": ["Food Assistance"], "timeOfDay": "evening" } },
+    { "q": "something with seniors on Sundays", "expect": { "causes": ["Senior Assistance"], "days": ["Sunday"] } },
+    { "q": "environmental cleanups within 5 miles", "expect": { "causes": ["Environment"], "withinMiles": 5 } },
+    { "q": "tutoring kids after school, beginner friendly", "expect": { "causes": ["Education"], "beginnerFriendly": true } },
+    { "q": "something that builds leadership", "expect": { "buildsSkill": "Leadership" } },
+    { "q": "help at a hospital on weekday afternoons", "expect": { "causes": ["Healthcare"], "timeOfDay": "afternoon" } }
+  ]
+}

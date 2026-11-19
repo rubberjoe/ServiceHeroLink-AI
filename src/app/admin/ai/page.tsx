@@ -108,7 +108,7 @@ export default function AdminAiPage() {
                 <li>{`Matching Precision@5: hybrid ${s.evals.matching.precisionAt5.hybrid}, semantic ${s.evals.matching.precisionAt5.semantic}, keyword ${s.evals.matching.precisionAt5.keyword}, random ${s.evals.matching.precisionAt5.randomExpected} (${s.evals.matching.personas} personas)`}</li>
                 {s.evals.heldOut?.hitRateAt5 && <li>{`Real applications, leave-one-out hit@5: hybrid ${s.evals.heldOut.hitRateAt5.hybrid} vs random ${s.evals.heldOut.hitRateAt5.randomExpected} (${s.evals.heldOut.trials} trials)`}</li>}
                 {s.evals.fairness && <li>{`Fairness: name swaps change scores by ${s.evals.fairness.meanScoreChange} points on average; top-5 overlap ${s.evals.fairness.top5Overlap}`}</li>}
-                <li>{`Hero AI routing (basic mode): ${s.evals.hero.basicModeRouting.correct}/${s.evals.hero.basicModeRouting.total}; safety checks passed: ${s.evals.hero.safetyChecks.filter((c: { pass: boolean }) => c.pass).length}/${s.evals.hero.safetyChecks.length}`}</li>
+                <li>{`ServiceHero AI routing (basic mode): ${s.evals.hero.basicModeRouting.correct}/${s.evals.hero.basicModeRouting.total}; safety checks passed: ${s.evals.hero.safetyChecks.filter((c: { pass: boolean }) => c.pass).length}/${s.evals.hero.safetyChecks.length}`}</li>
                 <li>{`Impact recount checks passed: ${s.evals.impact.checks.filter((c: { pass: boolean }) => c.pass).length}/${s.evals.impact.checks.length}`}</li>
               </ul>
               <p className="mt-2 text-[11px] text-slate-500">Run again with npm run eval:ai (add -- --ai to include the AI providers).</p>

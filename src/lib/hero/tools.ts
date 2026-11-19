@@ -17,7 +17,7 @@ import { DEMO_STATUS } from "@/lib/demo-shared";
 import type { HeroCard } from "@/lib/hero/types";
 
 /**
- * Hero AI's tools. The AI can only ask for one of these by name; our code checks the
+ * ServiceHero AI's tools. The AI can only ask for one of these by name; our code checks the
  * arguments against the tool's schema and runs it for the signed-in student only (no tool
  * takes a student id, so it can never read someone else's data). Tools only read. Anything
  * that changes something (applying, saving, setting a goal) is returned as a proposal the
@@ -37,7 +37,7 @@ type Tool<A extends z.ZodType> = {
   name: string;
   description: string;
   args: A;
-  /** One short phrase for the "what Hero AI did" line, e.g. "Searched opportunities". */
+  /** One short phrase for the "what ServiceHero AI did" line, e.g. "Searched opportunities". */
   label: string;
   run: (h: HeroCtx, args: z.infer<A>) => Promise<ToolResult>;
 };
@@ -238,6 +238,7 @@ export const opportunity_details = tool({
         applicationQuestions: parseList(l.applicationQuestions),
         requiredSkills: l.requiredSkills.filter((r) => r.isRequired).map((r) => r.skill.name),
         buildsSkills: parseSkillTags(l.skillTags).map((t) => ({ skill: t.skill, evidence: t.evidence })),
+        skillGap: ex.skillGap,
         matchScore: s.score,
         eligibleForYou: ex.eligible,
         eligibilityChecks: ex.eligibility.map((c) => `${c.label}: ${c.status} (${c.detail})`),
@@ -361,7 +362,7 @@ export const my_schedule = tool({
 export const career_plan = tool({
   name: "career_plan",
   label: "Planned a career path",
-  description: "A 3-step volunteering path for a career goal, using only real open listings. Use for career questions.",
+  description: "A career roadmap: the student's current position on the skills that matter (their real hours and reflection evidence), skill gaps, development goals, and 3 real open listings as next actions. Use for career questions.",
   args: z.object({ goal: z.string().min(3).max(200).describe("The career, e.g. 'veterinarian'") }),
   async run(h, a) {
     const ctx = await context(h);
@@ -370,7 +371,7 @@ export const career_plan = tool({
     const rows = ids.length ? await prisma.volunteerOpportunity.findMany({ where: { id: { in: ids } }, include: SCORING_INCLUDE }) : [];
     const scored = rankListings(ctx, rows);
     const cards = ids.map((id) => scored.find((r) => r.id === id)).filter((r): r is NonNullable<typeof r> => !!r).map(toCard);
-    return { summary: { goal: plan.goal, skillsThatMatter: plan.skills, why: plan.why, steps: plan.steps.map((s) => ({ title: s.title, detail: s.detail, opportunityId: s.opportunity.id, opportunity: s.opportunity.title })) }, cards };
+    return { summary: { goal: plan.goal, skillsThatMatter: plan.skills, why: plan.why, steps: plan.steps.map((s) => ({ title: s.title, detail: s.detail, opportunityId: s.opportunity.id, opportunity: s.opportunity.title })), roadmap: plan.roadmap ? { currentPosition: plan.roadmap.current, developmentGoals: plan.roadmap.goals.map((g) => g.text), skillGaps: plan.roadmap.gaps, progressPercent: plan.roadmap.progress } : null }, cards };
   },
 });
 

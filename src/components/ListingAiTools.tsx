@@ -123,3 +123,105 @@ export function ImproveWithAi({ text, onAccept }: { text: string; onAccept: (t: 
     </div>
   );
 }
+
+export type SuggestedTag = { skill: string; level: number; evidence: string; confidence: number };
+
+/**
+ * The listing assistant: what's missing, and skill tags to approve. Nothing changes until the
+ * organization acts: approved tags are sent with the listing; unapproved ones are dropped.
+ */
+export function ListingAssistant({ fields, approved, onApprove }: { fields: Record<string, unknown>; approved: SuggestedTag[] | null; onApprove: (t: SuggestedTag[] | null) => void }) {
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const [res, setRes] = useState<{ missing: { field: string; issue: string; by: "rules" | "ai" }[]; suggestedTags: SuggestedTag[]; tagSource: string } | null>(null);
+  const [picked, setPicked] = useState<Set<string>>(new Set());
+
+  async function go() {
+    setBusy(true);
+    setErr("");
+    try {
+      const r = await fetch("/api/org/ai/check-listing", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(fields) });
+      const d = await r.json();
+      if (!r.ok) setErr(d.error || "Couldn't check the listing.");
+      else {
+        setRes(d);
+        setPicked(new Set(d.suggestedTags.map((t: SuggestedTag) => t.skill)));
+        onApprove(null);
+      }
+    } catch {
+      setErr("Couldn't reach the assistant.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section className="rounded-xl border border-violet-200 bg-violet-50/50 p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <p className="font-semibold text-violet-950">Listing assistant</p>
+          <p className="text-xs text-slate-600">Checks for missing details and suggests the career skills this role builds. You approve everything.</p>
+        </div>
+        <button type="button" className="btn-secondary text-sm" disabled={busy} onClick={go}>
+          {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : res ? "Check again" : "Check my listing"}
+        </button>
+      </div>
+      {err && <p className="mt-2 text-sm text-rose-700">{err}</p>}
+      {res && (
+        <div className="mt-3 space-y-3 text-sm">
+          <div>
+            <p className="font-medium text-slate-900">{res.missing.length ? "Could be clearer" : "Nothing obvious is missing."}</p>
+            <ul className="mt-1 space-y-1">
+              {res.missing.map((m, i) => (
+                <li key={i} className="text-slate-700">
+                  <span className="font-medium">{m.field}:</span> {m.issue}
+                  {m.by === "ai" && <span className="ml-1 text-[10px] uppercase tracking-wide text-violet-600">AI</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="font-medium text-slate-900">Suggested skill tags</p>
+            {res.suggestedTags.length === 0 ? (
+              <p className="text-slate-600">No skills found in the text yet. Describe what volunteers do and check again.</p>
+            ) : (
+              <>
+                <ul className="mt-1 space-y-1">
+                  {res.suggestedTags.map((t) => (
+                    <li key={t.skill}>
+                      <label className="flex items-start gap-2">
+                        <input
+                          type="checkbox"
+                          className="mt-1"
+                          checked={picked.has(t.skill)}
+                          onChange={() => {
+                            const n = new Set(picked);
+                            if (n.has(t.skill)) n.delete(t.skill);
+                            else n.add(t.skill);
+                            setPicked(n);
+                            onApprove(null);
+                          }}
+                        />
+                        <span>
+                          <span className="font-medium text-slate-900">{t.skill}</span>
+                          <span className="block text-xs italic text-slate-600">{`From your text: “${t.evidence}”`}</span>
+                        </span>
+                      </label>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <button type="button" className="btn-primary text-sm" disabled={!picked.size} onClick={() => onApprove(res.suggestedTags.filter((t) => picked.has(t.skill)))}>
+                    {`Approve ${picked.size} ${picked.size === 1 ? "tag" : "tags"}`}
+                  </button>
+                  {approved && <span className="text-xs font-medium text-emerald-700">{`Approved: ${approved.map((t) => t.skill).join(", ")}. They'll be saved with the listing.`}</span>}
+                </div>
+                <p className="mt-1 text-xs text-slate-500">{`${res.tagSource === "ai" ? "Suggested by AI" : "Found by keyword rules"}; every quote is checked against your text. If you don't approve, tags are added automatically when you save.`}</p>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}

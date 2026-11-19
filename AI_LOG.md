@@ -131,7 +131,7 @@ themselves; make every redirect use volunteermatch-mbnl.onrender.com.
 ## November 15, 2026: AI platform (agent, matching v2, forecasting, recruiting, impact, voice)
 
 **Asked for:** a full AI platform (shared AI layer with correct Gemini fallbacks, hybrid
-matching with embeddings and pgvector, the Hero AI agent, demand forecasting ML, a recruitment
+matching with embeddings and pgvector, the ServiceHero AI agent, demand forecasting ML, a recruitment
 assistant for organizations, impact intelligence, responsible-AI safeguards, tests and an
 evaluation report), plus voice input.
 
@@ -150,6 +150,12 @@ migration). Highlights of the process:
   and says so on every screen.
 - Tested on a copy of the production data: 19 unit tests and 53 end-to-end checks
   (student, organization, admin, permissions, privacy).
+
+### Nov 18, 2026: evidence-based skills, roadmap, memory, NL search, org assistant
+
+Built on the existing Claude → Gemini → OpenAI chain (nothing removed). Hero AI renamed ServiceHero AI.
+Unit tests 29/29, end-to-end 49/49 new + 53/53 earlier checks on a test copy of the database (dropped after).
+Evaluation datasets were drafted by the AI coding assistant and are marked as needing human review.
 
 ### What you changed yourself
 

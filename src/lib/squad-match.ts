@@ -10,7 +10,7 @@ const cap = (d: string) => d.charAt(0).toUpperCase() + d.slice(1);
 
 /**
  * Squad Match: opportunities that work for every member (age, avoid lists, room for all of
- * them), scored so the least-happy member counts heavily. Used by /api/squad and Hero AI.
+ * them), scored so the least-happy member counts heavily. Used by /api/squad and ServiceHero AI.
  */
 export async function squadMatches(members: StudentProfile[], memberList: { firstName: string; isMe: boolean }[]) {
   const today = new Date();

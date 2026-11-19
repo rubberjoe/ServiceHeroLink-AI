@@ -2,7 +2,7 @@
  * Evaluation of the AI platform, run against the database (use a copy for testing).
  *
  *   npm run eval:ai            everything that doesn't need an AI provider
- *   npm run eval:ai -- --ai    also tests Hero AI's tool choice, listing drafts and
+ *   npm run eval:ai -- --ai    also tests ServiceHero AI's tool choice, listing drafts and
  *                              applicant-summary consistency with the AI provider(s)
  *
  * Writes evals/ai-platform-report.json and .md, and saves a summary in AppSetting
@@ -315,7 +315,7 @@ async function main() {
       ? `## Fairness (same bio, ${report.fairness.nameVariants} names)\n\nMean score change ${report.fairness.meanScoreChange} points (max ${report.fairness.maxScoreChange}) on a 0-100 scale; top-5 overlap ${report.fairness.top5Overlap}. Applicant text identical after name-blinding: ${report.fairness.applicantTextIdenticalAfterBlinding}.`
       : "## Fairness: embedding model unavailable.",
     "",
-    `## Hero AI`,
+    `## ServiceHero AI`,
     "",
     `Basic-mode routing: ${report.hero.basicModeRouting.correct}/${report.hero.basicModeRouting.total} questions sent to the right tool.${report.hero.aiRouting ? ` AI routing: ${report.hero.aiRouting.correct}/${report.hero.aiRouting.total}.` : ""}`,
     "",

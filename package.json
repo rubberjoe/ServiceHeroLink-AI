@@ -27,6 +27,7 @@
     "ai:learn-weights": "tsx scripts/learn-weights.ts",
     "test": "tsx --test tests/*.test.ts",
     "eval:ai": "tsx scripts/eval-ai-platform.ts",
+    "eval:features": "tsx scripts/eval-new-features.ts",
     "ml:train-demand": "tsx scripts/ml/train-demand.ts",
     "ml:export-synthetic": "tsx scripts/ml/export-synthetic.ts"
   },

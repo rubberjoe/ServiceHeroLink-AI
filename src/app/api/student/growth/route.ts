@@ -4,7 +4,9 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { aiEnabled } from "@/lib/ai";
 import { balance, loadVerifiedHours, roundHours, skillHoursFrom } from "@/lib/growth";
-import { parseEvidence } from "@/lib/reflections";
+import { countsAsEvidence, parseEvidence } from "@/lib/reflections";
+import { loadStudentContext } from "@/lib/recommend";
+import { skillPortfolio } from "@/lib/next-step";
 import { GOAL_HOURS, cleanGoalSkills, type CareerSkill } from "@/lib/skills";
 
 // Everything the Skill Growth page shows: goal skills, verified skill hours, balance,
@@ -31,7 +33,14 @@ export async function GET() {
     goalSkills = cleanGoalSkills(JSON.parse(profile?.goalSkills || "[]"));
   } catch {}
   const skillHours = skillHoursFrom(entries);
-  const evidence = reflections.flatMap((r) => parseEvidence(r.evidence));
+  // Skills the student rejected don't count
+  const evidence = reflections.flatMap((r) => parseEvidence(r.evidence)).filter(countsAsEvidence);
+  const ctx = await loadStudentContext(studentId);
+  const portfolio = ctx ? await skillPortfolio(ctx) : [];
+  // Which reflections are about experience an organization confirmed (completed shift or verified hours)
+  const confirmed = new Set([
+    ...entries.map((e) => e.opportunityId),
+  ]);
 
   // Opportunities a reflection can be about: ones with verified hours first, then ones applied to
   const practiced = new Map<string, string>();
@@ -57,8 +66,10 @@ export async function GET() {
       opportunity: r.opportunity?.title ?? null,
       evidence: parseEvidence(r.evidence),
       source: r.source,
+      experienceConfirmed: !!r.opportunityId && confirmed.has(r.opportunityId),
       createdAt: r.createdAt,
     })),
     practiced: Array.from(practiced, ([id, title]) => ({ id, title })),
+    portfolio,
   });
 }

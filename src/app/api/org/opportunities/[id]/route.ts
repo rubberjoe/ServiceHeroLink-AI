@@ -7,6 +7,7 @@ import { checkListingSafety, FLAG_LABELS, parseFlags } from "@/lib/safety";
 import { getCoordsFromZip } from "@/lib/matching";
 import { canonicalCause } from "@/lib/causes";
 import { saveTags, tagListing } from "@/lib/skill-tagger";
+import { approvedTags } from "@/lib/listing-check";
 import { embed, listingEmbedText } from "@/lib/embeddings";
 import { DEMO_ORG_SLUG, DEMO_STATUS } from "@/lib/demo-shared";
 
@@ -162,7 +163,8 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
   ]);
 
   // The text changed, so the skill tags and meaning vector are refreshed too
-  await tagListing({ title, description, requirements })
+  const approved = approvedTags(body.approvedSkillTags, { title, description, requirements });
+  await (approved?.length ? Promise.resolve({ tags: approved, setting: "unknown" as const, source: "org" as const }) : tagListing({ title, description, requirements }))
     .then((t) => saveTags(opp.id, t))
     .catch((err) => console.error("Re-tagging edited listing failed:", err));
   await embed([listingEmbedText({ title, description })])
