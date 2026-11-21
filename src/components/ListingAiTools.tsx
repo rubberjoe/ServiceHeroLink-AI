@@ -156,7 +156,8 @@ export function ListingAssistant({ fields, approved, onApprove }: { fields: Reco
   }
 
   return (
-    <section className="rounded-xl border border-violet-200 bg-violet-50/50 p-4">
+    <section className="ai-surface p-4 pt-5">
+      <span className="ai-chip ai-panel-label">AI</span>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="font-semibold text-violet-950">Listing assistant</p>

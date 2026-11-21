@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
+import { AiBadge } from "@/components/AiBadge";
 import { MiniBars } from "@/components/MiniBars";
 import { BrainCircuit, AlertTriangle, CheckCircle2, AlertOctagon, Megaphone, FlaskConical, Table2, BarChart3, Send, Loader2, Info } from "lucide-react";
 
@@ -168,6 +169,7 @@ function OrgAi() {
     <div className="min-h-screen">
       <Navbar />
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+        <AiBadge label="Machine learning + AI" className="mb-2" />
         <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 sm:text-3xl">
           <BrainCircuit className="h-7 w-7 text-brand-600" aria-hidden="true" /> AI Insights
         </h1>

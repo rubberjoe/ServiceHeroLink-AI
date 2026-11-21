@@ -157,6 +157,17 @@ Built on the existing Claude → Gemini → OpenAI chain (nothing removed). Hero
 Unit tests 29/29, end-to-end 49/49 new + 53/53 earlier checks on a test copy of the database (dropped after).
 Evaluation datasets were drafted by the AI coding assistant and are marked as needing human review.
 
+### Nov 20, 2026: AI-first design; ServiceHero AI answer fix
+
+- Fix: Gemini could return a valid step with no answer (optional fields), so ServiceHero AI said it
+  "couldn't put an answer together". The final step now uses a schema with a required answer, a
+  missing tool is sent back to be corrected, and as a last resort code describes the real results.
+- One registry of AI features (`src/lib/ai-features.ts`) drives the nav, home page and AI page.
+  AI features share one look (`ai-chip`, `ai-surface`, `ai-btn`); non-AI tools are shown plainly.
+- Home page rebuilt around the AI: example agent conversation, measured results from the saved
+  evaluation reports (no typed-in numbers), all AI features with their guardrails, how the AI works,
+  responsible AI, and an evaluation table.
+
 ### What you changed yourself
 
 _Add your own entries here._

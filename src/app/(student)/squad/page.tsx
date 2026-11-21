@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
+import { AiBadge } from "@/components/AiBadge";
 import { Users, Link2, X, CalendarCheck } from "lucide-react";
 
 type Member = { id: string; firstName: string; isMe: boolean };
@@ -80,6 +81,7 @@ export default function SquadPage() {
         <div className="flex items-center gap-3">
           <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-100 text-brand-700"><Users className="h-6 w-6" aria-hidden="true" /></span>
           <div>
+            <AiBadge label="AI group matching" className="mb-2" />
             <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">Squad match</h1>
             <p className="text-slate-600">Volunteer with friends. We find opportunities that fit everyone&apos;s interests, ages and schedules.</p>
           </div>

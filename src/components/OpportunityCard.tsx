@@ -69,15 +69,16 @@ export function OpportunityCard({
             </p>
           </div>
           {matchScore != null && (
-            <span className="relative inline-flex h-14 w-14 shrink-0 items-center justify-center" title={`${matchScore}% match`}>
+            <span className="relative inline-flex h-14 w-14 shrink-0 items-center justify-center" title={`${matchScore}% AI match`}>
               <svg viewBox="0 0 36 36" className="h-14 w-14 -rotate-90" aria-hidden="true">
                 <circle cx="18" cy="18" r="15.5" fill="none" strokeWidth="3" className="stroke-slate-200" />
                 <circle cx="18" cy="18" r="15.5" fill="none" strokeWidth="3" strokeLinecap="round"
                   strokeDasharray={`${Math.min(100, Math.max(0, matchScore)) * 0.974} 100`}
-                  className={matchScore >= 80 ? "stroke-brand-600" : matchScore >= 60 ? "stroke-amber-500" : "stroke-slate-400"} />
+                  className={matchScore >= 80 ? "stroke-violet-600" : matchScore >= 60 ? "stroke-fuchsia-400" : "stroke-slate-400"} />
               </svg>
               <span className="absolute text-xs font-bold text-slate-800">{Math.round(matchScore)}%</span>
-              <span className="sr-only">match</span>
+              <span className="sr-only">AI match</span>
+              <span className="ai-chip absolute -bottom-2 px-1.5 py-0 text-[9px]" aria-hidden="true">AI</span>
             </span>
           )}
         </div>

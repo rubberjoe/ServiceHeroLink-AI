@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Sparkles } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
+import { AiBadge } from "@/components/AiBadge";
 import { useT } from "@/lib/i18n";
 import { CAUSES, DAYS } from "@/lib/causes";
 import { CAREER_SKILLS, SKILL_BLURBS } from "@/lib/skills";
@@ -64,6 +65,7 @@ export default function QuickStart() {
     <div className="min-h-screen">
       <Navbar />
       <main className="mx-auto max-w-2xl px-4 py-8">
+        <AiBadge label="AI profile builder" className="mb-2" />
         <h1 className="text-2xl font-bold text-slate-900">{t("qs_title")}</h1>
         <p className="mt-1 text-slate-600">{t("qs_sub")}</p>
         <section className="mt-6 rounded-2xl border border-brand-200 bg-gradient-to-br from-brand-50 to-white p-4">

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
+import { AiBadge } from "@/components/AiBadge";
 import { SkillRadar, balanceLabel } from "@/components/SkillRadar";
 import { Sparkles, Quote, Compass, FileText, Trash2, Copy, Check } from "lucide-react";
 import { CAREER_SKILLS, GOAL_HOURS, SKILL_BLURBS } from "@/lib/skills";
@@ -34,10 +35,10 @@ type Plan = {
 };
 type Bullet = { text: string; skill: string };
 
-function Card({ title, icon, children, sub, id }: { title: string; icon?: React.ReactNode; sub?: string; id?: string; children: React.ReactNode }) {
+function Card({ title, icon, children, sub, id, ai }: { title: string; icon?: React.ReactNode; sub?: string; id?: string; ai?: boolean; children: React.ReactNode }) {
   return (
-    <section id={id} className="card mt-6 scroll-mt-20 p-5">
-      <h2 className="flex items-center gap-2 text-lg font-semibold text-slate-900">{icon}{title}</h2>
+    <section id={id} className={`${ai ? "ai-surface mt-8" : "card mt-6"} scroll-mt-20 p-5`}>
+      <h2 className="flex flex-wrap items-center gap-2 text-lg font-semibold text-slate-900">{icon}{title}{ai && <AiBadge />}</h2>
       {sub && <p className="mt-0.5 text-sm text-slate-500">{sub}</p>}
       <div className="mt-4">{children}</div>
     </section>
@@ -141,6 +142,7 @@ export default function GrowthPage() {
     <div className="min-h-screen">
       <Navbar />
       <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+        <AiBadge label="AI skill analysis" className="mb-2" />
         <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">Skill Growth</h1>
         <p className="mt-1 text-slate-600">Other apps track your hours. ServiceHeroLink plans what you learn next.</p>
 
@@ -212,7 +214,7 @@ export default function GrowthPage() {
               </div>
             </Card>
 
-            <Card title="Reflect on a shift" icon={<Quote className="h-5 w-5 text-brand-600" aria-hidden="true" />} sub="Write 2-3 sentences about what you actually did. We pick out the skills you used and quote the sentence that proves it.">
+            <Card ai title="Reflect on a shift" icon={<Quote className="h-5 w-5 text-violet-600" aria-hidden="true" />} sub="Write 2-3 sentences about what you actually did. We pick out the skills you used and quote the sentence that proves it.">
               <div className="space-y-3">
                 <label className="block text-sm">
                   Which opportunity?
@@ -271,7 +273,7 @@ export default function GrowthPage() {
               </Card>
             )}
 
-            <Card id="career" title="Career path planner" icon={<Compass className="h-5 w-5 text-brand-600" aria-hidden="true" />} sub="Type a career you're curious about. We pick the 3 skills it needs and build a plan from real listings near you.">
+            <Card ai id="career" title="AI career roadmap" icon={<Compass className="h-5 w-5 text-violet-600" aria-hidden="true" />} sub="Type a career you're curious about. We pick the 3 skills it needs and build a plan from real listings near you.">
               <div className="flex flex-col gap-2 sm:flex-row">
                 <input className="input flex-1" maxLength={200} value={career} onChange={(e) => setCareer(e.target.value)} placeholder="e.g. I want to be a nurse" onKeyDown={(e) => e.key === "Enter" && career.trim().length >= 3 && buildPlan()} />
                 <button className="btn-primary" disabled={planning || career.trim().length < 3} onClick={buildPlan}>{planning ? "Planning…" : "Build my plan"}</button>
@@ -310,7 +312,7 @@ export default function GrowthPage() {
               )}
             </Card>
 
-            <Card title="Résumé bullets" icon={<FileText className="h-5 w-5 text-brand-600" aria-hidden="true" />} sub="Drafts from your verified hours and your own reflections. Edit them so they sound like you.">
+            <Card ai title="Résumé bullets" icon={<FileText className="h-5 w-5 text-violet-600" aria-hidden="true" />} sub="Drafts from your verified hours and your own reflections. Edit them so they sound like you.">
               <button className="btn-secondary inline-flex items-center gap-1" disabled={drafting} onClick={draft}>
                 <Sparkles className="h-4 w-4" aria-hidden="true" /> {drafting ? "Drafting…" : bullets ? "Draft again" : "Draft my bullets"}
               </button>

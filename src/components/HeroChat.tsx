@@ -283,7 +283,7 @@ export function HeroChat({ aiOn, firstName }: { aiOn: boolean; firstName: string
           }}
         />
         <VoiceButton onText={(t) => setText((cur) => (cur ? `${cur} ${t}` : t))} disabled={busy} />
-        <button type="submit" disabled={busy || !text.trim()} className="btn-primary h-11 px-4" aria-label="Send">
+        <button type="submit" disabled={busy || !text.trim()} className="ai-btn h-11 px-4" aria-label="Send">
           <Send className="h-4 w-4" aria-hidden="true" />
         </button>
       </form>

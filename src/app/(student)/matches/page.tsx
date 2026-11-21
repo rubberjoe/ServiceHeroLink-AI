@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
+import { AiBadge } from "@/components/AiBadge";
 import { Bookmark, BookmarkCheck, CheckCircle2, AlertTriangle, XCircle, HelpCircle, Sparkles, Gem, ChevronDown, Bot } from "lucide-react";
 
 type Check = { label: string; status: "ok" | "warn" | "fail" | "unknown"; detail: string };
@@ -242,12 +243,13 @@ export default function MatchesPage() {
       <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
+            <AiBadge label="AI matching" className="mb-2" />
             <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 sm:text-3xl">
-              <Sparkles className="h-6 w-6 text-brand-600" aria-hidden="true" /> Your matches
+              <Sparkles className="h-6 w-6 text-violet-600" aria-hidden="true" /> Your AI matches
             </h1>
             <p className="mt-1 text-slate-600">Ranked for you by meaning, your schedule and the skills you want to build. Every score shows its math.</p>
           </div>
-          <Link href="/hero" className="btn-secondary text-sm">
+          <Link href="/hero" className="ai-btn text-sm">
             <Bot className="mr-1.5 h-4 w-4" /> Ask ServiceHero AI
           </Link>
         </div>

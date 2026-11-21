@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { Navbar } from "@/components/Navbar";
+import { AiBadge } from "@/components/AiBadge";
 
 type A = { id: string; name: string | null; age: number | null; opportunity: string; matchScore: number | null };
 
@@ -24,6 +25,7 @@ export default function Applicants() {
     <div className="min-h-screen">
       <Navbar />
       <main className="mx-auto max-w-4xl px-4 py-8">
+        <AiBadge label="AI applicant check" className="mb-2" />
         <h1 className="text-2xl font-bold text-slate-900">New applicants</h1>
         <div className="mt-4 flex flex-wrap gap-2">
           <button className="btn-secondary" onClick={() => setSel(items.map((i) => i.id))}>Select all</button>

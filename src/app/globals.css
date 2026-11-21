@@ -166,5 +166,26 @@ body { overflow-x: clip; }
   .btn-primary, .btn-secondary { min-height: 44px; }
 }
 
+/* ─── AI design language ──────────────────────────────────────────────────────
+   AI features get ONE consistent look: a violet→fuchsia→sky gradient, a sparkle chip and a
+   soft glow. Non-AI features stay plain slate. Nothing that isn't AI uses these classes. */
+:root { --ai-a: #7c3aed; --ai-b: #c026d3; --ai-c: #0ea5e9; }
+.ai-text { background: linear-gradient(90deg, var(--ai-a), var(--ai-b), var(--ai-c)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ai-text-light { background: linear-gradient(90deg, #ddd6fe, #f5d0fe, #bae6fd, #ddd6fe); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: gradientShift 8s ease-in-out infinite; }
+.ai-chip { display: inline-flex; align-items: center; gap: 0.25rem; border-radius: 9999px; padding: 0.125rem 0.5rem; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.02em; color: #fff; background: linear-gradient(90deg, var(--ai-a), var(--ai-b), var(--ai-c)); box-shadow: 0 1px 6px rgba(124, 58, 237, 0.35); white-space: nowrap; vertical-align: middle; }
+.ai-surface { position: relative; border-radius: 1rem; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(120deg, var(--ai-a), var(--ai-b), var(--ai-c)) border-box; border: 2px solid transparent; box-shadow: 0 8px 30px -12px rgba(124, 58, 237, 0.45); }
+.ai-surface > .ai-panel-label { position: absolute; top: -0.65rem; left: 1rem; }
+.ai-glow { box-shadow: 0 0 0 1px rgba(124, 58, 237, 0.25), 0 10px 40px -10px rgba(192, 38, 211, 0.55); }
+.ai-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 0.5rem; padding: 0.625rem 1rem; font-size: 0.875rem; font-weight: 600; color: #fff; background: linear-gradient(100deg, var(--ai-a), var(--ai-b) 55%, var(--ai-c)); box-shadow: 0 6px 20px -6px rgba(124, 58, 237, 0.6); transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease; }
+.ai-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.ai-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.ai-nav { color: #6d28d9; }
+.ai-nav-active { background: linear-gradient(90deg, rgba(124, 58, 237, 0.12), rgba(14, 165, 233, 0.12)); color: #5b21b6; }
+/* Non-AI features: present, but quiet */
+.non-ai { color: #64748b; }
+@keyframes aiPulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+.ai-pulse { animation: aiPulse 2.4s ease-in-out infinite; }
+html.a11y-contrast .ai-text, html.a11y-contrast .ai-text-light { color: #4c1d95; background: none; }
+
 /* Hidden until i18n.tsx has swapped the page to Spanish (see layout.tsx) */
 html.i18n-pending body { visibility: hidden; }

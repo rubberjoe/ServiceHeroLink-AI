@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { Navbar } from "@/components/Navbar";
+import { AiBadge } from "@/components/AiBadge";
 import { Confetti } from "@/components/Confetti";
 import { MatchRadar } from "@/components/MatchRadar";
 import { HelpNow } from "@/components/HelpNow";
@@ -113,6 +114,7 @@ export default function Discover() {
       {party && <Confetti onDone={() => setParty(false)} />}
       <Navbar />
       <main className="mx-auto max-w-md px-4 py-8">
+        <AiBadge label="AI learns your taste" className="mb-2" />
         <h1 className="text-2xl font-bold text-slate-900">{hello}{first ? `, ${first}` : ""} 👋</h1>
         <p className="mt-1 text-slate-600">{t("discover_sub")}</p>
         <HelpNow />

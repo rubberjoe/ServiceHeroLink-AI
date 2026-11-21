@@ -29,7 +29,7 @@ export async function AiInsights({ ctx, demo }: { ctx: StudentContext; demo: boo
   const shown = portfolio.filter((p) => p.verifiedHours > 0 || p.evidence > 0).sort((a, b) => b.verifiedHours + b.evidence * 2 - (a.verifiedHours + a.evidence * 2));
 
   return (
-    <section className="card mb-10 p-5" aria-labelledby="ai-insights">
+    <section className="ai-surface mb-10 p-5" aria-labelledby="ai-insights">
       <div className="flex items-center justify-between gap-3">
         <h2 id="ai-insights" className="flex items-center gap-2 text-lg font-semibold text-slate-900">
           <Sparkles className="h-5 w-5 text-violet-600" aria-hidden="true" /> Your AI insights

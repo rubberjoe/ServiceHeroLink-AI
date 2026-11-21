@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
+import { AiBadge } from "@/components/AiBadge";
 import { ImpactIntelView } from "@/components/ImpactIntelView";
 import { HeartHandshake } from "lucide-react";
 import type { ImpactFacts, ImpactNarrative } from "@/lib/impact-intel";
@@ -20,6 +21,7 @@ export default function CommunityImpactPage() {
     <div className="min-h-screen">
       <Navbar />
       <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+        <AiBadge label="AI impact insights" className="mb-2" />
         <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 sm:text-3xl">
           <HeartHandshake className="h-7 w-7 text-brand-600" aria-hidden="true" /> Community impact
         </h1>

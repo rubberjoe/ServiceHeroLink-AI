@@ -44,7 +44,8 @@ export function NaturalSearch() {
     : [];
 
   return (
-    <div className="card mb-6 p-4">
+    <div className="ai-surface mb-8 mt-2 p-4 pt-5">
+      <span className="ai-chip ai-panel-label">AI search: type it the way you'd say it</span>
       <form onSubmit={go} className="flex flex-col gap-2 sm:flex-row">
         <label htmlFor="nl-search" className="sr-only">
           Search in your own words
@@ -61,7 +62,7 @@ export function NaturalSearch() {
           />
         </div>
         <VoiceButton onText={(t) => setQ((c) => (c ? `${c} ${t}` : t))} disabled={busy} />
-        <button className="btn-primary" disabled={busy || q.trim().length < 3}>
+        <button className="ai-btn" disabled={busy || q.trim().length < 3}>
           {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : "Search"}
         </button>
       </form>
