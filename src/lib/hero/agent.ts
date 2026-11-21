@@ -47,6 +47,11 @@ const Step = z.object({
     .describe("With final, only if memory is on: up to 2 short volunteering preferences the student clearly stated this turn (e.g. 'Prefers Saturday mornings'). Never contact details, health, or anything personal."),
 });
 
+// The final answer, with the answer required (Gemini may omit optional fields)
+const FinalStep = Step.omit({ action: true, tool: true, args: true }).extend({
+  answer: z.string().min(1).describe("Your reply to the student, under 130 words, plain text"),
+});
+
 const catalog = TOOLS.map((t) => {
   const schema = toJSONSchema(t.args as z.ZodType) as { properties?: unknown };
   return `- ${t.name}: ${t.description}\n  arguments: ${JSON.stringify(schema.properties ?? {})}`;
@@ -97,11 +102,19 @@ export async function heroAgent(h: HeroCtx, history: HeroMessage[], message: str
       .filter(Boolean)
       .join("\n\n");
 
-    const { data: step, meta: m } = await askAIWithMeta(Step, SYSTEM, prompt, { feature: "hero-ai", maxTokens: 1500 });
+    // The last step must answer: a schema where the answer is required, not optional
+    const { data: step, meta: m } = mustAnswer
+      ? await askAIWithMeta(FinalStep, SYSTEM, prompt, { feature: "hero-ai", maxTokens: 3000 }).then((r) => ({ ...r, data: { ...r.data, action: "final" as const } }))
+      : await askAIWithMeta(Step, SYSTEM, prompt, { feature: "hero-ai", maxTokens: 3000 });
     meta = m;
     usedBackup ||= m.fallback;
 
-    if (step.action === "call_tool" && step.tool && !mustAnswer) {
+    if (step.action === "call_tool" && !mustAnswer) {
+      // A tool call without a valid tool name: tell the model and let it try again
+      if (!step.tool || !TOOL_NAMES.includes(step.tool)) {
+        turns.push({ tool: "none", args: "{}", result: JSON.stringify({ error: "You chose call_tool but didn't name a tool from the list. Name one, or give your final answer." }) });
+        continue;
+      }
       const args = step.args ?? "{}";
       // The same call twice in a row means it's stuck: make it answer
       if (turns.some((t) => t.tool === step.tool && t.args === args)) {
@@ -115,21 +128,48 @@ export async function heroAgent(h: HeroCtx, history: HeroMessage[], message: str
       continue;
     }
 
-    const reply = await finish(h, step, cards, steps, meta, usedBackup);
-    reply.remembered = await remember(h.studentId, step.remember ?? []).catch(() => []);
+    // "final" without an answer: ask once more with the answer required
+    let final = step;
+    if (!final.answer?.trim()) {
+      console.warn("ServiceHero AI final step had no answer; asking again with a required answer.");
+      const retry = await askAIWithMeta(FinalStep, SYSTEM, `${prompt}
+
+You must now write your final answer to the student.`, { feature: "hero-ai", maxTokens: 3000 }).catch(() => null);
+      if (retry?.data.answer?.trim()) {
+        final = { ...retry.data, action: "final" };
+        meta = retry.meta;
+        usedBackup ||= retry.meta.fallback;
+      }
+    }
+    const reply = await finish(h, final, cards, steps, meta, usedBackup, turns);
+    reply.remembered = await remember(h.studentId, final.remember ?? []).catch(() => []);
     return reply;
   }
   // Unreachable: the last iteration always answers
   throw new Error("ServiceHero AI did not answer");
 }
 
-async function finish(h: HeroCtx, step: z.infer<typeof Step>, cards: HeroCard[], steps: string[], meta: AskMeta | null, usedBackup: boolean): Promise<HeroReply> {
+/**
+ * Last resort when the AI gave no usable answer: our code describes what the tools really found,
+ * so the student never gets a dead end. Nothing here is made up: it's the tool results.
+ */
+export function answerFromResults(cards: HeroCard[], turns: { tool: string; result: string }[]): string {
+  if (cards.length) {
+    const top = cards.slice(0, 3).map((c) => `${c.title} (${c.organization}${c.when ? `, ${c.when}` : ""})`);
+    return `Here's what I found in ServiceHeroLink: ${top.join("; ")}. Tap a card to see details and why it matches you.`;
+  }
+  const last = turns.filter((t) => t.tool !== "none").at(-1);
+  if (last) return "I looked that up, but nothing matched exactly. Try asking with fewer details, or a different cause or day.";
+  return "Sorry, I couldn't put an answer together. Try asking another way.";
+}
+
+async function finish(h: HeroCtx, step: Partial<z.infer<typeof Step>>, cards: HeroCard[], steps: string[], meta: AskMeta | null, usedBackup: boolean, turns: { tool: string; result: string }[] = []): Promise<HeroReply> {
   const known = new Set(cards.map((c) => c.id));
   // Cards the answer is about first; only listings that really came from a tool
   const cited = (step.citedIds ?? []).filter((id) => known.has(id));
   const ordered = [...cited.map((id) => cards.find((c) => c.id === id)!), ...cards.filter((c) => !cited.includes(c.id))].slice(0, 6);
   return {
-    answer: cleanAnswer(step.answer ?? "Sorry, I couldn't put an answer together. Try asking another way."),
+    answer: cleanAnswer(step.answer?.trim() || answerFromResults(cards, turns)),
     cards: ordered,
     actions: await checkActions(h, step.actions ?? [], cards),
     followUps: (step.followUps ?? []).map((f) => f.trim().slice(0, 80)).filter(Boolean).slice(0, 3),

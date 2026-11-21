@@ -112,3 +112,11 @@ test("natural-language search without AI: rules extract causes, days and beginne
   assert.ok((c.days as string[]).includes("Saturday"));
   assert.equal(c.beginnerFriendly, true);
 });
+
+test("ServiceHero AI never dead-ends: with no AI answer, code describes the real results", async () => {
+  const { answerFromResults } = await import("../src/lib/hero/agent");
+  const card = { id: "x1", title: "Dog walking", organization: "Shelter", city: null, when: "Sat 9:00", score: 80, reasons: [], skills: [] };
+  assert.match(answerFromResults([card], []), /Dog walking \(Shelter, Sat 9:00\)/);
+  assert.match(answerFromResults([], [{ tool: "search_opportunities", result: "{}" }]), /nothing matched/);
+  assert.doesNotMatch(answerFromResults([card], []), /couldn't put an answer together/);
+});
