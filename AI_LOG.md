@@ -171,3 +171,22 @@ Evaluation datasets were drafted by the AI coding assistant and are marked as ne
 ### What you changed yourself
 
 _Add your own entries here._
+
+---
+
+## November 21, 2026: WAICY 2026 check
+
+**Asked for:** make sure the app follows the WAICY 2026 AI Showcase rubric.
+
+### What the assistant wrote
+
+| Change | Files |
+| --- | --- |
+| Voice output for ServiceHero AI: "Read aloud" on each answer and a Talk mode that reads new answers aloud (browser speech, no AI request). For the rubric's "visual and auditory design" | `src/components/SpeakButton.tsx`, `src/components/HeroChat.tsx` |
+| "What could go wrong, and what we do about it" on the public AI page: each unintended consequence with the guard that already exists in the code. For the rubric's AI Ethics "unintended consequences" | `src/app/how-our-ai-works/page.tsx` |
+| Submission kit: deadlines, folder naming, rubric map, Five Big Ideas, draft description and AI-usage texts, presentation and demo scripts, Q&A practice | `WAICY-SUBMISSION.md` |
+
+### For the team to check
+
+- The "What we did" part of the AI-usage text: change it to match exactly what you did.
+- Every safeguard listed on the AI page was checked against the code on this date; keep it true if code changes.
