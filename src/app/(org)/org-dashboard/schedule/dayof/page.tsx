@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Navbar } from "@/components/Navbar";
 
 type S = { id: string; title: string; opportunity: string; date: string; startTime: string };
 type R = { name: string; email: string; role: string; status: string };
@@ -22,9 +21,9 @@ export default function DayOf() {
 
   const here = rows.filter((r) => r.status !== "Not arrived").length;
   return (
-    <div className="min-h-screen">
-      <div className="print:hidden"><Navbar /></div>
-      <main className="mx-auto max-w-4xl px-4 py-8">
+    <div>
+      
+      <main className="mx-auto max-w-4xl px-4 pb-8 pt-4">
         <h1 className="text-2xl font-bold text-slate-900">Day-of roster</h1>
         <div className="mt-4 flex flex-wrap items-center gap-3 print:hidden">
           <select className="input" value={shiftId} onChange={(e) => setShiftId(e.target.value)}>

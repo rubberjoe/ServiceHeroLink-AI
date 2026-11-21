@@ -229,9 +229,9 @@ async function build() {
   await prisma.shiftAssignment.create({ data: { shiftId: urgent.id, roleId: urgent.roles[0].id, studentId: friendIds[1], status: "CONFIRMED" } });
 
   const notes = [
-    { title: `Coming up ${shortDate(nextPantry)}: Saturday Pantry Sorting`, body: "Sorter · 9:00 AM – 12:00 PM. See you there!", link: "/my-shifts" },
+    { title: `Coming up ${shortDate(nextPantry)}: Saturday Pantry Sorting`, body: "Sorter · 9:00 AM – 12:00 PM. See you there!", link: "/service/shifts" },
     { title: "Help needed: Community Garden Crew", body: "Riverside Community Pantry (Demo) needs 4 more people tomorrow, 1:00 PM – 3:00 PM", link: "/discover#help-now" },
-    { title: "💌 A thank-you from Riverside Community Pantry (Demo)", body: "Alex, the families you helped today couldn't stop smiling. Thank you for your kindness!", link: "/hours" },
+    { title: "💌 A thank-you from Riverside Community Pantry (Demo)", body: "Alex, the families you helped today couldn't stop smiling. Thank you for your kindness!", link: "/service" },
   ];
   for (const n of notes) await prisma.adminNotification.create({ data: { userId: student.id, ...n } });
   await prisma.adminNotification.create({ data: { userId: orgUser.id, title: "New application: Holiday Food Drive", body: "Alex Demo applied (91% match).", link: "/org-dashboard/applications" } });

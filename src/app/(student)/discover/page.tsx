@@ -172,7 +172,7 @@ export default function Discover() {
               {done.joined > 0 ? t("joined_summary", { j: done.joined, s: done.saved }) : ""}{t("caught_sub")}
             </p>
             <div className="mt-4 flex justify-center gap-2">
-              <Link href="/map" className="btn-primary">{t("open_map")}</Link>
+              <Link href="/opportunities?view=map" className="btn-primary">{t("open_map")}</Link>
               <Link href="/opportunities" className="btn-secondary">{t("see_all")}</Link>
             </div>
           </div>

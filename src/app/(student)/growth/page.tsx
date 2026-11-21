@@ -9,6 +9,7 @@ import { Sparkles, Quote, Compass, FileText, Trash2, Copy, Check } from "lucide-
 import { CAREER_SKILLS, GOAL_HOURS, SKILL_BLURBS } from "@/lib/skills";
 import { EvidenceList, ExperienceBadge, NextStepCard, ReflectionCoach, SkillPortfolio, type EvidenceItem, type NextStepT, type PortfolioRow, CareerRoadmap, type RoadmapT } from "@/components/SkillEvidence";
 import { VoiceButton } from "@/components/VoiceButton";
+import { YearInReview } from "@/components/YearInReview";
 
 type Evidence = EvidenceItem;
 type Reflection = { id: string; text: string; opportunity: string | null; evidence: Evidence[]; source: string; createdAt: string; experienceConfirmed: boolean };
@@ -333,6 +334,8 @@ export default function GrowthPage() {
                 </div>
               )}
             </Card>
+
+            <YearInReview />
 
             {!data.aiEnabled && (
               <p className="mt-6 text-center text-xs text-slate-400">AI features are running in basic mode on this site. Everything still works with simpler rules.</p>

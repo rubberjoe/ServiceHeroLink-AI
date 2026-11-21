@@ -168,6 +168,22 @@ Evaluation datasets were drafted by the AI coding assistant and are marked as ne
   evaluation reports (no typed-in numbers), all AI features with their guardrails, how the AI works,
   responsible AI, and an evaluation table.
 
+### Nov 21, 2026: fewer non-AI pages; two new AI features
+
+- Merged: Hours, Applications, Shifts and Certificates into one tabbed **My Service** section
+  (`/service`); Map into a List/Map toggle on Find; Check-in codes, Day-of roster and Repeat shifts
+  into tabs on the org **Schedule**; the org Applicants page into Applications (new applicants
+  sorted by AI match at the top).
+- Removed: the school leaderboard, About and Help pages (Help is now a section on How our AI works).
+  Student stories stay as their own page. Old URLs redirect (next.config.mjs) so saved links and
+  old notifications still work.
+- New AI: **AI Thank-You Notes** (`src/lib/thanks-ai.ts`): drafts a personal note per volunteer;
+  names never reach the AI (it writes `{first}`), notes with unbacked numbers, links or contact
+  details fall back to a template, and the organization edits before sending.
+- New AI: **AI Year in Review** on Skill Growth (`src/lib/year-summary.ts`), replacing the My Year
+  page: code computes the numbers, the AI writes the summary, and any number not computed by code
+  rejects the AI version. Tests in `tests/merged-ai.test.ts`.
+
 ### What you changed yourself
 
 _Add your own entries here._

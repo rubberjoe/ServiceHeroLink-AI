@@ -6,6 +6,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { formatTimestamp } from "@/lib/utils";
 import { ApplicantCheck } from "@/components/ApplicantCheck";
+import { ApplicantBulkReview } from "@/components/ApplicantBulkReview";
+import { AiBadge } from "@/components/AiBadge";
 import { Suspense } from "react";
 
 interface App {
@@ -36,6 +38,7 @@ function ApplicationsList() {
   const [completing, setCompleting] = useState<string | null>(null);
   const [hours, setHours] = useState("2");
   const [error, setError] = useState<{ id: string; text: string } | null>(null);
+  const [tick, setTick] = useState(0);
 
   useEffect(() => {
     if (status === "unauthenticated") router.push("/login");
@@ -54,7 +57,7 @@ function ApplicationsList() {
         setLoading(false);
       })
       .catch(() => setLoading(false));
-  }, [status, oppFilter]);
+  }, [status, oppFilter, tick]);
 
   async function updateStatus(id: string, newStatus: string, completedHours?: string) {
     setUpdating(id);
@@ -100,10 +103,15 @@ function ApplicationsList() {
     <div className="min-h-screen">
       <Navbar />
       <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
-        <h1 className="text-2xl font-bold text-slate-900">Applications</h1>
+        <AiBadge label="AI applicant check" className="mb-2" />
+        <h1 className="text-2xl font-bold text-slate-900">Applicants</h1>
         <p className="mt-1 text-slate-600">
-          Review and manage student applications.
+          New applicants sorted by AI match, then every application with the AI requirement check.
         </p>
+
+        {!oppFilter && <ApplicantBulkReview onChange={() => setTick((t) => t + 1)} />}
+
+        <h2 className="mt-8 text-lg font-semibold text-slate-900">All applications</h2>
 
         {loading ? (
           <div className="py-16 text-center text-slate-500">Loading...</div>
@@ -112,7 +120,7 @@ function ApplicationsList() {
             No applications yet.
           </div>
         ) : (
-          <div className="mt-8 space-y-4">
+          <div className="mt-4 space-y-4">
             {apps.map((app) => {
               const interests = app.student.interests
                 ? JSON.parse(app.student.interests)

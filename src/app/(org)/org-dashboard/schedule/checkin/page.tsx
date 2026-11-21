@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Navbar } from "@/components/Navbar";
 
 type S = { id: string; title: string; opportunity: string; date: string; startTime: string; endTime: string };
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -23,9 +22,9 @@ export default function OrgCheckin() {
   const [shifts, setShifts] = useState<S[]>([]);
   useEffect(() => { fetch("/api/org/checkin-shifts").then((r) => r.json()).then((d) => setShifts(d.shifts || [])); }, []);
   return (
-    <div className="min-h-screen">
-      <div className="print:hidden"><Navbar /></div>
-      <main className="mx-auto max-w-5xl px-4 py-8">
+    <div>
+      
+      <main className="mx-auto max-w-5xl px-4 pb-8 pt-4">
         <div className="flex items-center justify-between">
           <h1 className="text-2xl font-bold text-slate-900">Shift check-in codes</h1>
           <button className="btn-secondary print:hidden" onClick={() => window.print()}>Print</button>

@@ -59,7 +59,7 @@ export function MonthlySummary() {
               )}
             </>
           )}
-          <a href="/hours" className="mt-3 inline-block font-medium text-brand-700 underline">See all my hours</a>
+          <a href="/service" className="mt-3 inline-block font-medium text-brand-700 underline">See all my hours</a>
         </div>
       )}
       <button

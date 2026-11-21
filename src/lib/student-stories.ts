@@ -55,7 +55,7 @@ export const STORIES: StudentStory[] = [
     about: "High school senior · busy schedule",
     color: "from-violet-500 to-fuchsia-500",
     emoji: "📚",
-    feature: { name: "My Shifts + calendar", href: "/my-shifts", blurb: "All your shifts from every organization in one list you can add to your phone's calendar." },
+    feature: { name: "My Shifts + calendar", href: "/service/shifts", blurb: "All your shifts from every organization in one list you can add to your phone's calendar." },
     headline: "Volunteers at three places without double-booking",
     steps: [
       "Signed up for three education opportunities at different organizations.",
@@ -93,7 +93,7 @@ export const STORIES: StudentStory[] = [
     about: "Thinking about healthcare · needs proof of hours",
     color: "from-sky-500 to-blue-600",
     emoji: "🩺",
-    feature: { name: "Verified certificates", href: "/certificate", blurb: "Turn your verified hours into a certificate with a QR code anyone can check." },
+    feature: { name: "Verified certificates", href: "/service/certificate", blurb: "Turn your verified hours into a certificate with a QR code anyone can check." },
     headline: "Tried out a career and had the hours to prove it",
     steps: [
       "Searched for healthcare and family-support opportunities.",
@@ -130,7 +130,7 @@ export const STORIES: StudentStory[] = [
     about: "Wants to help close to home",
     color: "from-indigo-500 to-slate-700",
     emoji: "🗺️",
-    feature: { name: "Opportunity map", href: "/map", blurb: "See opportunities near you on a map, with pins that show which ones are filling up." },
+    feature: { name: "Opportunity map", href: "/opportunities?view=map", blurb: "See opportunities near you on a map, with pins that show which ones are filling up." },
     headline: "Found ways to help within a short bike ride",
     steps: [
       "Opened the map to see opportunities near home.",

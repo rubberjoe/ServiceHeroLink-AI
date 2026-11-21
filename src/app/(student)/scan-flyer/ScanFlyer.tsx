@@ -319,7 +319,7 @@ export function ScanFlyer({ aiOn }: { aiOn: boolean }) {
         Hours from your own plans aren&apos;t verified by an organization, so they&apos;re shown apart from your verified hours.
       </p>
       <div className="mt-4 flex flex-wrap justify-center gap-2">
-        <Link href="/my-shifts" className="btn-primary">Go to My Shifts</Link>
+        <Link href="/service/shifts" className="btn-primary">Go to My Shifts</Link>
         {fields.startDate && fields.startTime && fields.endTime && (
           <a href="/api/student/calendar" className="btn-secondary">Add to my calendar (.ics)</a>
         )}

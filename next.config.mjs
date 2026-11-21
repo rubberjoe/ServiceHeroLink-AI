@@ -27,6 +27,26 @@ const nextConfig = {
       },
     ],
   },
+  // Pages that were merged into others. Old links (bookmarks, emails, saved notifications)
+  // still land in the right place. The query string is passed through (e.g. ?skill=Tutoring).
+  async redirects() {
+    return [
+      ['/hours', '/service'],
+      ['/applications', '/service/applications'],
+      ['/my-shifts', '/service/shifts'],
+      ['/certificate', '/service/certificate'],
+      ['/map', '/opportunities?view=map'],
+      ['/recap', '/growth#year'],
+      ['/leaderboard', '/dashboard'],
+      ['/about', '/how-our-ai-works'],
+      ['/help', '/how-our-ai-works#help'],
+      ['/org-dashboard/applicants', '/org-dashboard/applications'],
+      ['/org-dashboard/checkin', '/org-dashboard/schedule/checkin'],
+      ['/org-dashboard/dayof', '/org-dashboard/schedule/dayof'],
+      ['/org-dashboard/repeat-shifts', '/org-dashboard/schedule/repeat'],
+      ['/org-dashboard/thanks', '/org-dashboard/schedule/thanks'],
+    ].map(([source, destination]) => ({ source, destination, permanent: false }));
+  },
   experimental: {
     // The embedding model (feature 4) runs native code; load it from node_modules at runtime
     // instead of bundling it.

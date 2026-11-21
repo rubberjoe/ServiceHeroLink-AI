@@ -68,7 +68,7 @@ export default function RootLayout({
           </LangProvider>
         </Providers>
         <footer className="py-6 pb-24 text-center text-xs text-slate-500 md:pb-6 print:hidden">
-          <a href="/help" className="underline">Help</a> · <a href="/privacy" className="underline">Privacy</a> · Not affiliated with VolunteerMatch.org
+          <a href="/how-our-ai-works#help" className="underline">Help</a> · <a href="/privacy" className="underline">Privacy</a> · Not affiliated with VolunteerMatch.org
         </footer>
       </body>
     </html>

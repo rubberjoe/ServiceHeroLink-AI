@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { useT } from "@/lib/i18n";
-import { Sparkles, Search, Clock, User, LayoutDashboard, Users, QrCode, Bot, TrendingUp, BrainCircuit } from "lucide-react";
+import { Sparkles, Search, Clock, User, LayoutDashboard, Users, CalendarDays, Bot, TrendingUp, BrainCircuit } from "lucide-react";
 
 // `ai`: highlighted as an AI feature; `center`: the big ServiceHero AI button
 const STUDENT = [
@@ -12,14 +12,14 @@ const STUDENT = [
   { href: "/opportunities", label: "Find", Icon: Search, ai: true },
   { href: "/hero", label: "ServiceHero AI", Icon: Bot, ai: true, center: true },
   { href: "/growth", label: "Growth", Icon: TrendingUp, ai: true },
-  { href: "/hours", label: "Hours", Icon: Clock },
+  { href: "/service", label: "Hours", Icon: Clock },
   { href: "/profile", label: "Profile", Icon: User },
 ];
 const ORG = [
   { href: "/org-dashboard", label: "Home", Icon: LayoutDashboard },
   { href: "/org-dashboard/ai", label: "AI Insights", Icon: BrainCircuit, ai: true, center: true },
-  { href: "/org-dashboard/applicants", label: "Applicants", Icon: Users, ai: true },
-  { href: "/org-dashboard/checkin", label: "Check-in", Icon: QrCode },
+  { href: "/org-dashboard/applications", label: "Applicants", Icon: Users, ai: true },
+  { href: "/org-dashboard/schedule", label: "Schedule", Icon: CalendarDays },
 ];
 
 /** Phone-style bottom navigation for signed-in students and organizations. */

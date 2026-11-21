@@ -46,9 +46,20 @@ export async function POST(req: NextRequest) {
   const orgId = await orgFor(session?.user?.id, session?.user?.organizationId);
   if (!orgId) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   const b = await req.json().catch(() => ({}));
-  const ids: string[] = Array.isArray(b.assignmentIds) ? b.assignmentIds.filter((x: unknown) => typeof x === "string").slice(0, 200) : [];
+  // Either one message for everyone ({ assignmentIds, message }) or one reviewed note per
+  // volunteer ({ notes: [{ assignmentId, message }] }, from the AI drafts after editing).
+  const perPerson = new Map<string, string>();
+  if (Array.isArray(b.notes)) {
+    for (const n of b.notes.slice(0, 200)) {
+      const text = typeof n?.assignmentId === "string" ? sanitizeText(n.message, 500) : "";
+      if (text) perPerson.set(n.assignmentId, text);
+    }
+  }
+  const ids: string[] = perPerson.size
+    ? Array.from(perPerson.keys())
+    : Array.isArray(b.assignmentIds) ? b.assignmentIds.filter((x: unknown) => typeof x === "string").slice(0, 200) : [];
   const message = sanitizeText(b.message, 500);
-  if (!ids.length || !message) return NextResponse.json({ error: "Pick volunteers and write a message." }, { status: 400 });
+  if (!ids.length || (!message && !perPerson.size)) return NextResponse.json({ error: "Pick volunteers and write a message." }, { status: 400 });
 
   const rows = await prisma.shiftAssignment.findMany({
     where: { id: { in: ids }, status: "COMPLETED", thankYou: null, shift: { opportunity: { organizationId: orgId } } },
@@ -56,9 +67,9 @@ export async function POST(req: NextRequest) {
   });
   const org = await prisma.organization.findUnique({ where: { id: orgId }, select: { name: true } });
   for (const r of rows) {
-    const text = message.replace(/\{first\}/g, r.student.user.name.split(" ")[0]);
+    const text = (perPerson.get(r.id) ?? message).replace(/\{first\}/g, r.student.user.name.split(" ")[0]);
     await prisma.thankYouNote.create({ data: { assignmentId: r.id, studentId: r.studentId, organizationId: orgId, message: text } });
-    await notifyStudent(r.studentId, { title: `💌 A thank-you from ${org?.name ?? "your organization"}`, body: text, link: "/hours" }).catch(() => {});
+    await notifyStudent(r.studentId, { title: `💌 A thank-you from ${org?.name ?? "your organization"}`, body: text, link: "/service" }).catch(() => {});
   }
   return NextResponse.json({ sent: rows.length });
 }

@@ -29,7 +29,7 @@ export async function sendReminders(now = new Date()) {
       await notifyStudent(a.studentId, {
         title: `Starting soon: ${a.shift.opportunity.title}`,
         body: `${a.role.name} · ${formatTimeRange(a.shift.startTime, a.shift.endTime)}${where ? ` · ${where}` : ""}. Scan the check-in code when you arrive.`,
-        link: "/my-shifts",
+        link: "/service/shifts",
       });
       // Skip the day-before reminder too if we're already inside 2 hours
       await prisma.shiftAssignment.update({ where: { id: a.id }, data: { remindedHourAt: now, remindedDayAt: a.remindedDayAt ?? now } });
@@ -38,7 +38,7 @@ export async function sendReminders(now = new Date()) {
       await notifyStudent(a.studentId, {
         title: `Tomorrow-ish: ${a.shift.opportunity.title}`,
         body: `${a.role.name} · ${when}${a.status === "ASSIGNED" ? ". Tap to confirm you're coming." : "."}`,
-        link: "/my-shifts",
+        link: "/service/shifts",
       });
       await prisma.shiftAssignment.update({ where: { id: a.id }, data: { remindedDayAt: now } });
       sent++;

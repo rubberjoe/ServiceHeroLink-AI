@@ -164,12 +164,32 @@ export const AI_FEATURES: AiFeature[] = [
   {
     key: "applicant",
     name: "AI Applicant Check",
-    href: "/org-dashboard/applicants",
+    href: "/org-dashboard/applications",
     who: "organization",
     kind: ["Generative AI"],
     does: "Shows which listed requirements each applicant's own words address.",
     how: "The AI matches application text to the stated requirements, with quotes.",
     guardrail: "Name- and school-blind; no score or ranking of people. “Not mentioned” is never “doesn't meet.”",
+  },
+  {
+    key: "thanks",
+    name: "AI Thank-You Notes",
+    href: "/org-dashboard/schedule/thanks",
+    who: "organization",
+    kind: ["Generative AI"],
+    does: "Drafts a personal thank-you note for each volunteer after a shift, for the organization to edit and send.",
+    how: "The AI writes from the shift, role and the organization's own note about the day.",
+    guardrail: "Names never reach the AI; notes with numbers nobody wrote, links or contact details are replaced. Nothing is sent without review.",
+  },
+  {
+    key: "year",
+    name: "AI Year in Review",
+    href: "/growth#year",
+    who: "student",
+    kind: ["Generative AI"],
+    does: "Sums up a student's year of service and suggests what to grow next.",
+    how: "Our code computes the year's numbers; the AI turns them and the skills from reflections into a short summary.",
+    guardrail: "Every number in the summary must be one our code computed, or the plain version is shown.",
   },
 ];
 

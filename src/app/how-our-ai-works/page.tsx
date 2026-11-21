@@ -23,6 +23,29 @@ async function evalReport(key = "aiEvalReport"): Promise<any | null> {
 
 const NAME: Record<string, string> = { claude: "Claude", gemini: "Google Gemini", openai: "OpenAI" };
 
+const HELP: [string, string[]][] = [
+  ["Students", [
+    "Start with the AI quick profile: describe yourself in a sentence and the AI fills in your causes, skills and schedule. Your AI matches appear right away, each with reasons.",
+    "Apply to a listing, then follow it under My Service. When an organization accepts you, your shifts appear there too.",
+    "At your shift, scan the organization's QR code to check in and again to check out. That records your hours.",
+    "My Service shows your verified hours and badges and makes certificates with a QR code. Skill Growth turns your reflections into skill evidence, a career roadmap and an AI summary of your year.",
+  ]],
+  ["Organizations", [
+    "List an opportunity; the AI listing assistant can draft it, point out missing details and suggest skill tags for you to approve.",
+    "Applicants shows new people sorted by AI match, and the AI requirement check for each application. You make every decision.",
+    "Schedule has your shifts, check-in QR codes, the day-of roster, repeat shifts, and AI thank-you notes you review before sending.",
+    "AI Insights forecasts how many volunteers each upcoming event will draw and shows the students who match it.",
+  ]],
+  ["Parents and teachers", [
+    "Hours only count after the organization marks a shift completed, so certificate totals come from the organization, not the student.",
+    "Some organizations are listed from public information and show as verification pending until checked. Confirm details with the organization before a student attends.",
+  ]],
+  ["Accessibility", [
+    "Use the Aa button at the bottom of any page for larger text, higher contrast or less motion. Keyboard users can press Tab at the top of a page for a skip link.",
+    "Voice input works in the AI search, ServiceHero AI and reflections.",
+  ]],
+];
+
 export default async function HowOurAiWorks() {
   const [ev, fe, demand] = await Promise.all([evalReport(), evalReport("featureEvalReport"), getDemandModel().catch(() => null)]);
   const chain = providerChain().map((p) => NAME[p]);
@@ -184,6 +207,24 @@ export default async function HowOurAiWorks() {
             <li>Matching by meaning is only as good as what you write about yourself. A few sentences on your profile help a lot.</li>
             <li>Voice input sends your recording to a speech service to turn it into text (it isn&apos;t stored).</li>
           </ul>
+        </section>
+
+        <section id="help" className="mt-12 scroll-mt-20 text-sm text-slate-700">
+          <h2 className="text-xl font-bold text-slate-900">Help: using ServiceHeroLink</h2>
+          <p className="mt-1 text-slate-600">
+            Stuck? Ask <Link href="/hero" className="font-semibold text-violet-700 underline">ServiceHero AI</Link>. It can search listings, explain your matches and plan your next step.
+          </p>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            {HELP.map(([title, items]) => (
+              <div key={title} className="rounded-xl border border-slate-200 bg-white p-4">
+                <h3 className="font-semibold text-slate-900">{title}</h3>
+                <ul className="mt-2 list-disc space-y-1.5 pl-5">
+                  {items.map((t) => <li key={t}>{t}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="mt-4 text-xs text-slate-500">ServiceHeroLink is an independent student project. It isn&apos;t affiliated with VolunteerMatch.org or any other platform.</p>
         </section>
       </main>
     </div>

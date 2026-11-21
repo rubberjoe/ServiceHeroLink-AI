@@ -22,7 +22,7 @@ export default function CheckinPage() {
     <main className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-4 px-6 text-center">
       <p className={`text-xl font-semibold ${ok === false ? "text-red-600" : "text-brand-700"}`}>{msg}</p>
       {ok === false && <Link className="btn-primary" href={`/login?callbackUrl=/checkin/${shiftId}`}>Sign in</Link>}
-      {ok && <Link className="btn-secondary" href="/hours">View my hours</Link>}
+      {ok && <Link className="btn-secondary" href="/service">View my hours</Link>}
     </main>
   );
 }

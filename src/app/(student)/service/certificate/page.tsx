@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Navbar } from "@/components/Navbar";
 import { Printer, Link2, ShieldCheck } from "lucide-react";
 
 type Org = { id: string; name: string; hours: number; shifts: number };
@@ -93,11 +92,11 @@ export default function CertificateGenerator() {
   const periodLine = cert?.from && cert.to ? `between ${fmt(cert.from)} and ${fmt(cert.to)}` : cert?.from ? `since ${fmt(cert.from)}` : cert?.to ? `through ${fmt(cert.to)}` : "";
 
   return (
-    <div className="min-h-screen">
+    <div>
       {/* Print just the certificate, sideways, on one page */}
       <style>{`@media print { @page { size: landscape; margin: 0.35in; } body { background: #fff !important; } }`}</style>
-      <div className="print:hidden"><Navbar /></div>
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 print:max-w-none print:p-0">
+      
+      <main className="mx-auto max-w-6xl px-4 pb-8 pt-4 sm:px-6 print:max-w-none print:p-0">
         <div className="print:hidden">
           <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">Certificate generator</h1>
           <p className="mt-1 text-slate-600">
@@ -154,7 +153,7 @@ export default function CertificateGenerator() {
               {skill && (
                 <p className="rounded-lg bg-brand-50 px-3 py-2 text-brand-800">
                   Only hours in <strong>{skill}</strong>.{" "}
-                  <button type="button" className="underline" onClick={() => { setSkill(""); window.history.replaceState(null, "", "/certificate"); }}>Use all hours</button>
+                  <button type="button" className="underline" onClick={() => { setSkill(""); window.history.replaceState(null, "", "/service/certificate"); }}>Use all hours</button>
                 </p>
               )}
               <label className="block font-semibold text-slate-900">Presented for <span className="font-normal text-slate-400">(optional)</span>

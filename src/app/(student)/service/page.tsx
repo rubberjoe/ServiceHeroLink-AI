@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Navbar } from "@/components/Navbar";
 import { Confetti } from "@/components/Confetti";
 import { RecordLink } from "@/components/RecordLink";
 import { Printer, Share2 } from "lucide-react";
@@ -170,10 +169,10 @@ export default function HoursPage() {
   }
 
   return (
-    <div className="min-h-screen">
+    <div>
       {celebrate.length > 0 && <Confetti onDone={() => setCelebrate([])} />}
-      <div className="print:hidden"><Navbar /></div>
-      <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+      
+      <main className="mx-auto max-w-4xl px-4 pb-8 pt-4 sm:px-6">
         {celebrate.length > 0 && (
           <div role="status" className="fade-up mb-4 rounded-xl bg-amber-100 px-4 py-3 text-amber-900 print:hidden">
             🎉 New badge{celebrate.length > 1 ? "s" : ""} earned: <strong>{celebrate.join(", ")}</strong>
@@ -309,7 +308,7 @@ export default function HoursPage() {
                   <p className="font-semibold text-slate-900">{b.tier ? `${b.tier.emoji} ` : "🔒 "}{b.name}</p>
                   <p className="text-sm text-slate-600">{b.hours} verified hrs{b.tier ? ` · ${b.tier.name}` : ""}</p>
                   {b.next && <p className="text-xs text-slate-400">{Math.round((b.next - b.hours) * 100) / 100} hrs to the next tier</p>}
-                  {b.tier && <Link href={`/certificate?skill=${encodeURIComponent(b.name)}`} className="mt-1 inline-block text-sm font-medium text-brand-700 underline">Get a certificate</Link>}
+                  {b.tier && <Link href={`/service/certificate?skill=${encodeURIComponent(b.name)}`} className="mt-1 inline-block text-sm font-medium text-brand-700 underline">Get a certificate</Link>}
                 </div>
               ))}
             </div>
@@ -332,8 +331,8 @@ export default function HoursPage() {
 
         <div className="mt-6 print:hidden"><RecordLink initial={hasRecordLink} /></div>
         <div className="mt-3 flex gap-4 text-sm print:hidden">
-          <Link className="font-medium text-brand-700 underline" href="/certificate">Make a certificate</Link>
-          <Link className="font-medium text-brand-700 underline" href="/recap">My year in service</Link>
+          <Link className="font-medium text-brand-700 underline" href="/service/certificate">Make a certificate</Link>
+          <Link className="font-medium text-brand-700 underline" href="/growth#year">AI summary of my year</Link>
           <Link className="font-medium text-brand-700 underline" href="/growth">Track the skills you&apos;re building</Link>
           <a className="font-medium text-brand-700 underline" href="/api/student/calendar">Add upcoming shifts to my calendar (.ics)</a>
         </div>

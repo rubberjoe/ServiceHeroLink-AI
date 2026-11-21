@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Navbar } from "@/components/Navbar";
 import { formatShiftDate, formatTimeRange } from "@/lib/shifts";
 
 export default function OrgSchedulePage() {
@@ -171,17 +170,15 @@ export default function OrgSchedulePage() {
 
   if (status === "loading") {
     return (
-      <div className="min-h-screen">
-        <Navbar />
+      <div>
         <p className="p-8 text-slate-500">Loading...</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen">
-      <Navbar />
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div>
+      <main className="mx-auto max-w-7xl px-4 pb-8 pt-4 sm:px-6 lg:px-8">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <div>
             <Link href="/org-dashboard" className="text-sm text-slate-500">

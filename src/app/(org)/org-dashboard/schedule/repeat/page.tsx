@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Navbar } from "@/components/Navbar";
 
 export default function RepeatShifts() {
   const [opps, setOpps] = useState<{ id: string; title: string }[]>([]);
@@ -18,9 +17,8 @@ export default function RepeatShifts() {
   }
 
   return (
-    <div className="min-h-screen">
-      <Navbar />
-      <main className="mx-auto max-w-xl px-4 py-8">
+    <div>
+      <main className="mx-auto max-w-xl px-4 pb-8 pt-4">
         <h1 className="text-2xl font-bold text-slate-900">Repeat shifts</h1>
         <p className="mt-1 text-slate-600">Make the same shift every week in one step.</p>
         <div className="mt-6 grid gap-3 rounded-xl border border-slate-200 bg-white p-5">

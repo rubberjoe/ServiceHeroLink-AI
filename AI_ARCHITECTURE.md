@@ -106,6 +106,8 @@ With no keys at all, every feature runs on its rule-based fallback and says so.
 | `GET/POST /api/org/ai/recruit` | verified org editor | Matched counts + draft / send an approved invitation |
 | `GET /api/org/ai/impact` | org member | Organization impact report |
 | `GET /api/impact` | public | Platform impact report (aggregate) |
+| `POST /api/org/thanks/draft` | org editor | AI thank-you drafts `{assignmentIds, note}` (no names sent to the AI; nothing sent until reviewed) |
+| `POST /api/student/recap/summary?year=` | student | AI year-in-review from code-computed numbers (number guard) |
 | `GET/POST /api/admin/ai` | admin | Status, usage, evals / `retrain-demand` and older actions |
 
 ## 7. Machine learning and evaluation

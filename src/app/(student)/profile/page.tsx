@@ -308,7 +308,7 @@ export default function ProfilePage() {
           </div>
 
           <div className="card space-y-4 p-6">
-            <h2 className="font-semibold text-slate-900">School &amp; leaderboard</h2>
+            <h2 className="font-semibold text-slate-900">School</h2>
             <div>
               <label className="label">School (optional)</label>
               <input
@@ -319,19 +319,6 @@ export default function ProfilePage() {
                 onChange={(e) => setForm({ ...form, school: e.target.value })}
               />
             </div>
-            <label className="flex items-start gap-3 text-sm text-slate-700">
-              <input
-                type="checkbox"
-                className="mt-1"
-                checked={form.leaderboardOptIn}
-                onChange={(e) => setForm({ ...form, leaderboardOptIn: e.target.checked })}
-              />
-              <span>
-                Count my verified hours toward my school on the{" "}
-                <a href="/leaderboard" className="text-brand-700 underline">school leaderboard</a>.
-                Only your first name and last initial are shown.
-              </span>
-            </label>
           </div>
 
           <div className="card space-y-4 p-6">

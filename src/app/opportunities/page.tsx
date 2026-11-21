@@ -5,9 +5,13 @@ import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { OpportunityCard } from "@/components/OpportunityCard";
 import { CATEGORIES, DAYS_OF_WEEK } from "@/lib/utils";
-import { Search, SlidersHorizontal } from "lucide-react";
+import { Search, SlidersHorizontal, LayoutGrid, Map as MapIcon } from "lucide-react";
+import dynamic from "next/dynamic";
 import { useSession } from "next-auth/react";
 import { NaturalSearch } from "@/components/NaturalSearch";
+
+// The map (Leaflet) only loads when someone opens the map view
+const OpportunityMap = dynamic(() => import("@/components/OpportunityMap").then((m) => m.OpportunityMap), { ssr: false });
 
 interface Opp {
   id: string;
@@ -40,6 +44,19 @@ export default function OpportunitiesPage() {
   const [maxDistance, setMaxDistance] = useState("");
   const [showFilters, setShowFilters] = useState(false);
   const [hidden, setHidden] = useState(0);
+  const [view, setView] = useState<"list" | "map">("list");
+
+  // ?view=map opens the map (the old /map page redirects here)
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("view") === "map") setView("map");
+  }, []);
+  function pickView(v: "list" | "map") {
+    setView(v);
+    const u = new URL(window.location.href);
+    if (v === "map") u.searchParams.set("view", "map");
+    else u.searchParams.delete("view");
+    window.history.replaceState(null, "", u.toString());
+  }
 
   useEffect(() => {
     const params = new URLSearchParams();
@@ -110,6 +127,14 @@ export default function OpportunitiesPage() {
               <SlidersHorizontal className="mr-2 h-4 w-4" />
               Filters
             </button>
+            <div className="inline-flex shrink-0 rounded-lg border border-slate-200 bg-white p-0.5" role="group" aria-label="View">
+              {([["list", "List", LayoutGrid], ["map", "Map", MapIcon]] as const).map(([v, label, Icon]) => (
+                <button key={v} type="button" aria-pressed={view === v} onClick={() => pickView(v)}
+                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium ${view === v ? "bg-slate-100 text-slate-900" : "text-slate-500 hover:text-slate-800"}`}>
+                  <Icon className="h-4 w-4" aria-hidden="true" /> {label}
+                </button>
+              ))}
+            </div>
           </div>
 
           {showFilters && (
@@ -171,6 +196,8 @@ export default function OpportunitiesPage() {
           <div className="card py-16 text-center text-slate-500">
             No opportunities match your filters. Try broadening your search.
           </div>
+        ) : view === "map" ? (
+          <OpportunityMap opps={opps as never} />
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {opps.map((opp) => (

@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Navbar } from "@/components/Navbar";
 import { formatShiftDate, formatTimeRange } from "@/lib/shifts";
 import { PersonalPlans } from "@/components/PersonalPlans";
 import { RATING_TAGS } from "@/lib/rating-tags";
@@ -108,9 +107,8 @@ export default function MyShiftsPage() {
   const past = items.filter((a) => a.status === "COMPLETED");
 
   return (
-    <div className="min-h-screen">
-      <Navbar />
-      <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
+    <div>
+      <main className="mx-auto max-w-3xl px-4 pb-8 pt-4 sm:px-6">
         <h1 className="text-2xl font-bold text-slate-900">My Shifts</h1>
         <p className="mt-1 text-slate-600">
           Your volunteer schedule. You&apos;ll get a reminder the day before and 2 hours before each shift.

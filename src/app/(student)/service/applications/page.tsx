@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import { Navbar } from "@/components/Navbar";
 import Link from "next/link";
 import { formatTimestamp } from "@/lib/utils";
 
@@ -67,9 +66,8 @@ export default function ApplicationsPage() {
   };
 
   return (
-    <div className="min-h-screen">
-      <Navbar />
-      <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+    <div>
+      <main className="mx-auto max-w-4xl px-4 pb-8 pt-4 sm:px-6 lg:px-8">
         <h1 className="text-2xl font-bold text-slate-900">My Applications</h1>
         <p className="mt-1 text-slate-600">
           Track the status of every opportunity you&apos;ve applied to.

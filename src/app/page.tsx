@@ -10,7 +10,7 @@ import { providerChain } from "@/lib/ai";
 import { AI_FEATURES, type AiFeature } from "@/lib/ai-features";
 import {
   ArrowRight, Sparkles, Bot, Eye, Network, Brain, GraduationCap, MessageSquareText, ShieldCheck, Scale, Lock, UserCheck,
-  FlaskConical, Quote, Ban, Layers, Clock, QrCode, Map as MapIcon, CalendarDays, BookOpen, Building2, CheckCircle2, Search,
+  FlaskConical, Quote, Ban, Layers, Clock, Map as MapIcon, BookOpen, Building2, CheckCircle2, Search,
 } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -47,10 +47,8 @@ const GUARDRAILS = [
 ];
 
 const ALSO = [
-  { icon: Clock, title: "Hour tracking", href: "/hours" },
-  { icon: QrCode, title: "QR certificates", href: "/certificate" },
-  { icon: CalendarDays, title: "Shifts & check-in", href: "/my-shifts" },
-  { icon: MapIcon, title: "Opportunity map", href: "/map" },
+  { icon: Clock, title: "My Service: hours, shifts, certificates", href: "/service" },
+  { icon: MapIcon, title: "Map view on Find", href: "/opportunities?view=map" },
   { icon: Building2, title: "Organization pages", href: "/organizations" },
   { icon: BookOpen, title: "Student stories", href: "/stories" },
 ];
@@ -321,7 +319,7 @@ export default async function HomePage() {
       <section className="border-t border-slate-200 bg-white">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <p className="text-sm font-semibold text-slate-500">Also included (standard tools, no AI)</p>
-          <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {ALSO.map((a) => (
               <li key={a.title}>
                 <Link href={a.href} className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-500 hover:bg-slate-50 hover:text-slate-700">
@@ -363,7 +361,7 @@ export default async function HomePage() {
           <p>© {new Date().getFullYear()} ServiceHeroLink. AI that connects students with meaningful service.</p>
           <p className="mt-2 space-x-3">
             <a href="/how-our-ai-works" className="font-semibold text-violet-700 hover:underline">How our AI works</a>
-            <a href="/about" className="hover:underline">About</a>
+            <a href="/how-our-ai-works#help" className="hover:underline">Help</a>
             <a href="/privacy" className="hover:underline">Privacy</a>
             <a href="/opportunities" className="hover:underline">Browse</a>
             <a href="/stories" className="hover:underline">Stories</a>

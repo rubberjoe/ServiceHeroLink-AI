@@ -53,7 +53,7 @@ export async function promoteFromWaitlist(shiftId: string, roleId: string) {
     await notifyStudent(next.studentId, {
       title: "You're off the waitlist! 🎉",
       body: `A spot opened on ${shift.opportunity.title} (${shift.title}), ${formatShiftDate(shift.date)}, ${formatTimeRange(shift.startTime, shift.endTime)}.`,
-      link: "/my-shifts",
+      link: "/service/shifts",
     }).catch(() => {});
   }
   return promoted;

@@ -104,7 +104,7 @@ export default async function StudentDashboard() {
             </div>
             <div>
               <p className="text-2xl font-bold text-slate-900">{totalHours.toFixed(1)}</p>
-              <p className="text-sm text-slate-500"><Link href="/hours" className="hover:underline">Verified hours</Link></p>
+              <p className="text-sm text-slate-500"><Link href="/service" className="hover:underline">Verified hours</Link></p>
             </div>
           </div>
           <div className="card flex items-center gap-4 p-5">
@@ -131,7 +131,7 @@ export default async function StudentDashboard() {
 
         {/* Streak + goal */}
         <div className="mb-10 grid gap-4 sm:grid-cols-2">
-          <Link href="/hours" className="card flex items-center gap-4 p-5 transition hover:-translate-y-0.5 hover:shadow-md">
+          <Link href="/service" className="card flex items-center gap-4 p-5 transition hover:-translate-y-0.5 hover:shadow-md">
             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-100 text-orange-600">
               <Flame className="h-6 w-6" aria-hidden="true" />
             </div>
@@ -146,7 +146,7 @@ export default async function StudentDashboard() {
               </p>
             </div>
           </Link>
-          <Link href="/hours" className="card flex items-center gap-4 p-5 transition hover:-translate-y-0.5 hover:shadow-md">
+          <Link href="/service" className="card flex items-center gap-4 p-5 transition hover:-translate-y-0.5 hover:shadow-md">
             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-100 text-brand-600">
               <Target className="h-6 w-6" aria-hidden="true" />
             </div>
@@ -215,7 +215,7 @@ export default async function StudentDashboard() {
                 Recent Applications
               </h2>
               <Link
-                href="/applications"
+                href="/service/applications"
                 className="text-sm font-medium text-brand-600 hover:text-brand-700"
               >
                 View all
