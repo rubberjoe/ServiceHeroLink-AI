@@ -7,8 +7,6 @@ import { Bot, Send, Sparkles, Database, CheckCircle2, Bookmark, Target, Loader2,
 import type { HeroAction, HeroCard, HeroMessage, HeroReply } from "@/lib/hero/types";
 import { VoiceButton } from "@/components/VoiceButton";
 import { HeroMemory } from "@/components/HeroMemory";
-import { SpeakButton, canSpeak, speak } from "@/components/SpeakButton";
-import { useT } from "@/lib/i18n";
 
 type Entry = { role: "user"; text: string } | { role: "assistant"; reply: HeroReply } | { role: "error"; text: string };
 
@@ -114,7 +112,6 @@ function Reply({ r, onAsk }: { r: HeroReply; onAsk: (q: string) => void }) {
         <p className="mb-1 flex items-center gap-1 text-xs font-medium text-violet-700">
           <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
           {r.mode === "ai" ? "ServiceHero AI suggestion" : "Quick answer from your data"}
-          <span className="ml-auto"><SpeakButton text={r.answer} /></span>
         </p>
         <p className="whitespace-pre-wrap text-slate-800">{r.answer}</p>
       </div>
@@ -165,20 +162,6 @@ export function HeroChat({ aiOn, firstName }: { aiOn: boolean; firstName: string
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [memKey, setMemKey] = useState(0);
-  // Talk mode: answers are read aloud as they arrive (pairs with the mic button for a spoken conversation)
-  const { lang } = useT();
-  const [talk, setTalk] = useState(false);
-  const [speechOk, setSpeechOk] = useState(false);
-  useEffect(() => {
-    setSpeechOk(canSpeak());
-    try { setTalk(localStorage.getItem("vm_hero_talk") === "1"); } catch {}
-  }, []);
-  function toggleTalk() {
-    const next = !talk;
-    setTalk(next);
-    try { localStorage.setItem("vm_hero_talk", next ? "1" : "0"); } catch {}
-    if (!next && canSpeak()) window.speechSynthesis.cancel();
-  }
   const end = useRef<HTMLDivElement>(null);
   const asked = useRef(false);
 
@@ -216,7 +199,6 @@ export function HeroChat({ aiOn, firstName }: { aiOn: boolean; firstName: string
       });
       const d = await res.json();
       setEntries((x) => [...x, res.ok ? { role: "assistant", reply: d as HeroReply } : { role: "error", text: d.error || "Something went wrong." }]);
-      if (talk) speak(res.ok ? (d as HeroReply).answer : d.error || "Something went wrong.", lang);
       if (res.ok && d.remembered?.length) setMemKey((k) => k + 1);
     } catch {
       setEntries((x) => [...x, { role: "error", text: "Couldn't reach ServiceHero AI. Check your connection." }]);
@@ -237,17 +219,6 @@ export function HeroChat({ aiOn, firstName }: { aiOn: boolean; firstName: string
             {aiOn ? "Your volunteering assistant. It searches real opportunities and your own records." : "Your volunteering assistant (basic mode: answers by rules until the AI is turned on)."}
           </p>
         </div>
-        {speechOk && (
-          <button
-            type="button"
-            onClick={toggleTalk}
-            aria-pressed={talk}
-            title="Read every answer aloud"
-            className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${talk ? "border-violet-500 bg-violet-50 text-violet-800" : "border-slate-200 text-slate-600 hover:bg-slate-50"}`}
-          >
-            {talk ? "🔊 Talk mode on" : "🔈 Talk mode"}
-          </button>
-        )}
         <HeroMemory refreshKey={memKey} />
       </header>
 

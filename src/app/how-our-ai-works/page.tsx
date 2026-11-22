@@ -176,28 +176,6 @@ export default async function HowOurAiWorks() {
           {ev && <p className="mt-2 text-xs text-slate-500">{`Test results from ${String(ev.ranAt).slice(0, 10)}. The test sets were written by our team, so they're a check, not an independent benchmark.`}</p>}
         </section>
 
-        <section className="mt-6 rounded-xl border border-slate-200 bg-white p-5 text-sm text-slate-700">
-          <h2 className="font-semibold text-slate-900">What could go wrong, and what we do about it</h2>
-          <p className="mt-1 text-slate-600">Unintended consequences we found or expect, and the guard in the code for each.</p>
-          <dl className="mt-3 space-y-3">
-            {[
-              ["Bias from names", "Our fairness test found that changing only a student's name (\"Emily\" vs. \"Jamal\") moved their matches. Now names are taken out of text before matching, and organizations check applications against requirements name-blind, with quotes and never a score."],
-              ["A filter bubble", "Learning a student's taste could keep showing the same kind of thing. \"Hidden gems\" add listings close in meaning that a keyword search would miss, and every match shows why it was picked."],
-              ["Made-up answers", "An AI can invent listings or facts. ServiceHero AI can only show real, open listings our code looked up; quotes it gives as evidence are checked word for word, and anything that fails is removed."],
-              ["Unsafe listings for minors", "A new listing that asks for money, personal information or a private meeting place is held for an admin before anyone can see it."],
-              ["Students' privacy", "We never send a student's name, email or ZIP to an AI. Typed text is scrubbed of emails, phone numbers and addresses, matching runs on our own server, and town-level numbers are only shown when there are enough students to stay anonymous."],
-              ["Inflated hours", "Only hours an organization confirms count as verified. Hours students log themselves are labeled self-reported everywhere."],
-              ["Doing things for you", "ServiceHero AI never applies, saves or changes anything until you tap \"Yes, do it\"."],
-              ["When the AI is down or overused", "Every feature falls back to simple rules and says so, and each person has a limit on AI requests so one user can't use up the service for everyone."],
-            ].map(([title, text]) => (
-              <div key={title}>
-                <dt className="font-medium text-slate-900">{title}</dt>
-                <dd className="text-slate-600">{text}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-
         <section className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">
           <h2 className="font-semibold">Limitations</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5">
@@ -205,7 +183,6 @@ export default async function HowOurAiWorks() {
             <li>We have little real history yet, so the demand forecast is an estimate until more events happen.</li>
             <li>Matching by meaning is only as good as what you write about yourself. A few sentences on your profile help a lot.</li>
             <li>Voice input sends your recording to a speech service to turn it into text (it isn&apos;t stored).</li>
-            <li>Read aloud and Talk mode use your browser&apos;s built-in voice, so answers aren&apos;t sent anywhere to be spoken.</li>
           </ul>
         </section>
       </main>
