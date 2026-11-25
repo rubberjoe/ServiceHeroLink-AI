@@ -26,6 +26,19 @@ function parseJsonArray(value: string | null | undefined): string[] {
   }
 }
 
+const WEEK = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
+
+/** "Saturday", "Thursday and Saturday", "Wednesday, Friday and Saturday"; 4+ days use short names. */
+export function formatDayList(days: string[]): string {
+  const sorted = Array.from(new Set(days.map((d) => d.toLowerCase())))
+    .sort((a, b) => WEEK.indexOf(a) - WEEK.indexOf(b));
+  const names = sorted.map((d) => {
+    const full = d.charAt(0).toUpperCase() + d.slice(1);
+    return sorted.length >= 4 ? full.slice(0, 3) : full;
+  });
+  return names.length <= 1 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+}
+
 function parseJsonObject(value: string | null | undefined): Record<string, string[]> {
   if (!value) return {};
   try {
@@ -358,9 +371,7 @@ export function calculateMatch(
     if (matchingDays.length > 0) {
       earnedScore +=
         (matchingDays.length / oppDays.length) * dayWeight;
-      const dayLabel =
-        matchingDays[0].charAt(0).toUpperCase() + matchingDays[0].slice(1);
-      reasons.push(`Available on ${dayLabel}${matchingDays.length > 1 ? "s" : ""}`);
+      reasons.push(`Available on ${formatDayList(matchingDays)}`);
     }
   } else if (studentDays.length === 0) {
     // They haven't said when they're free: unknown, so every listing gets the same credit
