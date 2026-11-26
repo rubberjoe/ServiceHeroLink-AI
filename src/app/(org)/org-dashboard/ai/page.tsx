@@ -3,6 +3,7 @@
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { VoiceButton } from "@/components/VoiceButton";
 import { Navbar } from "@/components/Navbar";
 import { AiBadge } from "@/components/AiBadge";
 import { MiniBars } from "@/components/MiniBars";
@@ -113,7 +114,10 @@ function RecruitPanel({ listingId, onClose }: { listingId: string; onClose: () =
           <label className="mt-3 block font-medium text-slate-900" htmlFor={`msg-${listingId}`}>
             Invitation {d.draft.source === "ai" ? "(drafted by AI; edit it, it's yours)" : "(template; edit it)"}
           </label>
-          <textarea id={`msg-${listingId}`} className="input mt-1 min-h-[90px]" maxLength={500} value={msg} onChange={(e) => setMsg(e.target.value)} disabled={state === "sent"} />
+          <div className="mt-1 flex items-start gap-2">
+            <textarea id={`msg-${listingId}`} className="input min-h-[90px] flex-1" maxLength={500} value={msg} onChange={(e) => setMsg(e.target.value)} disabled={state === "sent"} />
+            <VoiceButton onText={(t) => setMsg((m) => (m ? `${m} ${t}` : t))} disabled={state === "sent"} />
+          </div>
           {note && <p className={`mt-2 ${state === "sent" ? "text-emerald-700" : "text-rose-700"}`}>{note}</p>}
           <div className="mt-2 flex flex-wrap gap-2">
             {state === "ready" && (

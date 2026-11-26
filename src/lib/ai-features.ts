@@ -123,13 +123,13 @@ export const AI_FEATURES: AiFeature[] = [
   },
   {
     key: "voice",
-    name: "AI Voice input",
-    href: "/hero",
+    name: "AI Voice: talk instead of type",
+    href: "/how-our-ai-works#voice",
     who: "everyone",
     kind: ["Speech"],
-    does: "Tap the mic and speak instead of typing, in English or Spanish.",
-    how: "Speech-to-text with Gemini or OpenAI, or your browser's speech recognition as a backup.",
-    guardrail: "Recordings are turned into text and not stored.",
+    does: "Every AI box has a mic: talk to ServiceHero AI hands-free, search, build your profile, reflect, or apply, in English or Spanish.",
+    how: "Speech-to-text with Gemini (OpenAI as backup), or your browser's speech recognition when the server can't.",
+    guardrail: "Recordings are never saved; you see the words before anything happens; 30-second and rate limits.",
   },
   {
     key: "impact",

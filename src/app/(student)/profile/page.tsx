@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
+import { VoiceButton } from "@/components/VoiceButton";
 import { Navbar } from "@/components/Navbar";
 import { PushToggle } from "@/components/PushToggle";
 import { DeleteAccount } from "@/components/DeleteAccount";
@@ -169,11 +170,15 @@ export default function ProfilePage() {
             </div>
             <div>
               <label className="label">Bio (optional)</label>
-              <textarea
-                className="input min-h-[80px]"
-                value={form.bio}
-                onChange={(e) => setForm({ ...form, bio: e.target.value })}
-              />
+              <div className="flex items-start gap-2">
+                <textarea
+                  className="input min-h-[80px] flex-1"
+                  value={form.bio}
+                  onChange={(e) => setForm({ ...form, bio: e.target.value })}
+                  placeholder="Type or tap the mic and talk about what you like doing"
+                />
+                <VoiceButton onText={(t) => setForm((f) => ({ ...f, bio: f.bio ? `${f.bio} ${t}` : t }))} />
+              </div>
             </div>
           </div>
 
@@ -262,13 +267,16 @@ export default function ProfilePage() {
                 are never shown to you.
               </p>
             </div>
-            <textarea
-              className="input min-h-[70px]"
-              maxLength={500}
-              value={form.avoidText}
-              onChange={(e) => setForm({ ...form, avoidText: e.target.value })}
-              placeholder="e.g. I can't do mornings and I'm scared of dogs"
-            />
+            <div className="flex items-start gap-2">
+              <textarea
+                className="input min-h-[70px] flex-1"
+                maxLength={500}
+                value={form.avoidText}
+                onChange={(e) => setForm({ ...form, avoidText: e.target.value })}
+                placeholder="e.g. I can't do mornings and I'm scared of dogs"
+              />
+              <VoiceButton onText={(t) => setForm((f) => ({ ...f, avoidText: f.avoidText ? `${f.avoidText} ${t}` : t }))} />
+            </div>
             {avoidChips.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5 text-sm">
                 <span className="text-slate-500">We&apos;ll hide:</span>

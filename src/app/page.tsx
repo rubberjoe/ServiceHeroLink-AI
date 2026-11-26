@@ -5,11 +5,12 @@ import { InstallButton } from "@/components/InstallButton";
 import { DemoButtons } from "@/components/DemoButtons";
 import { Reveal } from "@/components/Reveal";
 import { AiBadge } from "@/components/AiBadge";
+import { VoiceDemo } from "@/components/VoiceDemo";
 import { prisma } from "@/lib/prisma";
 import { providerChain } from "@/lib/ai";
 import { AI_FEATURES, type AiFeature } from "@/lib/ai-features";
 import {
-  ArrowRight, Sparkles, Bot, Eye, Network, Brain, GraduationCap, MessageSquareText, ShieldCheck, Scale, Lock, UserCheck,
+  ArrowRight, Sparkles, Bot, Mic, ShieldCheck, Scale, Lock, UserCheck,
   FlaskConical, Quote, Ban, Layers, Clock, Map as MapIcon, BookOpen, Building2, CheckCircle2, Search,
 } from "lucide-react";
 
@@ -29,12 +30,13 @@ async function report(key: string): Promise<any | null> {
 const NAME: Record<string, string> = { claude: "Claude", gemini: "Gemini", openai: "OpenAI" };
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 
-const PIPELINE = [
-  { icon: Eye, title: "Perceive", body: "Vision reads paper flyers; speech-to-text hears you in English or Spanish." },
-  { icon: Network, title: "Understand", body: "A language model turns every profile and listing into a 384-number meaning vector, searched in Postgres (pgvector)." },
-  { icon: Brain, title: "Reason", body: "ServiceHero AI, an agent, chooses among 10 tools, runs them with your permissions, and answers from real results." },
-  { icon: GraduationCap, title: "Learn", body: "Your feed learns from what you save and skip; a gradient-boosted model forecasts sign-ups for organizations." },
-  { icon: MessageSquareText, title: "Explain", body: "Every score shows its math, every skill shows your exact words, every forecast shows its error." },
+const VOICE_PLACES = [
+  "Ask ServiceHero AI anything, hands-free",
+  "Search for opportunities in your own words",
+  "Describe yourself to build your profile",
+  "Reflect on a shift to earn skill evidence",
+  "Answer application questions",
+  "Organizations: describe a listing or a thank-you",
 ];
 
 const GUARDRAILS = [
@@ -105,14 +107,17 @@ export default async function HomePage() {
             </p>
             <div className="fade-up mt-8 flex flex-col gap-3 [animation-delay:0.5s] sm:flex-row sm:flex-wrap">
               <Link href="/hero" className="ai-btn px-6 py-3 text-base">
-                <Bot className="h-5 w-5" aria-hidden="true" /> Talk to ServiceHero AI
+                <Mic className="h-5 w-5" aria-hidden="true" /> Talk to ServiceHero AI
               </Link>
               <DemoButtons variant="hero" />
               <Link href="/how-our-ai-works" className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/10 px-6 py-3 text-base font-semibold text-white backdrop-blur transition hover:bg-white/20">
                 How our AI works <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
-            <p className="fade-up mt-5 text-sm text-violet-200/80 [animation-delay:0.6s]">
+            <a href="#voice" className="fade-up mt-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-medium text-white ring-1 ring-white/20 backdrop-blur [animation-delay:0.55s] hover:bg-white/20">
+              <Mic className="ai-pulse h-4 w-4 text-fuchsia-200" aria-hidden="true" /> No typing needed: just talk to it, in English or Spanish
+            </a>
+            <p className="fade-up mt-4 text-sm text-violet-200/80 [animation-delay:0.6s]">
               {`Runs on ${chain.length ? chain.join(" → ") : "Claude → Gemini → OpenAI"} with automatic backup, plus our own on-server meaning model and machine-learning forecasts.`}
             </p>
           </div>
@@ -124,7 +129,10 @@ export default async function HomePage() {
                 <p className="flex items-center gap-2 font-semibold"><Bot className="h-5 w-5 text-violet-600" aria-hidden="true" /> ServiceHero AI</p>
                 <span className="text-[11px] font-medium uppercase tracking-wide text-slate-400">Example</span>
               </div>
-              <p className="mt-4 ml-auto w-fit max-w-[85%] rounded-2xl rounded-tr-sm bg-violet-600 px-3 py-2 text-sm text-white">I want to be a vet. Anything this Saturday?</p>
+              <p className="mt-4 ml-auto w-fit max-w-[85%] rounded-2xl rounded-tr-sm bg-violet-600 px-3 py-2 text-sm text-white">
+                <span className="mb-0.5 flex items-center gap-1 text-[11px] font-medium text-white/80"><Mic className="h-3 w-3" aria-hidden="true" /> You said</span>
+                I want to be a vet. Anything this Saturday?
+              </p>
               <ul className="mt-3 space-y-1 text-xs text-slate-500">
                 <li className="flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-violet-500" aria-hidden="true" /> Planned a career path: Animals, Healthcare</li>
                 <li className="flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-violet-500" aria-hidden="true" /> Searched opportunities (Saturday, your age, your range)</li>
@@ -184,6 +192,31 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* ── Voice: talk instead of type ──────────────────────────────────── */}
+      <section id="voice" className="scroll-mt-16 border-b border-violet-100 bg-gradient-to-br from-violet-50 via-white to-sky-50">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:px-8">
+          <div>
+            <AiBadge label="AI speech-to-text" />
+            <h2 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">
+              Talk instead of type. <span className="ai-text">The AI listens.</span>
+            </h2>
+            <p className="mt-3 text-slate-600">
+              Every AI box on ServiceHeroLink has a mic. Say what you&apos;re looking for, what you did at your shift, or what you can&apos;t do, and the AI turns
+              your voice into text, in English or Spanish. It helps students who find typing slow, are still learning English, or are on a phone.
+            </p>
+            <ul className="mt-5 grid gap-2 text-sm text-slate-700 sm:grid-cols-2">
+              {VOICE_PLACES.map((v) => (
+                <li key={v} className="flex items-start gap-2"><Mic className="mt-0.5 h-4 w-4 shrink-0 text-violet-600" aria-hidden="true" /> {v}</li>
+              ))}
+            </ul>
+            <p className="mt-4 text-xs text-slate-500">You always see the words before anything happens. Recordings are turned into text and never saved.</p>
+          </div>
+          <div className="ai-surface p-6">
+            <VoiceDemo />
+          </div>
+        </div>
+      </section>
+
       {/* ── The problem ────────────────────────────────────────────────────── */}
       <section className="bg-white">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:px-6 md:grid-cols-3 lg:px-8">
@@ -236,33 +269,16 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ── How the AI works ───────────────────────────────────────────────── */}
+      {/* ── Pointer to the full explanation (moved to /how-our-ai-works) ─── */}
       <section className="bg-[#140b2e] text-white">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <Reveal className="text-center">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-10 sm:flex-row sm:px-6 lg:px-8">
+          <div>
             <p className="text-sm font-semibold uppercase tracking-widest text-fuchsia-300">How the AI works</p>
-            <h2 className="mt-2 text-3xl font-bold sm:text-4xl">Five kinds of AI, working as one system</h2>
-          </Reveal>
-          <ol className="mt-12 grid gap-4 md:grid-cols-5">
-            {PIPELINE.map((p, i) => (
-              <Reveal key={p.title} delay={i * 0.08} className="relative rounded-2xl border border-white/10 bg-white/5 p-5">
-                <span className="text-xs font-bold text-fuchsia-300">{`0${i + 1}`}</span>
-                <p.icon className="mt-2 h-7 w-7 text-sky-300" aria-hidden="true" />
-                <h3 className="mt-3 text-lg font-bold">{p.title}</h3>
-                <p className="mt-1 text-sm text-violet-100/85">{p.body}</p>
-                {i < PIPELINE.length - 1 && <ArrowRight className="absolute -right-3 top-1/2 hidden h-5 w-5 -translate-y-1/2 text-fuchsia-300 md:block" aria-hidden="true" />}
-              </Reveal>
-            ))}
-          </ol>
-          <Reveal className="mt-10 rounded-2xl border border-white/10 bg-white/5 p-6">
-            <p className="font-semibold">Example: one question to ServiceHero AI</p>
-            <ol className="mt-3 grid gap-2 text-sm text-violet-100/90 md:grid-cols-4">
-              <li><b className="text-white">1.</b> You ask: “STEM volunteering this weekend?” Personal details are removed first.</li>
-              <li><b className="text-white">2.</b> The AI picks a tool: search, with filters for STEM, Saturday and Sunday.</li>
-              <li><b className="text-white">3.</b> Our code runs it: meaning search + your age, avoid list and range as hard rules.</li>
-              <li><b className="text-white">4.</b> The AI answers from those results only; you confirm any action.</li>
-            </ol>
-          </Reveal>
+            <p className="mt-1 text-xl font-bold sm:text-2xl">Five kinds of AI working as one system: perceive, understand, reason, learn, explain.</p>
+          </div>
+          <Link href="/how-our-ai-works" className="ai-btn shrink-0 px-6 py-3 text-base">
+            See how it works <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
       </section>
 

@@ -184,6 +184,17 @@ Evaluation datasets were drafted by the AI coding assistant and are marked as ne
   page: code computes the numbers, the AI writes the summary, and any number not computed by code
   rejects the AI version. Tests in `tests/merged-ai.test.ts`.
 
+### Nov 26, 2026: voice front and center; "How the AI works" moved
+
+- Voice button: AI styling, a live sound meter, and a large "tap and talk" version. ServiceHero AI
+  has a hands-free mic that sends what you said and labels it "You said".
+- Mic added to profile bio and avoid list, application answers and messages, the org invitation
+  and thank-you note boxes (on top of search, quick profile, reflections and the listing assistant).
+- Voice demo ("Try it") on the home page and the AI page; signed-out visitors get the browser's
+  own speech recognition, signed-in users the server speech-to-text.
+- The five-step "How the AI works" section moved from the home page to /how-our-ai-works, next to a
+  new Voice section (how speech-to-text works, where it works, the rules our code enforces).
+
 ### What you changed yourself
 
 _Add your own entries here._

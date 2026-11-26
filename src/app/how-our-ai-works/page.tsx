@@ -5,7 +5,8 @@ import { providerChain, speechChain } from "@/lib/ai";
 import { AI_FEATURES } from "@/lib/ai-features";
 import { AiBadge } from "@/components/AiBadge";
 import { getDemandModel } from "@/lib/demand";
-import { Eye, Network, GraduationCap, MessagesSquare, Globe2, ShieldCheck, Scale, Lock, UserCheck, FlaskConical, AlertTriangle } from "lucide-react";
+import { Eye, Network, GraduationCap, MessagesSquare, Globe2, ShieldCheck, Scale, Lock, UserCheck, FlaskConical, AlertTriangle, Brain, MessageSquareText, ArrowRight, Mic } from "lucide-react";
+import { VoiceDemo } from "@/components/VoiceDemo";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "How our AI works · ServiceHeroLink" };
@@ -22,6 +23,32 @@ async function evalReport(key = "aiEvalReport"): Promise<any | null> {
 }
 
 const NAME: Record<string, string> = { claude: "Claude", gemini: "Google Gemini", openai: "OpenAI" };
+
+// The five steps every AI answer goes through (this used to be on the home page)
+const PIPELINE = [
+  { icon: Eye, title: "Perceive", body: "Speech-to-text hears you in English or Spanish; vision reads paper flyers." },
+  { icon: Network, title: "Understand", body: "A language model turns every profile and listing into a 384-number meaning vector, searched in Postgres (pgvector)." },
+  { icon: Brain, title: "Reason", body: "ServiceHero AI, an agent, chooses among 10 tools, runs them with your permissions, and answers from real results." },
+  { icon: GraduationCap, title: "Learn", body: "Your feed learns from what you save and skip; a gradient-boosted model forecasts sign-ups for organizations." },
+  { icon: MessageSquareText, title: "Explain", body: "Every score shows its math, every skill shows your exact words, every forecast shows its error." },
+];
+
+const VOICE_STEPS = [
+  "You tap the mic and talk (up to 30 seconds). A live meter shows the mic is hearing you.",
+  "Your browser turns the recording into a small, standard audio file (16 kHz WAV). Nothing is uploaded until you stop.",
+  "Our server sends it to a speech-to-text model: Gemini first, OpenAI as backup. If neither is available, your browser's own speech recognition is used.",
+  "The words appear in the box so you can check and fix them. In ServiceHero AI, the big mic sends what you said straight away and shows it as \u201cYou said.\u201d",
+];
+
+const VOICE_PLACES = [
+  "ServiceHero AI (hands-free \u201ctap and talk\u201d)",
+  "AI search in your own words, on Find",
+  "AI quick profile: describe yourself",
+  "Skill Growth reflections",
+  "Profile: bio and things to avoid",
+  "Application answers and messages",
+  "Organizations: listing assistant, invitations, thank-you notes",
+];
 
 const HELP: [string, string[]][] = [
   ["Students", [
@@ -42,7 +69,7 @@ const HELP: [string, string[]][] = [
   ]],
   ["Accessibility", [
     "Use the Aa button at the bottom of any page for larger text, higher contrast or less motion. Keyboard users can press Tab at the top of a page for a skip link.",
-    "Voice input works in the AI search, ServiceHero AI and reflections.",
+    "Every AI text box has a mic: tap it and talk instead of typing, in English or Spanish (see Voice above).",
   ]],
 ];
 
@@ -112,6 +139,65 @@ export default async function HowOurAiWorks() {
         <p className="mt-3 max-w-3xl text-slate-600">
           {`ServiceHeroLink is built around AI: ${AI_FEATURES.length} features use five kinds of AI. Each one has a plain-language explanation, a rule our code enforces, and a test result you can check.`}
         </p>
+
+        {/* Five kinds of AI, working as one system */}
+        <section className="mt-8 overflow-hidden rounded-3xl bg-[#140b2e] p-6 text-white sm:p-8" aria-labelledby="pipeline">
+          <p className="text-sm font-semibold uppercase tracking-widest text-fuchsia-300">How the AI works</p>
+          <h2 id="pipeline" className="mt-1 text-2xl font-bold sm:text-3xl">Five kinds of AI, working as one system</h2>
+          <ol className="mt-6 grid gap-4 md:grid-cols-5">
+            {PIPELINE.map((p, i) => (
+              <li key={p.title} className="relative rounded-2xl border border-white/10 bg-white/5 p-4">
+                <span className="text-xs font-bold text-fuchsia-300">{`0${i + 1}`}</span>
+                <p.icon className="mt-2 h-6 w-6 text-sky-300" aria-hidden="true" />
+                <h3 className="mt-2 font-bold">{p.title}</h3>
+                <p className="mt-1 text-sm text-violet-100/85">{p.body}</p>
+                {i < PIPELINE.length - 1 && <ArrowRight className="absolute -right-3 top-1/2 hidden h-5 w-5 -translate-y-1/2 text-fuchsia-300 md:block" aria-hidden="true" />}
+              </li>
+            ))}
+          </ol>
+          <div className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-5">
+            <p className="font-semibold">Example: one question to ServiceHero AI</p>
+            <ol className="mt-3 grid gap-3 text-sm text-violet-100/90 md:grid-cols-4">
+              <li><b className="text-white">1.</b> You say or type: &ldquo;STEM volunteering this weekend?&rdquo; Personal details are removed first.</li>
+              <li><b className="text-white">2.</b> The AI picks a tool: search, with filters for STEM, Saturday and Sunday.</li>
+              <li><b className="text-white">3.</b> Our code runs it: meaning search + your age, avoid list and range as hard rules.</li>
+              <li><b className="text-white">4.</b> The AI answers from those results only; you confirm any action.</li>
+            </ol>
+          </div>
+        </section>
+
+        {/* Voice */}
+        <section id="voice" className="ai-surface mt-8 scroll-mt-20 p-6" aria-labelledby="voice-h">
+          <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr]">
+            <div>
+              <h2 id="voice-h" className="flex flex-wrap items-center gap-2 text-2xl font-bold text-slate-900">
+                <Mic className="h-6 w-6 text-violet-600" aria-hidden="true" /> Voice: talk instead of type <AiBadge label="Speech AI" />
+              </h2>
+              <p className="mt-2 text-sm text-slate-700">
+                Typing is a barrier for a lot of students: on a phone, with a learning difference, or still learning English. So every AI box takes your voice.
+              </p>
+              <ol className="mt-4 space-y-2 text-sm text-slate-700">
+                {VOICE_STEPS.map((v, i) => (
+                  <li key={v} className="flex gap-3">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-violet-100 text-xs font-bold text-violet-700">{i + 1}</span>
+                    <span>{v}</span>
+                  </li>
+                ))}
+              </ol>
+              <h3 className="mt-5 text-sm font-semibold text-slate-900">Where you can talk</h3>
+              <ul className="mt-2 flex flex-wrap gap-1.5">
+                {VOICE_PLACES.map((v) => <li key={v} className="rounded-full bg-violet-50 px-2.5 py-1 text-xs text-violet-800">{v}</li>)}
+              </ul>
+              <p className="mt-4 text-xs text-emerald-800">
+                {`Rules our code enforces: recordings are never saved (only a usage line with no audio or text is logged), recordings over 30 seconds or that aren't real audio files are refused, each person is limited to 10 recordings a minute, and you see the words before anything is done with them. Speech model order right now: ${speech.length ? speech.join(", then ") : "your browser's speech recognition"}.`}
+              </p>
+            </div>
+            <div className="rounded-2xl bg-white/70 p-5 ring-1 ring-violet-100">
+              <p className="mb-4 text-center text-sm font-semibold text-slate-900">Try it</p>
+              <VoiceDemo />
+            </div>
+          </div>
+        </section>
 
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {ideas.map((i) => (

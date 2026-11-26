@@ -61,7 +61,11 @@ async function toWavBase64(blob: Blob): Promise<string> {
   return btoa(bin);
 }
 
-export function VoiceButton({ onText, disabled }: { onText: (text: string) => void; disabled?: boolean }) {
+/**
+ * `variant="icon"`: a small mic next to a text box (the words go into the box so you can check them).
+ * `variant="big"`: a large "tap to talk" button with a label, for places where talking is the main way in.
+ */
+export function VoiceButton({ onText, disabled, variant = "icon", label, allowServer = true, onMode }: { onText: (text: string) => void; disabled?: boolean; variant?: "icon" | "big"; label?: string; allowServer?: boolean; onMode?: (m: "server" | "browser" | "none") => void }) {
   const { lang } = useT();
   const [mode, setMode] = useState<"server" | "browser" | "none" | null>(null);
   const [state, setState] = useState<"idle" | "recording" | "working">("idle");
@@ -70,6 +74,36 @@ export function VoiceButton({ onText, disabled }: { onText: (text: string) => vo
   const recorder = useRef<MediaRecorder | null>(null);
   const recog = useRef<SR | null>(null);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  // Live sound level while recording (0-1), so you can see the mic is hearing you
+  const [level, setLevel] = useState(0);
+  const meter = useRef<{ ctx: AudioContext; raf: number } | null>(null);
+
+  function startMeter(stream: MediaStream) {
+    try {
+      const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      const ctx = new Ctx();
+      const an = ctx.createAnalyser();
+      an.fftSize = 256;
+      ctx.createMediaStreamSource(stream).connect(an);
+      const data = new Uint8Array(an.frequencyBinCount);
+      const tick = () => {
+        an.getByteTimeDomainData(data);
+        let peak = 0;
+        for (let i = 0; i < data.length; i++) peak = Math.max(peak, Math.abs(data[i] - 128));
+        setLevel(Math.min(1, peak / 64));
+        if (meter.current) meter.current.raf = requestAnimationFrame(tick);
+      };
+      meter.current = { ctx, raf: requestAnimationFrame(tick) };
+    } catch {}
+  }
+  function stopMeter() {
+    if (meter.current) {
+      cancelAnimationFrame(meter.current.raf);
+      meter.current.ctx.close().catch(() => {});
+      meter.current = null;
+    }
+    setLevel(0);
+  }
 
   useEffect(() => {
     serverCheck ??= fetch("/api/ai/transcribe")
@@ -78,12 +112,15 @@ export function VoiceButton({ onText, disabled }: { onText: (text: string) => vo
       .catch(() => false);
     serverCheck.then((server) => {
       const canRecord = typeof window !== "undefined" && !!navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== "undefined";
-      setMode(server && canRecord ? "server" : browserRecognizer() ? "browser" : "none");
+      const m = server && canRecord && allowServer ? "server" : browserRecognizer() ? "browser" : "none";
+      setMode(m);
+      onMode?.(m);
     });
     return () => {
       if (timer.current) clearInterval(timer.current);
+      stopMeter();
     };
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   function stopTimer() {
     if (timer.current) clearInterval(timer.current);
@@ -125,6 +162,7 @@ export function VoiceButton({ onText, disabled }: { onText: (text: string) => vo
     const rec = new MediaRecorder(stream);
     rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
     rec.onstop = async () => {
+      stopMeter();
       stream.getTracks().forEach((t) => t.stop());
       stopTimer();
       setState("working");
@@ -142,6 +180,7 @@ export function VoiceButton({ onText, disabled }: { onText: (text: string) => vo
       }
     };
     recorder.current = rec;
+    startMeter(stream);
     rec.start();
     setState("recording");
     setSecs(0);
@@ -160,27 +199,67 @@ export function VoiceButton({ onText, disabled }: { onText: (text: string) => vo
 
   if (mode === null || mode === "none") return null;
   const recording = state === "recording";
+  const working = state === "working";
+  const Icon = working ? Loader2 : recording ? Square : Mic;
+  // Five bars that follow the sound level (browser mode has no level, so they pulse)
+  const bars = (
+    <span className="flex h-4 items-end gap-0.5" aria-hidden="true">
+      {[0.5, 0.8, 1, 0.8, 0.5].map((w, i) => (
+        <span key={i} className={`w-1 rounded-full bg-rose-500 transition-[height] duration-75 ${mode === "browser" ? "animate-pulse" : ""}`}
+          style={{ height: `${mode === "browser" ? 60 : Math.max(15, Math.min(100, level * 100 * w + 15))}%` }} />
+      ))}
+    </span>
+  );
+  const errBox = err && (
+    <span role="alert" className={`absolute z-10 w-56 rounded-lg bg-slate-900 px-2 py-1 text-xs text-white shadow ${variant === "big" ? "top-full mt-2" : "bottom-12 right-0"}`}>
+      {err}
+    </span>
+  );
+
+  if (variant === "big") {
+    const text = working ? "Turning your words into text…" : recording ? `Listening… tap to stop (0:${String(secs).padStart(2, "0")})` : label || "Tap and talk";
+    return (
+      <span className="relative inline-flex flex-col items-center gap-2">
+        <button
+          type="button"
+          onClick={recording ? stop : start}
+          disabled={disabled || working}
+          aria-pressed={recording}
+          aria-label={recording ? "Stop recording" : label || "Tap and talk"}
+          className={`relative inline-flex h-16 w-16 items-center justify-center rounded-full text-white shadow-lg transition ${
+            recording ? "bg-rose-600 ring-8 ring-rose-200" : "ai-btn ai-glow p-0 hover:scale-105"
+          }`}
+        >
+          {recording && <span className="absolute inset-0 animate-ping rounded-full bg-rose-400/40" aria-hidden="true" />}
+          <Icon className={`relative h-7 w-7 ${working ? "animate-spin" : ""}`} aria-hidden="true" />
+        </button>
+        <span className="flex items-center gap-2 text-sm font-medium text-slate-700" aria-live="polite">
+          {recording && bars}
+          {text}
+        </span>
+        {errBox}
+      </span>
+    );
+  }
+
   return (
     <span className="relative inline-flex flex-col items-center">
       <button
         type="button"
         onClick={recording ? stop : start}
-        disabled={disabled || state === "working"}
+        disabled={disabled || working}
         aria-pressed={recording}
         aria-label={recording ? "Stop recording" : "Speak instead of typing"}
-        title={recording ? "Stop" : "Speak instead of typing"}
-        className={`inline-flex h-11 w-11 items-center justify-center rounded-lg border transition ${
-          recording ? "animate-pulse border-rose-300 bg-rose-50 text-rose-700" : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+        title={recording ? "Stop" : "Speak instead of typing (AI speech-to-text)"}
+        className={`inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-lg border px-2.5 transition ${
+          recording ? "border-rose-300 bg-rose-50 text-rose-700" : "border-violet-200 bg-violet-50 text-violet-700 hover:bg-violet-100"
         }`}
       >
-        {state === "working" ? <Loader2 className="h-4 w-4 animate-spin" /> : recording ? <Square className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
+        <Icon className={`h-4 w-4 ${working ? "animate-spin" : ""}`} aria-hidden="true" />
+        {recording && bars}
       </button>
       {recording && <span className="absolute -top-5 text-[11px] font-medium tabular-nums text-rose-700">{`0:${String(secs).padStart(2, "0")}`}</span>}
-      {err && (
-        <span role="alert" className="absolute bottom-12 right-0 w-56 rounded-lg bg-slate-900 px-2 py-1 text-xs text-white shadow">
-          {err}
-        </span>
-      )}
+      {errBox}
     </span>
   );
 }

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Loader2, Sparkles } from "lucide-react";
 import { AiBadge } from "@/components/AiBadge";
+import { VoiceButton } from "@/components/VoiceButton";
 
 type Item = { id: string; volunteer: string; shift: string; opportunity: string; date: string; thanked: { message: string } | null; rating: "up" | "down" | null };
 type Draft = { id: string; message: string; source: "ai" | "template" };
@@ -107,7 +108,10 @@ export default function ThankVolunteers() {
           <span className="ai-chip ai-panel-label">AI writes a personal note for each volunteer</span>
           <label className="block text-sm font-medium text-slate-800">
             What happened at the shift? <span className="font-normal text-slate-500">(optional, helps the AI be specific)</span>
-            <textarea className="input mt-1 min-h-[70px] font-normal" maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} placeholder="e.g. We sorted the whole holiday food drive in one morning." />
+            <span className="mt-1 flex items-start gap-2">
+              <textarea className="input min-h-[70px] flex-1 font-normal" maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Type or tap the mic, e.g. We sorted the whole holiday food drive in one morning." />
+              <VoiceButton onText={(t) => setNote((n) => (n ? `${n} ${t}` : t))} />
+            </span>
           </label>
           <button type="button" className="ai-btn" disabled={!!busy || picked.length === 0} onClick={draft}>
             {busy === "draft" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Sparkles className="h-4 w-4" aria-hidden="true" />}

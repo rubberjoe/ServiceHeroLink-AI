@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
+import { VoiceButton } from "@/components/VoiceButton";
 import { StudentsSay, type RatingSummary } from "@/components/StudentsSay";
 import { Navbar } from "@/components/Navbar";
 import {
@@ -423,25 +424,31 @@ export default function OpportunityDetailPage() {
                     {opp.applicationQuestions.map((q, i) => (
                       <div key={i}>
                         <label className="label">{q}</label>
-                        <textarea
-                          className="input min-h-[80px]"
-                          value={answers[i] || ""}
-                          onChange={(e) =>
-                            setAnswers({ ...answers, [i]: e.target.value })
-                          }
-                          required
-                        />
+                        <div className="flex items-start gap-2">
+                          <textarea
+                            className="input min-h-[80px] flex-1"
+                            value={answers[i] || ""}
+                            onChange={(e) =>
+                              setAnswers({ ...answers, [i]: e.target.value })
+                            }
+                            required
+                          />
+                          <VoiceButton onText={(t) => setAnswers((a) => ({ ...a, [i]: a[i] ? `${a[i]} ${t}` : t }))} />
+                        </div>
                       </div>
                     ))}
                     <div>
                       <label className="label">
                         Message to organization (optional)
                       </label>
-                      <textarea
-                        className="input min-h-[80px]"
-                        value={message}
-                        onChange={(e) => setMessage(e.target.value)}
-                      />
+                      <div className="flex items-start gap-2">
+                        <textarea
+                          className="input min-h-[80px] flex-1"
+                          value={message}
+                          onChange={(e) => setMessage(e.target.value)}
+                        />
+                        <VoiceButton onText={(t) => setMessage((m) => (m ? `${m} ${t}` : t))} />
+                      </div>
                     </div>
                     <button
                       type="submit"

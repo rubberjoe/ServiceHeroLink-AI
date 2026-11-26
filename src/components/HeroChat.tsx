@@ -3,12 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Bot, Send, Sparkles, Database, CheckCircle2, Bookmark, Target, Loader2, ShieldCheck } from "lucide-react";
+import { Bot, Send, Sparkles, Database, CheckCircle2, Bookmark, Target, Loader2, ShieldCheck, Mic } from "lucide-react";
 import type { HeroAction, HeroCard, HeroMessage, HeroReply } from "@/lib/hero/types";
 import { VoiceButton } from "@/components/VoiceButton";
 import { HeroMemory } from "@/components/HeroMemory";
 
-type Entry = { role: "user"; text: string } | { role: "assistant"; reply: HeroReply } | { role: "error"; text: string };
+type Entry = { role: "user"; text: string; spoken?: boolean } | { role: "assistant"; reply: HeroReply } | { role: "error"; text: string };
 
 const STARTERS = [
   "Find me STEM volunteering this weekend",
@@ -83,7 +83,10 @@ function ActionButton({ a }: { a: HeroAction }) {
           <label className="mt-2 block text-xs text-amber-900" htmlFor={`m-${a.opportunityId}`}>
             Message to the organization (ServiceHero AI drafted it, so check and edit it):
           </label>
-          <textarea id={`m-${a.opportunityId}`} className="input mt-1 min-h-[80px] text-sm" value={msg} onChange={(e) => setMsg(e.target.value)} maxLength={600} />
+          <div className="mt-1 flex items-start gap-2">
+            <textarea id={`m-${a.opportunityId}`} className="input min-h-[80px] flex-1 text-sm" value={msg} onChange={(e) => setMsg(e.target.value)} maxLength={600} />
+            <VoiceButton onText={(t) => setMsg((c) => (c ? `${c} ${t}` : t))} />
+          </div>
         </>
       )}
       {err && <p className="mt-2 text-rose-700">{err}</p>}
@@ -170,22 +173,28 @@ export function HeroChat({ aiOn, firstName }: { aiOn: boolean; firstName: string
   }, [entries, busy]);
 
   // Opened from a listing ("Ask ServiceHero AI"): start with a question about it
+  // Opened from the voice demo (?q=what you said): ask it right away
+  const q = params.get("q");
   useEffect(() => {
-    if (about && !asked.current) {
+    if (asked.current) return;
+    if (about) {
       asked.current = true;
       ask("Tell me about this opportunity. Is it a good fit for me?");
+    } else if (q && q.trim().length >= 3) {
+      asked.current = true;
+      ask(q.slice(0, 600), true);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [about]);
+  }, [about, q]);
 
-  async function ask(q: string) {
+  async function ask(q: string, spoken = false) {
     const message = q.trim();
     if (!message || busy) return;
     setText("");
     const history: HeroMessage[] = entries
       .filter((e): e is Exclude<Entry, { role: "error" }> => e.role !== "error")
       .map((e) => (e.role === "user" ? { role: "user", text: e.text } : { role: "assistant", text: e.reply.answer }));
-    setEntries((x) => [...x, { role: "user", text: message }]);
+    setEntries((x) => [...x, { role: "user", text: message, spoken }]);
     setBusy(true);
     let squadCodes: string[] = [];
     try {
@@ -227,7 +236,12 @@ export function HeroChat({ aiOn, firstName }: { aiOn: boolean; firstName: string
           <div className="rounded-2xl bg-gradient-to-br from-brand-50 to-violet-50 p-5">
             <p className="font-medium text-slate-900">Hi{firstName ? ` ${firstName}` : ""}! What can I help you find?</p>
             <p className="mt-1 text-sm text-slate-600">I only use real listings and your own records. I&apos;ll never apply or change anything without asking you first.</p>
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-5 flex flex-col items-center rounded-xl bg-white/70 p-4 text-center ring-1 ring-violet-100">
+              <VoiceButton variant="big" label="Tap and say what you're looking for" onText={(t) => ask(t, true)} disabled={busy} />
+              <p className="mt-2 text-xs text-slate-500">AI speech-to-text, in English or Spanish. What you said appears as your message; the recording isn&apos;t saved.</p>
+            </div>
+            <p className="mt-4 text-xs font-medium uppercase tracking-wide text-slate-400">Or try</p>
+            <div className="mt-2 flex flex-wrap gap-2">
               {STARTERS.map((s) => (
                 <button key={s} type="button" onClick={() => ask(s)} className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-700 hover:border-brand-300">
                   {s}
@@ -239,7 +253,14 @@ export function HeroChat({ aiOn, firstName }: { aiOn: boolean; firstName: string
         {entries.map((e, i) =>
           e.role === "user" ? (
             <div key={i} className="flex justify-end">
-              <p className="max-w-[85%] rounded-2xl rounded-tr-sm bg-brand-600 px-4 py-2.5 text-white">{e.text}</p>
+              <p className="max-w-[85%] rounded-2xl rounded-tr-sm bg-brand-600 px-4 py-2.5 text-white">
+                {e.spoken && (
+                  <span className="mb-0.5 flex items-center gap-1 text-[11px] font-medium text-white/80">
+                    <Mic className="h-3 w-3" aria-hidden="true" /> You said
+                  </span>
+                )}
+                {e.text}
+              </p>
             </div>
           ) : e.role === "assistant" ? (
             <Reply key={i} r={e.reply} onAsk={ask} />
@@ -271,7 +292,7 @@ export function HeroChat({ aiOn, firstName }: { aiOn: boolean; firstName: string
           id="hero-input"
           rows={1}
           className="input min-h-[44px] flex-1 resize-none"
-          placeholder="Ask about opportunities, your hours, or a career..."
+          placeholder="Type, or tap the mic and talk..."
           value={text}
           maxLength={600}
           onChange={(e) => setText(e.target.value)}
