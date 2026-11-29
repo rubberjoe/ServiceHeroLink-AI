@@ -327,7 +327,7 @@ npx prisma db seed
 
 - **Students:** `*.student.seed@volunteermatch-demo.local` / `CHANGE_ME_seed_student`
 - **Orgs:** `seed+{slug}@volunteermatch-demo.local` — random passwords; these are unclaimed listings (status *pending*, not verified) built from public information
-- **Admin (if created):** `admin.seed@volunteermatch-demo.local` / `CHANGE_ME_seed_admin`
+- **Admin (if created):** `admin.seed@volunteermatch-demo.local` with a random password printed once by the seed script
 - The listings are real (from public information). Where each organization came from is
   recorded in its admin-only verification notes; visible text carries no "[DEMO SEED]" marker
   (the deploy step removes any that are left).

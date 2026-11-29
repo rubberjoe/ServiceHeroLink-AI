@@ -185,7 +185,9 @@ async function seedAdmin() {
     console.log(`  Admin already exists: ${email}`);
     return;
   }
-  const passwordHash = await bcrypt.hash("CHANGE_ME_seed_admin", 12);
+  // A fresh random password each time (never a fixed one written in the code)
+  const password = randomBytes(12).toString("base64url");
+  const passwordHash = await bcrypt.hash(password, 12);
   await prisma.user.create({
     data: {
       email,
@@ -195,7 +197,7 @@ async function seedAdmin() {
       status: "ACTIVE",
     },
   });
-  console.log(`  Created demo admin: ${email} / CHANGE_ME_seed_admin`);
+  console.log(`  Created demo admin: ${email} / ${password} (shown once; save it now)`);
 }
 
 async function seedStudents(count: number) {
