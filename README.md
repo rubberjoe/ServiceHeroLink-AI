@@ -1,19 +1,23 @@
 # ServiceHeroLink AI · WAICY 2026 AI Showcase
-Joseph and Lucas Maillet · Live site: https://serviceherolink-ai.onrender.com
+Joseph and Lucas Maillet · Live site: [serviceherolink-ai.onrender.com](https://serviceherolink-ai.onrender.com)
 
 We started ServiceHeroLink in fall 2026 as a volunteer-matching site. For WAICY we rebuilt it around AI: an agent with 10 read-only tools, matching by meaning, skill detection with quoted proof, a sign-up forecast built from scratch, and 17 AI features in total, each paired with a rule our code enforces.
 
 ## Start here
-- AI_ARCHITECTURE.md: how it fits together
-- evals/EVIDENCE.md: every number we claim, with its saved result
-- src/lib/hero/agent.ts and src/lib/hero/tools.ts: the agent loop and its 10 tools
-- src/lib/matching.ts, src/lib/embeddings.ts, src/lib/recommend.ts: matching by meaning, name removal, age and avoid rules
-- src/lib/demand/ and src/lib/ml/models.ts: the sign-up forecast; scripts/ml/crosscheck_sklearn.py checks it against scikit-learn
-- src/lib/ai.ts: the provider switch (Gemini, then OpenAI) and the answer-format checks
-- tests/ and scripts/eval-*.ts: automated tests and evaluation scripts
+- [What we built for WAICY](https://github.com/rubberjoe/ServiceHeroLink-AI/compare/16b68a8...waicy-2026): every change since the starting point
+- [AI_ARCHITECTURE.md](AI_ARCHITECTURE.md): how it fits together
+- [evals/EVIDENCE.md](evals/EVIDENCE.md): every number we claim, with its saved result
+- [src/lib/hero/agent.ts](src/lib/hero/agent.ts) and [src/lib/hero/tools.ts](src/lib/hero/tools.ts): the agent loop and its 10 tools
+- [src/lib/matching.ts](src/lib/matching.ts), [src/lib/embeddings.ts](src/lib/embeddings.ts), [src/lib/recommend.ts](src/lib/recommend.ts): matching by meaning, name removal, age and avoid rules
+- [src/lib/demand/](src/lib/demand) and [src/lib/ml/models.ts](src/lib/ml/models.ts): the sign-up forecast; [scripts/ml/crosscheck_sklearn.py](scripts/ml/crosscheck_sklearn.py) checks it against scikit-learn
+- [src/lib/ai.ts](src/lib/ai.ts): the provider switch (Gemini, then OpenAI) and the answer-format checks
+- [tests/](tests) and [scripts/](scripts) (`eval-*.ts`): automated tests and evaluation scripts
 
 ## How we built it
 We designed the features, safeguards and tests. Claude Code, an AI coding assistant, wrote the code from our instructions (every commit after the starting point is marked co-authored).
+
+## License
+All rights reserved.
 
 ---
 
@@ -28,28 +32,9 @@ recruitment assistant, impact intelligence and voice input. Architecture, endpoi
 results and limitations: [AI_ARCHITECTURE.md](AI_ARCHITECTURE.md). Tests: `npm test`,
 `npm run eval:ai`.
 
+## Deploying
 
-## Canonical production URL
-
-**Production hostname (required):** `https://volunteermatch-mbnl.onrender.com`
-
-Product name: **ServiceHeroLink**. Render keeps the original `volunteermatch-mbnl` address even though the service was renamed.
-
-Set these on Render (**Build** and **Runtime**), then **redeploy**:
-
-```text
-NEXTAUTH_URL=https://volunteermatch-mbnl.onrender.com
-NEXT_PUBLIC_APP_URL=https://volunteermatch-mbnl.onrender.com
-APP_URL=https://volunteermatch-mbnl.onrender.com
-NEXTAUTH_SECRET=<long random string>
-DATABASE_URL=<your postgres url>
-```
-
-Verify: `GET https://volunteermatch-mbnl.onrender.com/api/health`
-
-If one of the URL settings points at a different `*.onrender.com` name (such as the old
-`serviceherolink.onrender.com`, which returns 404), `next.config.mjs` replaces it with the
-address above, so sign-in and links still work. Fixing the setting on Render is still cleaner.
+Render settings, the production URL, database migrations and creating an admin: [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## Quick start (local)
 
@@ -62,32 +47,6 @@ npx prisma db push
 npm run db:seed
 npm run dev
 ```
-
-## Render deployment
-
-1. Use PostgreSQL (`provider = "postgresql"` is already set in schema).
-2. Env vars (set for **Build** and **Runtime** on Render):
-   - `DATABASE_URL` — Postgres connection string
-   - `NEXTAUTH_SECRET` — long random string (≥32 chars)
-   - `NEXTAUTH_URL` — **canonical public URL** users use (custom domain preferred), e.g. `https://www.example.com` — **not** a hard-coded old service name
-   - `NEXT_PUBLIC_APP_URL` — same canonical URL (embedded at **build** time; change requires redeploy)
-
-   After changing URL env vars you **must** trigger a new deploy. Runtime-only changes do not update `NEXT_PUBLIC_*` values baked into the client bundle.
-
-   Check config (safe): `GET /api/health` returns whether vars are set and the resolved hostname only.
-3. **Build command (production with existing data):**
-   ```bash
-   npm install && npx prisma generate && npm run db:safe-push && npm run build
-   ```
-   `db:safe-push` runs:
-   1. `scripts/prepare-org-slugs.ts` — backfills unique non-null slugs for existing orgs
-   2. `prisma migrate deploy` — applies the idempotent migration that creates
-      `Organization_slug_key` (UNIQUE) without dropping tables or deleting rows
-
-   Do **not** use `prisma db push --force-reset` or `--accept-data-loss`.
-
-4. Start: `npm run start`
-5. Seed only on empty databases: `npx tsx prisma/seed.ts`
 
 ## Demo accounts (after seed)
 
@@ -282,36 +241,6 @@ Weights: Interests/Categories 25%, Skills 20%, Distance 20%, Age 15%, Days 12%, 
 Distance uses ZIP centroids + Haversine. Unknown ZIPs never invent a location. Interests now
 blend in meaning similarity, and when a listing has no hand-entered skills, Skills compares
 the career skills it builds with what the student is already good at.
-
-## Database migrations (production)
-
-Production databases that were originally created with `prisma db push` are **baselined**
-on first deploy via `scripts/db-deploy.ts`:
-
-1. Detects existing `Organization` table
-2. Marks `20250924120000_baseline` as already applied (does not re-create tables)
-3. Runs `prepare-org-slugs.ts` to ensure unique non-null slugs
-4. Runs `prisma migrate deploy` to apply only pending migrations (slug unique index)
-
-Render build command:
-
-```bash
-npm install && npx prisma generate && npm run db:safe-push && npm run build
-```
-
-
-## Creating an admin (no Shell)
-
-On Render → **Environment**, set:
-
-- `ADMIN_EMAIL` — your email
-- `ADMIN_PASSWORD` — at least 8 characters
-
-Redeploy. The deploy script creates or promotes that user to `ADMIN`.
-
-Then open `/login`, sign in, and go to `/admin`.
-
-After it works, you can delete `ADMIN_PASSWORD` from Environment (optional) so the password is not kept in plain env vars.
 
 ## Demo seed data (DuPage County)
 
