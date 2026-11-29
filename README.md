@@ -1,3 +1,22 @@
+# ServiceHeroLink AI · WAICY 2026 AI Showcase
+Joseph and Lucas Maillet · Live site: https://serviceherolink-ai.onrender.com
+
+We started ServiceHeroLink in fall 2026 as a volunteer-matching site. For WAICY we rebuilt it around AI: an agent with 10 read-only tools, matching by meaning, skill detection with quoted proof, a sign-up forecast built from scratch, and 17 AI features in total, each paired with a rule our code enforces.
+
+## Start here
+- AI_ARCHITECTURE.md: how it fits together
+- evals/EVIDENCE.md: every number we claim, with its saved result
+- src/lib/hero/agent.ts and src/lib/hero/tools.ts: the agent loop and its 10 tools
+- src/lib/matching.ts, src/lib/embeddings.ts, src/lib/recommend.ts: matching by meaning, name removal, age and avoid rules
+- src/lib/demand/ and src/lib/ml/models.ts: the sign-up forecast; scripts/ml/crosscheck_sklearn.py checks it against scikit-learn
+- src/lib/ai.ts: the provider switch (Gemini, then OpenAI) and the answer-format checks
+- tests/ and scripts/eval-*.ts: automated tests and evaluation scripts
+
+## How we built it
+We designed the features, safeguards and tests. Claude Code, an AI coding assistant, wrote the code from our instructions (every commit after the starting point is marked co-authored).
+
+---
+
 # ServiceHeroLink
 
 Connect volunteers with opportunities that match their interests, skills, schedule, age, and location — with real match percentages and explanations.
