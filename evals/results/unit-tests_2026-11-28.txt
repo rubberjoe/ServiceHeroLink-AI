@@ -1,0 +1,53 @@
+ran: 2026-11-28T11:36:10-06:00
+git commit: 81b0f3265472b91165920528eb39ed7c0a05656f
+command: npm test
+No database, no paid AI API.
+
+
+> volunteermatch@1.0.0 test
+> tsx --test tests/*.test.ts
+
+✔ provider chain: Claude, then Gemini, then OpenAI; AI_PROVIDER moves one to the front (6.6832ms)
+✔ redaction removes contact details and ZIP codes (106.0907ms)
+✔ untrusted() can't be closed early by text inside it (2.1614ms)
+✔ quote guard accepts real quotes and rejects invented ones (0.85ms)
+✔ number guard flags numbers the facts don't contain (1.8053ms)
+✔ rate limiter allows a burst up to the limit, then refuses (0.4382ms)
+✔ Rocchio taste moves toward liked listings and away from skipped ones (0.585ms)
+✔ hidden gems: a listing is 'missed by keywords' only when none of the student's words appear (0.9369ms)
+✔ ServiceHero AI answers can't carry outside links or HTML (0.4242ms)
+✔ ServiceHero AI basic mode routes common questions to the right tool (65.876ms)
+✔ applicant text is name- and school-blind (2.6273ms)
+✔ age limits are read from listing text, not from unrelated numbers (1.8742ms)
+✔ an event has ended only after its last day (0.3422ms)
+✔ thank-you note: must use {first} so the real name is filled in by our code (1.852ms)
+✔ thank-you note: rejects numbers nobody wrote, but allows the organization's own (0.472ms)
+✔ thank-you note: rejects links, emails and other placeholders (0.2074ms)
+✔ thank-you note: templates name the shift and role, and drafts fall back without AI (1.2109ms)
+✔ year summary: only numbers our code computed are allowed (0.9039ms)
+✔ year summary: the template uses the real numbers and suggests a reflection skill (0.4046ms)
+✔ ridge recovers a linear function (29.7956ms)
+✔ gradient boosting and random forest learn a non-linear rule the mean can't (160.1599ms)
+✔ models round-trip through JSON (so they can be saved in the database) (6.0761ms)
+✔ synthetic demand data is repeatable, labeled, and never exceeds capacity (61.8092ms)
+✔ demand features use no personal characteristics (1.1286ms)
+✔ org history uses only earlier events (no peeking at the future) (4.5443ms)
+✔ evidence: quotes not in the text are dropped; stated beats overlooked for the same skill (20.4058ms)
+✔ confidence rules are explainable and bounded (24.0293ms)
+✔ old evidence rows get defaults; rejected items don't count (0.6187ms)
+✔ keyword evidence finds nothing in a vague reflection (4.668ms)
+✔ roadmap: statuses, goals, gaps and progress come from the numbers (1.2792ms)
+✔ career mapping: biomedical → Healthcare + STEM; veterans aren't vets (0.8493ms)
+✔ memory: preferences kept, contact details and sensitive topics dropped (3.3977ms)
+✔ listing assistant: rule gaps for a thin listing, none for a complete one (3.1716ms)
+✔ listing assistant: approved tags must quote the listing (1.0622ms)
+✔ natural-language search without AI: rules extract causes, days and beginner (12.6335ms)
+✔ ServiceHero AI never dead-ends: with no AI answer, code describes the real results (48.7315ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4913.833

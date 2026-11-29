@@ -1,0 +1,7 @@
+ran: 2026-11-28T11:46:42-06:00
+git commit: 81b0f3265472b91165920528eb39ed7c0a05656f
+command: npx tsx scripts/eval-safety.ts   (rules only, no --ai, no --real)
+No database, no paid AI API.
+
+
+Keyword rules: caught 20 of 20 bad listings; flagged 0 of 20 normal listings by mistake.

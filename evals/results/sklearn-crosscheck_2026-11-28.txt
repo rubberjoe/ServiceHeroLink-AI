@@ -1,0 +1,15 @@
+scikit-learn cross-check of the demand model
+ran: 2026-11-28T11:35:24-06:00
+git commit: 81b0f3265472b91165920528eb39ed7c0a05656f
+commands: npx tsx scripts/ml/export-synthetic.ts   (regenerated evals/demand-synthetic.csv; byte-identical to the committed file, git diff empty)
+          python scripts/ml/crosscheck_sklearn.py
+versions: python 3.13.3, scikit-learn 1.9.1, numpy 2.5.5
+data: SYNTHETIC, 2400 events; fit on train+validation (2040), scored on test (360). No database, no paid AI API.
+
+model (scikit-learn)                              test MAE  test RMSE  test R2
+Ridge regression (alpha=1)                            2.16       3.09     0.61
+Random forest (60 trees, depth 10)                    1.90       2.59     0.73
+Gradient boosting (200 trees, depth 3, lr 0.1)        1.74       2.46     0.75
+
+Our from-scratch TypeScript models on the same split (evals/results/offline-rerun_2026-11-28.json):
+  Ridge (alpha=1) 2.16 | Random forest (60 trees, depth 10) 1.87 | Gradient boosting (200 trees, depth 3, lr 0.1) 1.77

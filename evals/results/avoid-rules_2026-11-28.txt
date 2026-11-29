@@ -1,0 +1,27 @@
+ran: 2026-11-28T11:36:25-06:00
+git commit: 81b0f3265472b91165920528eb39ed7c0a05656f
+command: npx tsx scripts/eval-avoid.ts   (rules only, no --ai)
+No database, no paid AI API.
+
+PASS  "no animals, nothing before 9, not on Sundays"
+PASS  "I'm allergic to cats"
+PASS  "I can't do mornings"
+PASS  "nothing on weekends please"
+PASS  "I faint at the sight of blood"
+PASS  "no outdoor stuff, I get bad hay fever"
+PASS  "I have practice, so nothing before 5:30 pm"
+PASS  "not good with little kids"
+PASS  "nothing late at night, my parents won't let me"
+PASS  "dogs scare me"
+PASS  "I don't want to work in a hospital or nursing home"
+PASS  "no Fridays or Saturdays"
+PASS  "I hate being stuck inside all day"
+PASS  "nothing that starts before 10am"
+PASS  "no food pantries, I have a peanut allergy"
+PASS  "not into sports at all"
+PASS  "I can't be out after 6pm"
+PASS  "school nights are hard, only weekends work"
+PASS  "I'd rather skip anything with old people, it makes me sad"
+PASS  "no mornings and no animals because of my asthma"
+
+Keyword rules: 20 of 20 phrases became the correct filter.

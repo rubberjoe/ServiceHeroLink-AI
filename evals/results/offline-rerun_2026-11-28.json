@@ -1,0 +1,108 @@
+{
+  "ranAt": "2026-11-28T17:34:57.384Z",
+  "gitCommit": "81b0f3265472b91165920528eb39ed7c0a05656f",
+  "uncommittedChangesInSrcOrEvals": "none",
+  "command": "npx tsx scripts/evidence/rerun-offline.ts",
+  "paidApiCalls": 0,
+  "database": "not used",
+  "demand": {
+    "dataSource": "synthetic",
+    "rows": {
+      "train": 1680,
+      "validation": 360,
+      "test": 360
+    },
+    "chosen": "Gradient boosting",
+    "chosenParams": "trees=200, depth=3, lr=0.1, subsample=0.8",
+    "interval": {
+      "low": -2.86,
+      "high": 2.72,
+      "testCoverage": 0.8
+    },
+    "candidates": [
+      {
+        "name": "Average (baseline)",
+        "params": "-",
+        "valMAE": 3.34,
+        "testMAE": 3.47,
+        "testRMSE": 4.87,
+        "testR2": 0.04
+      },
+      {
+        "name": "Fill rate × spots (baseline)",
+        "params": "-",
+        "valMAE": 2.6,
+        "testMAE": 2.83,
+        "testRMSE": 3.98,
+        "testR2": 0.36
+      },
+      {
+        "name": "Ridge regression",
+        "params": "alpha=1",
+        "valMAE": 2.05,
+        "testMAE": 2.16,
+        "testRMSE": 3.09,
+        "testR2": 0.61
+      },
+      {
+        "name": "Ridge regression",
+        "params": "alpha=10",
+        "valMAE": 2.06,
+        "testMAE": 2.16,
+        "testRMSE": 3.09,
+        "testR2": 0.61
+      },
+      {
+        "name": "Random forest",
+        "params": "trees=60, depth=6, minLeaf=5",
+        "valMAE": 2.11,
+        "testMAE": 1.95,
+        "testRMSE": 2.67,
+        "testR2": 0.71
+      },
+      {
+        "name": "Random forest",
+        "params": "trees=60, depth=10, minLeaf=5",
+        "valMAE": 2.06,
+        "testMAE": 1.87,
+        "testRMSE": 2.56,
+        "testR2": 0.73
+      },
+      {
+        "name": "Gradient boosting",
+        "params": "trees=300, depth=3, lr=0.05, subsample=0.8",
+        "valMAE": 1.83,
+        "testMAE": 1.76,
+        "testRMSE": 2.48,
+        "testR2": 0.75
+      },
+      {
+        "name": "Gradient boosting",
+        "params": "trees=200, depth=3, lr=0.1, subsample=0.8",
+        "valMAE": 1.81,
+        "testMAE": 1.77,
+        "testRMSE": 2.5,
+        "testR2": 0.75
+      },
+      {
+        "name": "Gradient boosting",
+        "params": "trees=250, depth=4, lr=0.05, subsample=0.8",
+        "valMAE": 1.85,
+        "testMAE": 1.72,
+        "testRMSE": 2.45,
+        "testR2": 0.76
+      }
+    ]
+  },
+  "heroBasicRouting": {
+    "correct": 23,
+    "total": 24,
+    "misses": [
+      {
+        "q": "I'd like to work in a hospital someday, what should I do",
+        "got": "search_opportunities",
+        "expected": "career_plan"
+      }
+    ]
+  }
+}
