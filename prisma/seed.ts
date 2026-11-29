@@ -1,5 +1,6 @@
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import { randomBytes } from "crypto";
 
 const prisma = new PrismaClient();
 
@@ -174,7 +175,9 @@ async function main() {
   }
 
   // Platform admin
-  const adminPassword = await bcrypt.hash("CHANGE_ME_admin", 12);
+  // A fresh random password each time (never a fixed one written in the code)
+  const adminPlain = randomBytes(12).toString("base64url");
+  const adminPassword = await bcrypt.hash(adminPlain, 12);
   await prisma.user.create({
     data: {
       email: "admin@volunteermatch.local",
@@ -183,7 +186,7 @@ async function main() {
       role: "ADMIN",
     },
   });
-  console.log("Admin: admin@volunteermatch.local / CHANGE_ME_admin");
+  console.log(`Admin: admin@volunteermatch.local / ${adminPlain} (shown once; save it now)`);
 
   
   for (const org of organizations) {
