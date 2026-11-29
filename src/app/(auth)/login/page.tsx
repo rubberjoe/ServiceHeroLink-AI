@@ -46,7 +46,14 @@ function LoginForm() {
           <HeartHandshake className="h-6 w-6" />
         </div>
         <h1 className="text-2xl font-bold text-slate-900">Welcome back</h1>
-        <p className="mt-1 text-slate-600">Log in to your ServiceHeroLink account</p>
+        <p className="mt-1 text-slate-600">Log in to your ServiceHeroLink account, or try the demo</p>
+      </div>
+
+      <div className="mb-6">
+        <DemoButtons big />
+      </div>
+      <div className="mb-6 flex items-center gap-3 text-xs font-medium uppercase tracking-wide text-slate-400">
+        <span className="h-px flex-1 bg-slate-200" /> or log in with your account <span className="h-px flex-1 bg-slate-200" />
       </div>
 
       <form onSubmit={handleSubmit} className="card p-6 space-y-4">
@@ -97,10 +104,6 @@ function LoginForm() {
           Sign up
         </Link>
       </p>
-
-      <div className="mt-8">
-        <DemoButtons />
-      </div>
     </div>
   );
 }

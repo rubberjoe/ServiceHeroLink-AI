@@ -3,6 +3,7 @@
 import { useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { DemoButtons } from "@/components/DemoButtons";
 import { signIn } from "next-auth/react";
 import { Navbar } from "@/components/Navbar";
 import { HeartHandshake } from "lucide-react";
@@ -78,7 +79,14 @@ function RegisterForm() {
           <HeartHandshake className="h-6 w-6" />
         </div>
         <h1 className="text-2xl font-bold text-slate-900">Create your account</h1>
-        <p className="mt-1 text-slate-600">Join ServiceHeroLink in under a minute</p>
+        <p className="mt-1 text-slate-600">Join ServiceHeroLink in under a minute, or try the demo first</p>
+      </div>
+
+      <div className="mb-6">
+        <DemoButtons big />
+      </div>
+      <div className="mb-6 flex items-center gap-3 text-xs font-medium uppercase tracking-wide text-slate-400">
+        <span className="h-px flex-1 bg-slate-200" /> or create your own account <span className="h-px flex-1 bg-slate-200" />
       </div>
 
       <form onSubmit={handleSubmit} className="card p-6 space-y-4">

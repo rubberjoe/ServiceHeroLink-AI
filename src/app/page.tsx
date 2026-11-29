@@ -192,6 +192,21 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* ── Demo account: try everything without signing up ─────────────── */}
+      <section id="demo" className="scroll-mt-16 border-b border-amber-200 bg-gradient-to-r from-amber-50 via-white to-amber-50">
+        <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 py-10 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:px-8">
+          <div>
+            <span className="inline-block rounded-full bg-amber-400 px-3 py-1 text-xs font-bold uppercase tracking-wide text-slate-900">Free demo account</span>
+            <h2 className="mt-3 text-2xl font-bold text-slate-900 sm:text-3xl">Try the whole site right now, no sign-up</h2>
+            <p className="mt-2 text-slate-700">
+              Signed out? One click opens a ready-made demo student or nonprofit with realistic data, so you can try ServiceHero AI, voice, the flyer scanner,
+              Skill Growth and the AI sign-up forecasts. Nothing in the demo is real, so click around freely.
+            </p>
+          </div>
+          <DemoButtons big />
+        </div>
+      </section>
+
       {/* ── Voice: talk instead of type ──────────────────────────────────── */}
       <section id="voice" className="scroll-mt-16 border-b border-violet-100 bg-gradient-to-br from-violet-50 via-white to-sky-50">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:px-8">

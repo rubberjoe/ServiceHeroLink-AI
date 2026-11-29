@@ -11,10 +11,14 @@ import { InstallButton } from "@/components/InstallButton";
 import { NotificationBell } from "@/components/NotificationBell";
 import { isDemoEmail } from "@/lib/demo-shared";
 import { isAiHref } from "@/lib/ai-features";
+import { DemoButtons } from "@/components/DemoButtons";
 
 export function Navbar() {
-  const { data: session } = useSession();
+  const { data: session, status } = useSession();
+  // Signed out (not just still loading): advertise the one-click demo account everywhere
+  const signedOut = status === "unauthenticated";
   const pathname = usePathname();
+  const onAuthPage = pathname === "/login" || pathname === "/register";
   const [open, setOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const moreRef = useRef<HTMLDivElement>(null);
@@ -151,6 +155,7 @@ export function Navbar() {
             </div>
           )}
           <InstallButton className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-brand-700 transition hover:bg-brand-50" />
+          {signedOut && <span className="ml-1"><DemoButtons variant="nav" /></span>}
           {session && <NotificationBell />}
           {session && (
             <button
@@ -164,6 +169,7 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-1 md:hidden">
+        {signedOut && <DemoButtons variant="nav" />}
         {session && <NotificationBell />}
         <button
           type="button"
@@ -176,6 +182,8 @@ export function Navbar() {
         </button>
         </div>
       </div>
+
+      {signedOut && !onAuthPage && <DemoButtons variant="banner" />}
 
       {isDemoEmail(session?.user?.email) && (
         <div className="bg-amber-100 px-4 py-1.5 text-center text-sm text-amber-900 print:hidden">
